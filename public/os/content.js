@@ -8,9 +8,9 @@ import { EMAIL, PHONE } from "./core.js";
 /** The slogan, as its two sentences (the second is the highlighted one). */
 export const SLOGAN = ["You mind your business.", "We'll mind your computers."];
 export const TAGLINE = SLOGAN.join(" ");
-export const LEDE = "Microsoft 365, Azure and infrastructure support for small businesses — direct from the engineer who does the work. No ticket queues, no hand-offs, and cover across evenings, weekends and holidays.";
+export const LEDE = "Microsoft 365, Azure and infrastructure support for small businesses — direct from the engineer who does the work. Remote, anywhere in the United States, with no ticket queues, no hand-offs, and calls on evenings and weekends.";
 export const STATUS = "Open to new projects";
-export const HOURS = "Weekdays, evenings, weekends & holidays";
+export const HOURS = "Mon–Fri 4–9 PM, Sat–Sun 11 AM–3 PM (Eastern Time)";
 
 export const SERVICES = [
   { id: "m365", name: "Microsoft 365", glyph: "cloud", g: ["#41a0ff", "#0a5cbf"], cmdlet: "Set-M365Tenant",
@@ -40,14 +40,14 @@ export const SERVICES = [
 ];
 
 export const ENGAGE = [
-  { glyph: "sparkle", title: "One-off projects", text: "A migration, a new tenant, a clean-up or a rebuild — scoped up front and done properly." },
-  { glyph: "loop", title: "Ongoing support", text: "Proactive monitoring and maintenance, plus a direct line when something breaks." }
+  { glyph: "sparkle", title: "One-off projects", text: "A migration, a new tenant, a clean-up or a rebuild — scoped up front and done properly, at a fixed price." },
+  { glyph: "loop", title: "Ongoing support", text: "Proactive monitoring and maintenance, plus a direct line when something breaks, for a simple monthly fee." }
 ];
 
 export const COMPARE = [
   ["Open a ticket, then wait in a queue", "<b>Message the engineer directly</b> — the one who'll actually fix it"],
   ["Whoever's on shift picks it up", "<b>The same engineer every time</b>, who already knows your setup"],
-  ["Business hours, then voicemail", "<b>Evenings, weekends and holidays</b> — handy when your team spans time zones"],
+  ["Business hours, then voicemail", "<b>Calls on evenings and weekends</b> — so your business hours stay free"],
   ["Experience depends on who you get", "<b>10+ years of hands-on</b> Microsoft and infrastructure work"],
   ["A quick fix, then on to the next ticket", "<b>Fixed properly and documented</b> — and automated where it makes sense"],
   ["A sales team in the middle", "<b>Straight answers</b> — including \"you don't need that\""]
@@ -56,7 +56,7 @@ export const COMPARE = [
 export const STEPS = [
   ["Send a message", "A couple of lines is plenty."],
   ["Free 30-minute chat", "We talk through your setup and what's bugging you."],
-  ["A clear plan", "What needs doing, in what order, and what it'll cost."],
+  ["A clear plan", "What needs doing, in what order, and what it'll cost: a fixed price for projects, a simple monthly fee for support."],
   ["The work gets done", "By the same engineer you spoke to, start to finish."]
 ];
 
@@ -77,13 +77,14 @@ export const PROFILE = [
   ["Experience", "10+ years hands-on IT"],
   ["Education", "BSc Information Technology"],
   ["Focus", "Microsoft 365, Azure, infrastructure"],
+  ["Based in", "Canton, Michigan"],
   ["Languages", "English, Gujarati"]
 ];
 
 export const BIO = [
   "I'm the engineer behind Riva Computech — and the person you'll actually work with.",
   "I've spent more than ten years in hands-on IT: help desk, Windows Server, virtualization and, these days, a lot of Microsoft 365 and Azure. I keep a deliberately small client list, so I know your setup, you get a direct line to me, and the person who scopes the job is the person who does it.",
-  "My hours are flexible, too — evenings, weekends and holidays — which helps when your team spans time zones.",
+  "I work remotely with small businesses across the United States, and take calls in the evenings and on weekends, so your business hours stay free for your business.",
   "And if a job needs doing twice, I'll probably write a PowerShell script for it."
 ];
 

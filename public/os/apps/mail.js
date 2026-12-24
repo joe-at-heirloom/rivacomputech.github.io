@@ -77,7 +77,7 @@ export default function mail(win, args) {
     <p class="lede">Tell us what you're running and what's giving you trouble. You'll get a straight answer from Devik — usually within one business day.</p>
     <ol class="ml-steps">${STEPS.map(([b, s]) => `<li><div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join("")}</ol>
     <div class="direct">
-      <div class="row">${glyph("mail")}<span class="row-t"><small>Email</small><a href="mailto:${EMAIL}">${EMAIL}</a></span><button class="ibtn" type="button" data-copy="${EMAIL}" aria-label="Copy email" data-tip="Copy">${glyph("copy")}</button></div>
+      <div class="row">${glyph("mail")}<span class="row-t"><small>Email</small><a href="mailto:${EMAIL}">${EMAIL.replace("@", "@<wbr>")}</a></span><button class="ibtn" type="button" data-copy="${EMAIL}" aria-label="Copy email" data-tip="Copy">${glyph("copy")}</button></div>
       <div class="row">${glyph("phone")}<span class="row-t"><small>Phone</small><a href="tel:${PHONE_TEL}">${PHONE}</a></span><button class="ibtn" type="button" data-copy="${PHONE}" aria-label="Copy phone number" data-tip="Copy">${glyph("copy")}</button></div>
       <div class="row">${glyph("clock")}<span class="row-t"><small>Hours</small><b>${esc(HOURS)}</b></span></div>
     </div>
@@ -85,7 +85,7 @@ export default function mail(win, args) {
   <div class="ml-main">
     <form class="ml-form" novalidate>
       <input type="text" name="company_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="m-row"><span class="m-lbl">To</span><span class="m-to"><span class="avatar xs" aria-hidden="true">DP</span><span>Devik Patel <em>&lt;${EMAIL}&gt;</em></span></span></div>
+      <div class="m-row"><span class="m-lbl">To</span><span class="m-to"><img class="avatar xs" src="/devik-160.webp" alt="" width="22" height="22"><span>Devik Patel <em>&lt;${EMAIL}&gt;</em></span></span></div>
       <div class="m-row m-from"><label class="m-lbl" for="m-name-${win.id}">From</label>
         <input class="field" id="m-name-${win.id}" name="name" placeholder="Your name" autocomplete="name" required>
         <input class="field" name="email" type="email" placeholder="you@company.com" autocomplete="email" aria-label="Your email" required></div>

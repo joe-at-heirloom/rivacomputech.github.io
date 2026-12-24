@@ -521,7 +521,7 @@ const SETTINGS_INDEX = [
   ["Accent color", "Personalization", "palette", "settings:personalization", "accent color colour"],
   ["About this PC", "System", "info", "settings:about", "about pc system device specs version cloudflare edge"],
   ["Storage & reset", "Privacy & storage", "disk", "settings:privacy", "storage reset clear data privacy"],
-  ["Copy Devik's email", "rivacomputech@gmail.com", "copy", "act:copy", "email copy address"],
+  ["Copy Devik's email", EMAIL, "copy", "act:copy", "email copy address"],
   ["Lock", "Power", "lock", "act:lock", "lock sleep screen"],
   ["Restart", "Power", "refresh", "act:restart", "restart reboot reload"],
   ["Shut down", "Power", "power", "act:shutdown", "shut down off power"]
@@ -718,7 +718,7 @@ async function shutdown() {
   track("power", { action: "shutdown" });
   const el = await powerScreen("Shutting down", 1500);
   wm.list().forEach(w => w.close(true));
-  el.innerHTML = `<button class="power-btn" type="button" aria-label="Power on">${glyph("power")}</button><div class="msg">rivaOS is off.</div><small>Riva Computech is still on call: evenings, weekends &amp; holidays.</small>`;
+  el.innerHTML = `<button class="power-btn" type="button" aria-label="Power on">${glyph("power")}</button><div class="msg">rivaOS is off.</div><small>Riva Computech is still around: call on evenings and weekends.</small>`;
   const b = $(".power-btn", el); b.focus(); b.addEventListener("click", () => { location.hash = ""; location.reload(); });
 }
 

@@ -19,10 +19,9 @@
      The same dark screen as the home page, but here the face is a frown: a friendly take on the error
      screen everyone has met, as the old site's 404 page was. -->
 <script>(function(){try{var t=localStorage.getItem('riva-text');if(t)document.documentElement.setAttribute('data-text',t)}catch(e){}})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Space+Mono:wght@700&display=swap" />
 <style>
+@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(/fonts/space-mono-700.woff2) format("woff2");font-weight:700;font-display:swap}
 html{font-size:112.5%;color-scheme:dark;-webkit-text-size-adjust:100%}
 html[data-text="l"]{font-size:125%}
 html[data-text="xl"]{font-size:140%}

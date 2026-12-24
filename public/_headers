@@ -11,3 +11,14 @@
 
 /brand/*
   Cache-Control: public, max-age=604800
+
+# Fonts never change under the same name, so browsers can keep them for a year.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The digital business card is for people who were given it, not for search results.
+/card
+  X-Robots-Tag: noindex
+/devik-patel.vcf
+  X-Robots-Tag: noindex
+  Content-Type: text/vcard; charset=utf-8

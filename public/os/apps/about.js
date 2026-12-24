@@ -27,10 +27,9 @@ export const winOpts = { w: 940, h: 660, minW: 360, minH: 320 };
 
 export default function about(win) {
   const page = h("div", { class: "page" });
-  // TODO(Devik): swap the DP initials for a real square photo, e.g. <img src="/devik.jpg" alt="Devik Patel">
   page.innerHTML = `<div class="page-in"><div class="ab">
     <div class="ab-card">
-      <div class="ab-id"><div class="avatar" aria-hidden="true">DP</div><div><h3>Devik Patel</h3><p>Owner · Riva Computech</p></div></div>
+      <div class="ab-id"><img class="avatar" src="/devik-160.webp" alt="Devik Patel" width="72" height="72"><div><h3>Devik Patel</h3><p>Owner · Riva Computech</p></div></div>
 <pre class="adout" aria-label="Devik's profile, formatted as PowerShell output"><span class="c-gr">PS C:\\Riva&gt;</span> <span class="c-y">Get-ADUser</span> devik <span class="c-gr">-Properties</span> *
 
 ${PROFILE.map(([k, v]) => `<span class="c-h">${esc((k + "           ").slice(0, 11))}</span>: ${esc(v)}`).join("\n")}
@@ -45,7 +44,7 @@ ${PROFILE.map(([k, v]) => `<span class="c-h">${esc((k + "           ").slice(0, 
       <p class="kicker"><b>PS&gt;</b> Get-ADUser devik</p>
       <h2 class="ph">Hi, I'm Devik.</h2>
       ${BIO.map(p => `<p>${esc(p)}</p>`).join("")}
-      <div class="sign"><span class="avatar sm" aria-hidden="true">DP</span><span><b>Devik Patel</b><small>Owner, Riva Computech</small></span></div>
+      <div class="sign"><img class="avatar sm" src="/devik-160.webp" alt="" width="36" height="36"><span><b>Devik Patel</b><small>Owner, Riva Computech</small></span></div>
       <div class="cta"><button class="btn accent lg" type="button" data-go="mail">${glyph("chat")}Book a free 30-min chat</button><button class="btn lg" type="button" data-go="services">See services</button></div>
     </div>
   </div></div>`;

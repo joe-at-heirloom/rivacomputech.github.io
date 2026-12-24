@@ -494,7 +494,7 @@ export function createShell({ host, cwd = fs.RIVA, onExit, onClear }) {
     "format-table": c => (c.input || []).forEach(r => c.emit(r.text, r)),
     "test-connection": async c => {
       const a = c.bind({ params: ["targetname", "count"], switches: ["quiet"], pos: [0] }); const tgt = String(a.targetname || "rivacomputech.com"); const n = Math.min(+a.count || 4, 10);
-      if (/devik|riva(?!computech\.com)/i.test(tgt) && !/\./.test(tgt)) { c.emit(""); c.emit(`Pinging ${tgt} with 32 bytes of data:`); c.emit("Reply from devik: time<1 business day"); c.emit("Reply from devik: evenings & weekends too"); c.emit("Reply from devik: holidays as well"); c.emit(""); return; }
+      if (/devik|riva(?!computech\.com)/i.test(tgt) && !/\./.test(tgt)) { c.emit(""); c.emit(`Pinging ${tgt} with 32 bytes of data:`); c.emit("Reply from devik: time<1 business day"); c.emit("Reply from devik: evenings & weekends too"); c.emit("Reply from devik: anywhere in the US"); c.emit(""); return; }
       const s = await system();
       if (!s) { c.say("# The Cloudflare Worker isn't running here (static preview), so there's no edge to ping.", "c-gr"); return; }
       c.emit(""); c.emit(`Pinging ${tgt} [Cloudflare edge ${s.colo}] with 32 bytes of data:`);

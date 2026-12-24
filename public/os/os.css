@@ -4,7 +4,9 @@
    5 windows · 6 taskbar · 7 flyouts · 8 menus, toasts, dialogs · 9 compact
    App-specific styles live with each app (os/apps/*.js) and are injected on launch.
    ════════════════════════════════════════════════════════════════════════ */
-
+@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Cascadia Code";src:url(/fonts/cascadia-code-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cascadia Code";src:url(/fonts/cascadia-code-700.woff2) format("woff2");font-weight:700;font-display:swap}
 /* ───────────── 1 · tokens ───────────── */
 :root{
   color-scheme:light;
@@ -157,7 +159,7 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--acce
 .row{display:flex;align-items:center;gap:16px;padding:14px 18px;min-height:64px;background:var(--card);border:1px solid var(--stroke);border-radius:var(--r-card)}
 .row + .row{margin-top:4px}
 .row > .i{width:20px;height:20px;color:var(--text)}
-.row .row-t{flex:1;min-width:0}
+.row .row-t{flex:1;min-width:0;overflow-wrap:anywhere}
 .row .row-t b{display:block;font-weight:400;font-size:14px}
 .row .row-t small{display:block;font-size:12px;color:var(--text-2);line-height:1.35}
 button.row{width:100%;text-align:left;color:inherit;font:inherit}
