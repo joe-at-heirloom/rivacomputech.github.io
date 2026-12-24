@@ -2,64 +2,266 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9PCY0YE3SE"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-9PCY0YE3SE');
-</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Page not found | Riva Computech</title>
-<meta name="robots" content="noindex" />
-<meta name="theme-color" content="#0b1b30" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<!-- Served for any unknown address by Cloudflare (assets.not_found_handling = "404-page" in wrangler.jsonc).
-     The same dark screen as the home page, but here the face is a frown: a friendly take on the error
-     screen everyone has met, as the old site's 404 page was. -->
-<script>(function(){try{var t=localStorage.getItem('riva-text');if(t)document.documentElement.setAttribute('data-text',t)}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Page not found — Riva Computech</title>
+<meta name="description" content="This page doesn't exist. Head back to Riva Computech for senior-level Microsoft 365, Azure and infrastructure IT help." />
+<meta name="robots" content="noindex, follow" />
+<meta name="theme-color" content="#edf1f7" />
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
 <style>
 @font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Space Mono";src:url(/fonts/space-mono-700.woff2) format("woff2");font-weight:700;font-display:swap}
-html{font-size:112.5%;color-scheme:dark;-webkit-text-size-adjust:100%}
-html[data-text="l"]{font-size:125%}
-html[data-text="xl"]{font-size:140%}
+@font-face{font-family:"Cascadia Code";src:url(/fonts/cascadia-code-400.woff2) format("woff2");font-weight:400;font-display:swap}
+</style>
+<script>
+(function(){var d=document.documentElement,t;
+try{t=localStorage.getItem('rc-theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+d.setAttribute('data-theme',t);})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --font:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Inter",system-ui,Roboto,sans-serif;
+  --font-display:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,"Inter",system-ui,Roboto,sans-serif;
+  --mono:"Cascadia Code","Cascadia Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --bg:#edf1f7;
+  --text:#16191d;
+  --text-2:#4f5761;
+  --text-3:#5d6672;
+  --accent:#0067c0;
+  --accent-ink:#fff;
+  --card:rgba(255,255,255,.72);
+  --line:rgba(20,40,80,.12);
+  --w-bg1:#f6f9fd; --w-bg2:#dde8f6; --w-bg3:#c6d9f1;
+  --petal1:rgba(76,150,235,.55); --petal2:rgba(40,110,220,.38); --petal3:rgba(130,185,245,.5);
+  --shadow-win:0 0 0 1px rgba(10,25,50,.07),0 32px 64px -16px rgba(10,30,70,.30),0 2px 21px rgba(10,30,70,.08);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#11151b;
+  --text:#f2f4f7;
+  --text-2:#b5bcc6;
+  --text-3:#99a2ae;
+  --accent:#4cc2ff;
+  --accent-ink:#06121c;
+  --card:rgba(30,36,46,.72);
+  --line:rgba(255,255,255,.12);
+  --w-bg1:#0d1628; --w-bg2:#0a1934; --w-bg3:#060f22;
+  --petal1:rgba(40,110,220,.42); --petal2:rgba(30,80,190,.34); --petal3:rgba(70,140,235,.28);
+  --shadow-win:0 0 0 1px rgba(255,255,255,.07),0 32px 64px -16px rgba(0,0,0,.7),0 2px 21px rgba(0,0,0,.35);
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:2rem max(1.25rem,env(safe-area-inset-right)) 2rem max(1.25rem,env(safe-area-inset-left));
-  font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;color:#fff;-webkit-font-smoothing:antialiased;
-  background:radial-gradient(54rem 26rem at 50% 100%,rgba(40,120,255,.34),rgba(40,120,255,0) 72%),linear-gradient(180deg,#0b1b30,#060f1d) #0b1b30}
-main{width:100%;max-width:34rem;text-align:center}
-.logo img{display:block;height:3rem;width:auto;margin:0 auto 2.2rem}
-.face{margin:0 0 .25em;font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace;font-size:clamp(3.4rem,16vw,5.5rem);font-weight:700;line-height:1;letter-spacing:-.04em;color:#3d9bf0}
-h1{margin:0 0 .8rem;font-size:clamp(1.45rem,5.2vw,1.9rem);font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
-p{margin:0 0 1rem;color:rgba(255,255,255,.88);text-wrap:balance}
-.code{font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:rgba(255,255,255,.7)}
-.code b{color:#3d9bf0}
-.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.8rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.6rem 1.4rem;border-radius:.75rem;border:.09rem solid #0067c0;background:#0067c0;color:#fff;font-weight:600;text-decoration:none;text-align:center}
-.btn:hover{background:#0a78dc;border-color:#0a78dc}
-.btn.alt{background:transparent;border-color:rgba(255,255,255,.45)}
-.btn.alt:hover{background:rgba(255,255,255,.1);border-color:#fff}
-.jump{margin:1.9rem 0 0;font-size:.95rem}
-.jump span{display:block}
-.jump a{display:inline-block;padding:.55rem .35rem;color:#fff;text-decoration-color:#3d9bf0;text-underline-offset:.2em}
-:focus-visible{outline:.17rem solid #fff;outline-offset:.17rem;border-radius:.35rem}
-@media (max-width:30rem){.actions .btn{width:100%}}
+html,body{height:100%}
+body{
+  margin:0;font-family:var(--font);color:var(--text);background:var(--bg);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  position:relative;overflow-x:hidden;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* wallpaper: soft gradient + blurred petals, same family as the main site */
+.wall{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:radial-gradient(120% 90% at 20% 0%,var(--w-bg1) 0%,var(--w-bg2) 55%,var(--w-bg3) 100%)}
+.petal{position:absolute;border-radius:100% 0 100% 0;filter:blur(18px);opacity:.9}
+.p1{width:520px;height:520px;right:-120px;top:-140px;background:linear-gradient(135deg,var(--petal1),transparent 78%);transform:rotate(18deg)}
+.p2{width:640px;height:640px;right:-210px;bottom:-260px;background:linear-gradient(315deg,var(--petal2),transparent 80%);transform:rotate(-12deg)}
+.p3{width:420px;height:420px;left:-170px;bottom:-160px;background:linear-gradient(45deg,var(--petal3),transparent 78%);transform:rotate(30deg)}
+.p4{width:360px;height:360px;right:24%;top:-210px;background:linear-gradient(200deg,var(--petal3),transparent 75%);transform:rotate(-30deg)}
+
+header{padding:26px clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+header img{height:56px;width:auto;display:block}
+:root[data-theme="dark"] header img{filter:brightness(0) invert(1)}
+.theme{
+  display:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);color:var(--text);cursor:pointer;align-items:center;justify-content:center;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.theme:hover{border-color:var(--accent)}
+.theme svg{width:19px;height:19px}
+.theme .sun{display:none}
+:root[data-theme="dark"] .theme .sun{display:block}
+:root[data-theme="dark"] .theme .moon{display:none}
+@media (min-width:821px){.theme{display:inline-flex}}
+
+main{
+  flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(32px,5vw,72px);
+  align-items:center;max-width:1180px;width:100%;margin:0 auto;
+  padding:12px clamp(20px,4vw,48px) 56px;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--mono);
+  color:color-mix(in srgb,var(--accent) 88%,var(--text));padding:8px 13px;border-radius:999px;
+  background:color-mix(in srgb,var(--accent) 11%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);margin-bottom:22px}
+.code{
+  font:800 clamp(92px,15vw,168px)/.9 var(--font-display);letter-spacing:-.05em;margin:0 0 6px;
+  background:linear-gradient(100deg,var(--accent) 8%,color-mix(in srgb,var(--accent) 60%,#6a4de0));
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  position:relative;display:inline-block}
+h1{font:700 clamp(28px,3.6vw,42px)/1.1 var(--font-display);letter-spacing:-.025em;margin:6px 0 14px;text-wrap:balance}
+.lede{font-size:clamp(16px,1.4vw,18.5px);line-height:1.6;color:var(--text-2);max-width:32em;margin:0 0 30px}
+.lede b{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:12px;
+  font:600 15.5px/1 var(--font);text-decoration:none;border:1px solid transparent;
+  transition:transform .15s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}
+.btn svg{width:17px;height:17px;flex:none}
+.btn.pri{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 20px -8px color-mix(in srgb,var(--accent) 70%,transparent)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px color-mix(in srgb,var(--accent) 80%,transparent)}
+.btn.sec{background:var(--card);color:var(--text);border-color:var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.sec:hover{transform:translateY(-2px);border-color:var(--accent)}
+.quick{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14.5px;color:var(--text-3)}
+.quick span{color:var(--text-3)}
+.quick a{color:var(--text-2);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+.quick a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* terminal window */
+.term{
+  border-radius:12px;overflow:hidden;background:rgba(12,12,12,.9);color:#cccccc;
+  box-shadow:var(--shadow-win);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  font-family:var(--mono);transform:translateY(0)}
+.bar{display:flex;align-items:flex-end;justify-content:space-between;background:#1c1c1c;height:42px;padding-left:8px}
+.tab{display:flex;align-items:center;gap:10px;background:#0c0c0c;color:#e6e6e6;padding:0 14px;height:34px;
+  border-radius:8px 8px 0 0;font:400 12.5px/1 var(--font);min-width:150px}
+.tab i{width:16px;height:16px;border-radius:4px;background:#2563c9;display:inline-flex;align-items:center;justify-content:center;
+  font:700 9px/1 var(--mono);font-style:normal;color:#fff}
+.tab em{margin-left:auto;font-style:normal;opacity:.6}
+.ctl{display:flex;height:100%}
+.ctl span{width:46px;display:flex;align-items:center;justify-content:center;color:#d0d0d0}
+.ctl svg{width:10px;height:10px}
+.body{padding:20px 22px 24px;font-size:13.5px;line-height:1.7;min-height:330px;white-space:pre-wrap;overflow-wrap:anywhere}
+.body .dim{color:#9a9a9a}
+.body .p{color:#e6e6e6}
+.body .cmd{color:#f9f1a5}
+.body .arg{color:#e6e6e6}
+.body .err{color:#f4717f}
+.body .ok{color:#3bd16f}
+.body .lnk{color:#5fd7d7;text-decoration:underline;text-underline-offset:3px}
+.cursor{display:inline-block;width:8px;height:15px;background:#e6e6e6;vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.line{opacity:0;transform:translateY(3px);animation:in .35s ease forwards}
+@keyframes in{to{opacity:1;transform:none}}
+
+footer{padding:22px clamp(20px,4vw,48px) 28px;text-align:center;font-size:13.5px;color:var(--text-3)}
+footer a{color:var(--text-2);text-underline-offset:3px}
+footer a:hover{color:var(--accent)}
+
+@media (max-width:820px){
+  main{grid-template-columns:1fr;gap:34px;padding-bottom:40px}
+  header img{height:48px}
+  .body{min-height:0;font-size:12.5px;padding:16px 16px 20px}
+  .btn{padding:14px 18px;flex:1 1 auto;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.line{animation:none;opacity:1;transform:none}.cursor{animation:none}.btn{transition:none}}
 </style>
 </head>
 <body>
-  <main>
-    <a class="logo" href="/" aria-label="Riva Computech, home"><img src="/brand/riva-computech-logo-white.svg" alt="Riva Computech" width="117" height="80" /></a>
-    <p class="face" aria-hidden="true">:(</p>
-    <h1>This page ran into a problem and couldn't be found.</h1>
-    <p>It may have moved, or the address may be mistyped. Nothing is wrong with your computer.</p>
-    <p class="code">Stop code: <b>RIVA_PAGE_NOT_FOUND</b></p>
-    <div class="actions">
-      <a class="btn" href="/">Go to the home page</a>
-      <a class="btn alt" href="/#contact">Get in touch</a>
+<div class="wall" aria-hidden="true"><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i></div>
+
+<header>
+  <a href="/" aria-label="Riva Computech — home"><img src="/logo.svg?v=2" alt="Riva Computech" /></a>
+  <button class="theme" id="theme" type="button" aria-label="Switch light/dark theme" title="Switch theme">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+
+<main id="main">
+  <section>
+    <p class="kicker">Error 404 · Page not found</p>
+    <div class="code" aria-hidden="true">404</div>
+    <h1>This page isn't on the network.</h1>
+    <p class="lede">This page has moved or doesn't exist. <b>Head back home</b> to see how I can help, or send me a message and I'll point you in the right direction.</p>
+    <div class="cta">
+      <a class="btn pri" href="/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        Back to home
+      </a>
+      <a class="btn sec" href="/#contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Contact Devik
+      </a>
     </div>
-    <p class="jump"><span>Or jump to</span><a href="/#help">First aid</a> <a href="/#services">Services</a> <a href="/#about">About</a> <a href="/#faq">Questions</a></p>
-  </main>
+    <div class="quick"><span>Or jump to:</span>
+      <a href="/#firstaid">First aid</a><a href="/#services">Services</a><a href="/#why">Why Riva</a><a href="/#automation">Automation</a><a href="/#about">About</a><a href="/#faq">Questions</a>
+    </div>
+  </section>
+
+  <div class="term" aria-hidden="true">
+    <div class="bar">
+      <div class="tab"><i>&gt;_</i>PowerShell<em>✕</em></div>
+      <div class="ctl" aria-hidden="true">
+        <span><svg viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor"/></svg></span>
+        <span><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg></span>
+        <span><svg viewBox="0 0 10 10"><path d="m0 0 10 10M10 0 0 10" stroke="currentColor"/></svg></span>
+      </div>
+    </div>
+    <div class="body" id="out"></div>
+  </div>
+</main>
+
+<footer>© <span id="yr">2026</span> Riva Computech · <a href="/">rivacomputech.com</a></footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var tb=document.getElementById('theme');
+  tb.addEventListener('click',function(){
+    var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',t);
+    try{localStorage.setItem('rc-theme',t)}catch(e){}
+  });
+
+  var path=location.pathname+location.search;
+  if(path.length>46)path=path.slice(0,43)+'…';
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var out=document.getElementById('out');
+  var cmdText='Get-Page '+path;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var lines=[
+    '<span class="err">Get-Page : Cannot find path \''+esc(path)+'\' because it does not exist.</span>',
+    '<span class="dim">    + CategoryInfo   : ObjectNotFound: (404:String) [Get-Page]</span>',
+    '<span class="dim">    + FullyQualifiedErrorId : PageNotFound,Riva.Web</span>',
+    '',
+    '<span class="p">PS C:\\Riva&gt;</span> <span class="cmd">Get-Help</span> <span class="arg">-Online</span>',
+    '<span class="ok">✔</span> Pick a way back:',
+    '    <a class="lnk" tabindex="-1" href="/">/home</a>   <a class="lnk" tabindex="-1" href="/#services">/services</a>   <a class="lnk" tabindex="-1" href="/#contact">/contact</a>',
+    '',
+    '<span class="p">PS C:\\Riva&gt;</span> <span class="cursor"></span>'
+  ];
+
+  function renderStatic(){
+    out.innerHTML='<span class="p">PS C:\\Riva&gt;</span> <span class="cmd">Get-Page</span> <span class="arg">'+esc(path)+'</span>\n'+lines.join('\n');
+  }
+  if(reduce){renderStatic();return}
+
+  var prompt='<span class="p">PS C:\\Riva&gt;</span> ';
+  var i=0;
+  out.innerHTML=prompt+'<span id="t"></span><span class="cursor"></span>';
+  var t=document.getElementById('t');
+  (function type(){
+    if(i<=cmdText.length){
+      var typed=cmdText.slice(0,i), sp=typed.indexOf(' ');
+      t.innerHTML=sp<0?'<span class="cmd">'+esc(typed)+'</span>':'<span class="cmd">'+esc(typed.slice(0,sp))+'</span> <span class="arg">'+esc(typed.slice(sp+1))+'</span>';
+      i++;setTimeout(type,i<4?260:42);
+    }else setTimeout(reveal,380);
+  })();
+  function reveal(){
+    out.innerHTML=prompt+'<span class="cmd">Get-Page</span> <span class="arg">'+esc(path)+'</span>';
+    var n=0;
+    (function next(){
+      if(n>=lines.length)return;
+      var d=document.createElement('div');
+      d.className='line';d.innerHTML=lines[n]||'&nbsp;';
+      out.appendChild(d);n++;setTimeout(next,n===4?520:230);
+    })();
+  }
+})();
+</script>
 </body>
 </html>

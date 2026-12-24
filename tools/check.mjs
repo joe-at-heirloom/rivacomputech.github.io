@@ -24,7 +24,7 @@ const home = read("index.html"), llms = read("llms.txt"), desktop = read("deskto
 const ld = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const node = type => ld["@graph"].find(n => n["@type"] === type);
 const inData = node("FAQPage").mainEntity.map(q => [q.name, q.acceptedAnswer.text]);
-const onPage = [...home.matchAll(/<summary><h4>(.*?)<\/h4><\/summary><p>(.*?)<\/p>/g)].map(m => [text(m[1]), text(m[2])]);
+const onPage = [...home.matchAll(/<summary><h4>(.*?)<\/h4>.*?<\/summary><p>(.*?)<\/p>/g)].map(m => [text(m[1]), text(m[2])]);
 check(onPage.length > 0 && onPage.length === inData.length, `Questions: ${onPage.length} on the page, ${inData.length} in the structured data.`);
 onPage.forEach(([q, a], i) => {
   const [dq, da] = inData[i] || [];
@@ -46,11 +46,14 @@ const vcf = read("devik-patel.vcf"), cardTel = card.match(/tel:([+\d]+)/)[1];
 check(vcf.includes(cardTel), `devik-patel.vcf: the phone number differs from card.html (${cardTel}).`);
 check(vcf.includes(EMAIL), `devik-patel.vcf: the email differs from card.html (${EMAIL}).`);
 
+/* "4:00 PM – 9:00 PM" and "4 PM to 9 PM" are the same hours */
+const plain = s => s.replace(/:00(?= [AP]M)/g, "").replace(/([AP]M) [–-] (?=\d)/g, "$1 to ");
 const clock = t => { const h = +t.split(":")[0]; return `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`; };
 const [week, end] = business.contactPoint.hoursAvailable.map(h => `${clock(h.opens)} to ${clock(h.closes)}`);
-for (const [name, s] of Object.entries({ "index.html (Contact section)": home.slice(home.indexOf('class="hours"')), "llms.txt": llms, "desktop/index.html": desktop, "card.html": card, "the answer to “When can I call?”": (onPage.find(q => /When can I call/.test(q[0])) || [])[1] || "" })) {
-  check(s.includes(week), `${name}: weekday hours (${week}) are missing.`);
-  check(s.includes(end), `${name}: weekend hours (${end}) are missing.`);
+const after = (marker, n = 700) => { const i = home.indexOf(marker); return i < 0 ? "" : home.slice(i, i + n); };
+for (const [name, s] of Object.entries({ "index.html (Contact section)": after('class="v hrs"'), "index.html (the form's call times)": after('class="avail"'), "index.html (terminal)": after('function plainEnglish', 1600), "llms.txt": llms, "desktop/index.html": desktop, "card.html": card, "the answer to “When can I call?”": (onPage.find(q => /When can I call/.test(q[0])) || [])[1] || "" })) {
+  check(plain(s).includes(week), `${name}: weekday hours (${week}) are missing.`);
+  check(plain(s).includes(end), `${name}: weekend hours (${end}) are missing.`);
 }
 const open = home.match(/OPEN=\{wk:\[(\d+),(\d+)\],we:\[(\d+),(\d+)\]\}/).slice(1).map(h => clock(h + ":00"));
 check(`${open[0]} to ${open[1]}` === week && `${open[2]} to ${open[3]}` === end, `index.html: the OPEN hours in the script don't match the structured data.`);
@@ -63,7 +66,7 @@ const resolve = p => [p, p + ".html", join(p, "index.html")].some(f => existsSyn
 const ids = s => new Set([...s.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
 const homeIds = ids(home);
 for (const page of ["index.html", "404.html", "card.html", "desktop/index.html"]) {
-  const s = read(page), own = ids(s);
+  const s = read(page).replace(/<script(?![^>]*src)[\s\S]*?<\/script>/g, ""), own = ids(s);
   for (const [, u] of s.matchAll(/(?:href|src|srcset)="([^"]*)"/g)) {
     if (/^(https?:|mailto:|tel:|data:)/.test(u)) continue;
     const [path, hash] = u.split("#");
@@ -75,12 +78,14 @@ for (const page of ["index.html", "404.html", "card.html", "desktop/index.html"]
   const seen = [...s.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
   check(new Set(seen).size === seen.length, `${page}: the same id is used twice (${seen.filter((x, i) => seen.indexOf(x) !== i)}).`);
 }
+const script = home.slice(home.lastIndexOf("<svg"));      // the terminal and taskbar jump to sections by name
+for (const [, hash] of script.matchAll(/(?:go\(|link\([^,()]+,|:|,)\s*"#(?![\da-f]{6}")([a-z][\w-]*)"/g)) check(homeIds.has(hash), `index.html (script): nothing on the page is called #${hash}.`);
 for (const [, hash] of llms.matchAll(/rivacomputech\.com\/#([\w-]+)/g)) check(homeIds.has(hash), `llms.txt: nothing on the home page is called #${hash}.`);
 
 /* 4. first aid */
 const guides = [...home.matchAll(/class="pick"[^>]*aria-controls="([^"]+)"/g)].map(m => m[1]);
 check(guides.length > 0, "First aid: no guides found.");
-guides.forEach(g => { check(home.includes(`['${g}',/`), `First aid: ${g} has no rule in the word matcher.`); check(llms.includes("#" + g), `llms.txt: ${g} is missing.`); });
+guides.forEach(g => { check(home.includes(`["${g}",/`), `First aid: ${g} has no rule in the word matcher.`); check(llms.includes("#" + g), `llms.txt: ${g} is missing.`); });
 
 /* 5. files used from outside the site */
 check(existsSync(join(PUB, "email/riva-logo.png")), "email/riva-logo.png is missing: Devik's email signature loads it from the website.");

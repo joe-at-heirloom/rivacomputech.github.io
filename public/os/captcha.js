@@ -1,7 +1,7 @@
 /* The "I'm not a robot" box (Google reCAPTCHA v2) for the two message forms: the home page's and the one in
    rivaOS's Contact app. The Formspree form it guards belongs to Devik, who set the key up for his domain.
 
-   · Nothing is loaded from Google until someone starts filling in a form.
+   · Nothing is loaded from Google until someone gets close to a form (home page) or starts filling one in (rivaOS).
    · The key only works on rivacomputech.com. Anywhere else (localhost, a *.workers.dev preview) the box is left out.
    · If it can't load (an ad blocker, a strict network) the form still tries to send, and falls back to the
      visitor's own email app when Formspree says no. A message is never stuck behind the box. */
@@ -22,8 +22,9 @@ function load() {
   });
 }
 
-/** Puts the box inside `host`. Resolves to {token(), reset(), redraw()}, or to null when it can't be used. Never rejects. */
-export async function mount(host, dark = () => false) {
+/** Puts the box inside `host`. The small version is used when `host` is narrower than
+    `full` pixels. Resolves to {token(), reset(), redraw()}, or to null when it can't be used. Never rejects. */
+export async function mount(host, dark = () => false, full = 304) {
   if (!used) return null;
   host.hidden = false;
   try {
@@ -32,7 +33,7 @@ export async function mount(host, dark = () => false) {
     const draw = () => {
       const el = document.createElement("div");      // reCAPTCHA won't draw twice in the same element
       host.replaceChildren(el);
-      id = g.render(el, { sitekey: SITE_KEY, theme: dark() ? "dark" : "light", size: host.clientWidth < 304 ? "compact" : "normal",
+      id = g.render(el, { sitekey: SITE_KEY, theme: dark() ? "dark" : "light", size: host.clientWidth < full ? "compact" : "normal",
         "error-callback": () => { works = false; host.hidden = true; } });
     };
     draw();

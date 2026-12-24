@@ -1,8 +1,7 @@
 /* The site editor: change the words on the home page, and Devik's photo, without touching code.
    Open https://rivacomputech.com/?admin (see "Editing without code" in README.md).
 
-   Devik's idea, carried over from his own copy of the site and fitted to this page. Visitors never load this
-   file. Nothing here is secret: what lets someone publish is a GitHub access token, which only the owner has.
+   Based on the editor in Devik's own copy of the site. Visitors never load this file. Nothing here is secret: what lets someone publish is a GitHub access token, which only the owner has.
 
    · Click any text to change it, or the photo to replace it.
    · "Publish" saves everything as one commit, so the site goes from the old version to the new one in one step.
@@ -19,9 +18,10 @@ const plain = s => s.replace(/\s+/g, " ").trim();
 const attr = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 /* what can be edited, in the order it appears on the page */
-const EDIT = ["h2", ".lead", ".aid-head p", ".first li", ".dont", ".then p", ".after", ".svc h3", ".svc p", ".works p", ".bio p", ".why li > span",
-  ".facts dd", ".auto li b", ".auto li span span", ".code-note", ".steps b", ".steps span", ".cost h3", ".cost p", ".q b", ".q span", ".note",
-  ".faq > h3", ".faq h4", ".faq details p", ".ways p:not([id])"].map(s => "main " + s).concat("footer p").join(",");
+const EDIT = [".hero-copy > .kicker", "h1 > span", ".lede", ".hero-for", ".kicker .plain", "h2", ".sec-head > p:not(.kicker)", ".svc h3", ".svc > p", ".ticks li",
+  ".engage h3", ".engage p", ".cmp-c > span", ".perks b", ".perks div > span", ".auto-note", ".first li", ".dont p", ".then p", ".hc-txt b", ".hc-txt small",
+  ".profile-id p", ".about-copy > p:not(.kicker)", ".faq > h3", ".faq h4", ".faq details p", ".steps b", ".steps span", ".m-priv", ".m-sent p"]
+  .map(s => "main " + s).concat("footer .foot-grid p", ".legal > span:last-child").join(",");
 const list = doc => $$(EDIT, doc);
 const isFact = el => /\b\d{1,2} [AP]M\b|\(\d{3}\) \d{3}-\d{4}|@/.test(el.textContent);
 const FACT = "The phone number, email and call hours appear in several files, so they are changed in the code (see README.md).";
@@ -32,17 +32,19 @@ const S = { src: "", gh: null, path: "public/index.html", live: [], was: [], dir
 /* ───────── look ───────── */
 d.head.append(Object.assign(d.createElement("style"), { textContent: `
 html.editing body{padding-top:3.4rem}
-html.editing .headbar{top:3.4rem}
-html.editing #robot{display:none}
-.ed-bar{position:fixed;z-index:40;left:0;right:0;top:0;display:flex;align-items:center;gap:.6rem;height:3.4rem;padding:0 1rem;overflow-x:auto;background:#fff;color:#0b1b30;border-bottom:.06rem solid #cfd9e4;box-shadow:0 .3rem 1.2rem rgba(11,27,48,.25);font-size:.88rem}
+html.editing .m-captcha,html.editing .taskbar{display:none}
+html.editing .faq-head{top:5rem}
+.ed-bar{position:fixed;z-index:400;left:0;right:0;top:0;display:flex;align-items:center;gap:.6rem;height:3.4rem;padding:0 1rem;overflow-x:auto;background:#fff;color:#0b1b30;border-bottom:.06rem solid #cfd9e4;box-shadow:0 .3rem 1.2rem rgba(11,27,48,.25);font-size:.88rem}
 .ed-bar>*{flex:none}.ed-bar p{margin:0 auto 0 0;font-weight:600}.ed-bar p span{font-weight:400;color:#56657a}
 .ed-bar button,.ed-box button{min-height:2.3rem;padding:0 .95rem;border:.06rem solid #8494a6;border-radius:.5rem;background:#fff;color:#0b1b30;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
 .ed-bar button.go,.ed-box button.go{background:#0067c0;border-color:#0067c0;color:#fff}
 .ed-bar button:disabled,.ed-box button:disabled{opacity:.5;cursor:default}
+html.editing .rv{opacity:1;transform:none}
 .ed-can{outline:.06rem dashed transparent;outline-offset:.25rem;border-radius:.2rem;cursor:text;transition:outline-color .15s}
 .ed-can:hover,.ed-photo:hover{outline-color:#3d9bf0}
-.ed-can.changed,.ed-photo.changed{outline-color:#e08a00}
+.ed-can.changed{outline-color:#e08a00}
 .ed-can:focus{outline:.14rem solid #3d9bf0;background:rgba(61,155,240,.12)}
+.ed-photo.changed{outline-color:#e08a00}
 .ed-photo{outline:.14rem dashed transparent;outline-offset:.25rem;cursor:pointer}
 .ed-box{width:min(30rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);padding:1.6rem;border:0;border-radius:1rem;background:#fff;color:#26323f;box-shadow:0 2rem 5rem rgba(0,0,0,.5)}
 .ed-box::backdrop{background:rgba(6,15,29,.65)}
@@ -51,7 +53,7 @@ html.editing #robot{display:none}
 .ed-box input,.ed-box textarea{display:block;width:100%;margin-top:.25rem;padding:.55rem .7rem;border:.06rem solid #7b8b9d;border-radius:.5rem;background:#fff;color:#0b1b30;font:inherit}
 .ed-box .bad{color:#a4161a;font-weight:600}.ed-box .bad:empty{display:none}
 .ed-acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.6rem;margin-top:1.3rem}
-.ed-say{position:fixed;z-index:41;right:1rem;top:4.2rem;max-width:22rem;margin:0;padding:.85rem 1.1rem;border-radius:.7rem;background:#0b1b30;color:#fff;font-size:.9rem;box-shadow:0 1rem 3rem rgba(0,0,0,.4)}` }));
+.ed-say{position:fixed;z-index:401;right:1rem;top:4.2rem;max-width:22rem;margin:0;padding:.85rem 1.1rem;border-radius:.7rem;background:#0b1b30;color:#fff;font-size:.9rem;box-shadow:0 1rem 3rem rgba(0,0,0,.4)}` }));
 
 let sayT;
 function say(text) {
@@ -139,9 +141,8 @@ async function setPhoto(file) {
       out.push({ name, data });
     }
     S.photo = out;
-    $$(".pic source").forEach(s => s.srcset = out[1].data);
-    $$(".pic img, .mail-to img").forEach(i => { i.src = out[1].data; i.classList.add("changed"); });
-    count(); say("Photo replaced. It will change here, on the business card page and in rivaOS.");
+    $$(".avatar img").forEach(i => { i.src = out[1].data; });
+    $(".avatar.lg").classList.add("changed"); count(); say("Photo replaced. It will change here, on the business card page and in rivaOS.");
   } catch { say("That file couldn't be read as a picture. Please choose a JPG, PNG or WebP."); }
 }
 
@@ -157,14 +158,14 @@ function start(src) {
   const doc = new DOMParser().parseFromString(src, "text/html"), there = list(doc), here = list(d);
   if (there.length !== here.length) throw new Error("That file isn't this page. Check the file name. If you published a moment ago, wait a minute and reload.");
   S.src = src; S.live = here; S.was = there.map(el => el.innerHTML);
-  root.classList.add("editing"); root.classList.remove("js", "anim");      // without "js" every first-aid guide is open
+  root.classList.add("editing"); root.classList.remove("js");              // without "js" every first-aid guide is open
   $$(".faq details").forEach(x => x.open = true);
   here.forEach((el, i) => {
     if (isFact(el) || !once(src, inTag(el, S.was[i]))) return;
     el.classList.add("ed-can"); el.contentEditable = "true"; el.dataset.ed = i;
     $$("a", el).forEach(a => a.contentEditable = "false");                 // the link keeps its words and its address
   });
-  $(".pic img").classList.add("ed-photo");
+  $(".avatar.lg").classList.add("ed-photo");
   bar = Object.assign(d.createElement("div"), { className: "ed-bar", innerHTML: `<p>Editing<span></span></p>
     <button type="button" data-do="settings">Title and description</button><button type="button" data-do="undo">Discard</button>
     <button type="button" class="go" data-do="save">${S.gh ? "Publish" : "Download"}</button><button type="button" data-do="out">Close</button>` });
@@ -233,8 +234,8 @@ const picker = Object.assign(d.createElement("input"), { type: "file", accept: "
 picker.addEventListener("change", () => { if (picker.files[0]) setPhoto(picker.files[0]); picker.value = ""; });
 addEventListener("click", e => {
   if (!bar || !e.target.closest?.("main, footer")) return;
-  if (e.target.closest(".pic")) picker.click();
-  else if (!field(e) && [...S.live].some(el => el.contains(e.target) && isFact(el)) || e.target.closest(".hours, a[href^='tel:'], a[href^='mailto:']")) say(FACT);
+  if (e.target.closest(".avatar.lg, .avatar.sm")) picker.click();
+  else if (!field(e) && [...S.live].some(el => el.contains(e.target) && isFact(el)) || e.target.closest(".hrs, .avail, a[href^='tel:'], a[href^='mailto:']")) say(FACT);
   if (e.target.closest("a, button, label, summary")) { e.preventDefault(); e.stopPropagation(); }
 }, true);
 addEventListener("beforeunload", e => { if (changes()) e.preventDefault(); });

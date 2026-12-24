@@ -47,7 +47,7 @@ export default function welcome(win) {
          ["health", "IT health check", "Eight quick checks, one score."],
          ["code", "Automation", "A real script you can run.", { path: "C:\\Riva\\Scripts\\Offboard-User.ps1" }],
          ["about", "About Devik", "The engineer you'll actually work with."],
-         ["mail", "Contact", "Straight answers, usually within a day."],
+         ["mail", "Contact", "Straight answers, usually within a few hours."],
          ["terminal", "Terminal", "Type help. Yes, it's PowerShell."]]
         .map(([id, t, s, a]) => `<button class="tile" type="button" data-go="${id}"${a ? ` data-args='${esc(JSON.stringify(a))}'` : ""}>${appIcon(id, 36)}<span><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`).join("")}
     </div>
@@ -57,7 +57,7 @@ export default function welcome(win) {
       <img src="/assets/logos/azure.svg" alt="Microsoft Azure" width="92" height="24" loading="lazy" />
       <img src="/assets/logos/windows.svg" alt="Windows" width="110" height="24" loading="lazy" />
       <img src="/assets/logos/vmware.svg" alt="VMware" width="100" height="24" loading="lazy" />
-      <span class="citrix"><img src="/assets/logos/citrix.svg" alt="" width="20" height="20" loading="lazy" />citrix</span>
+      <span class="citrix"><img src="/assets/logos/citrix.svg" alt="" width="20" height="20" loading="lazy" />Citrix</span>
     </div>
 
     <div class="wel-foot">

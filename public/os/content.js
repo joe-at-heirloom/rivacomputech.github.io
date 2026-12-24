@@ -1,14 +1,14 @@
 /* rivaOS · Riva Computech's content, in one place. Apps, the file system (C:\Riva) and the
    terminal all read from here, so copy changes happen once.
-   Honesty rules for copy: 10+ years, no Microsoft certifications claimed, no testimonials until real ones exist.
-   Keep it modest too: no "senior", "expert" or "best", and no digs at other providers. US spelling. */
+   The wording follows the home page (public/index.html), which is the reference.
+   Keep it true: 10+ years, no Microsoft certifications claimed, no testimonials until real ones exist. */
 
 import { EMAIL, PHONE } from "./core.js";
 
 /** The slogan, as its two sentences (the second is the highlighted one). */
-export const SLOGAN = ["You mind your business.", "We'll mind your computers."];
+export const SLOGAN = ["Senior-level IT.", "No ticket queue."];
 export const TAGLINE = SLOGAN.join(" ");
-export const LEDE = "Microsoft 365, Azure and infrastructure support for small businesses — direct from the engineer who does the work. Remote, anywhere in the United States, with no ticket queues, no hand-offs, and calls on evenings and weekends.";
+export const LEDE = "Senior Microsoft 365, Azure and infrastructure support — direct from the engineer who does the work. No hand-offs, and cover across evenings and weekends. Remote support for small businesses, anywhere in the United States.";
 export const STATUS = "Open to new projects";
 export const HOURS = "Mon–Fri 4–9 PM, Sat–Sun 11 AM–3 PM (Eastern Time)";
 
@@ -40,23 +40,23 @@ export const SERVICES = [
 ];
 
 export const ENGAGE = [
-  { glyph: "sparkle", title: "One-off projects", text: "A migration, a new tenant, a clean-up or a rebuild — scoped up front and done properly, at a fixed price." },
-  { glyph: "loop", title: "Ongoing support", text: "Proactive monitoring and maintenance, plus a direct line when something breaks, for a simple monthly fee." }
+  { glyph: "sparkle", title: "One-off projects", text: "A migration, a new tenant, a clean-up or a rebuild — scoped up front, done properly, at a fixed price." },
+  { glyph: "loop", title: "Ongoing support", text: "Proactive monitoring and maintenance, plus a direct line when something breaks — for a simple monthly fee." }
 ];
 
 export const COMPARE = [
   ["Open a ticket, then wait in a queue", "<b>Message the engineer directly</b> — the one who'll actually fix it"],
-  ["Whoever's on shift picks it up", "<b>The same engineer every time</b>, who already knows your setup"],
-  ["Business hours, then voicemail", "<b>Calls on evenings and weekends</b> — so your business hours stay free"],
-  ["Experience depends on who you get", "<b>10+ years of hands-on</b> Microsoft and infrastructure work"],
-  ["A quick fix, then on to the next ticket", "<b>Fixed properly and documented</b> — and automated where it makes sense"],
-  ["A sales team in the middle", "<b>Straight answers</b> — including \"you don't need that\""]
+  ["Whoever's on shift picks it up", "<b>The same senior engineer every time</b>, who already knows your setup"],
+  ["Business hours, then voicemail", "<b>Evenings and weekends</b> — so IT never takes a day out of your business"],
+  ["Juniors learning on your systems", "<b>10+ years of hands-on</b> Microsoft and infrastructure work"],
+  ["Problems patched, then back next month", "<b>Fixed properly and documented</b> — and automated where it makes sense"],
+  ["Account managers and upsells", "<b>Straight answers</b> — including \"you don't need that\""]
 ];
 
 export const STEPS = [
   ["Send a message", "A couple of lines is plenty."],
-  ["Free 30-minute call", "We talk through your setup and what's bugging you."],
-  ["A clear plan", "What needs doing, in what order, and what it'll cost: a fixed price for projects, a simple monthly fee for support."],
+  ["Free 30-minute call", "I talk through your setup and what's bugging you."],
+  ["A clear plan", "What needs doing, in what order, and what it'll cost — a fixed price for projects, a simple monthly fee for support."],
   ["The work gets done", "By the same engineer you spoke to, start to finish."]
 ];
 
@@ -73,7 +73,7 @@ export const HEALTH = [
 
 export const PROFILE = [
   ["Name", "Devik Patel"],
-  ["Title", "Owner & engineer"],
+  ["Title", "Owner & senior engineer"],
   ["Experience", "10+ years hands-on IT"],
   ["Education", "BSc Information Technology"],
   ["Focus", "Microsoft 365, Azure, infrastructure"],
@@ -84,8 +84,8 @@ export const PROFILE = [
 export const BIO = [
   "I'm the engineer behind Riva Computech — and the person you'll actually work with.",
   "I've spent more than ten years in hands-on IT: help desk, Windows Server, virtualization and, these days, a lot of Microsoft 365 and Azure. I keep a deliberately small client list, so I know your setup, you get a direct line to me, and the person who scopes the job is the person who does it.",
-  "I work remotely with small businesses across the United States, and take calls in the evenings and on weekends, so your business hours stay free for your business.",
-  "My focus is simple: efficiency, practical solutions, and working smarter. If a job needs doing twice, I'll probably write a PowerShell script for it."
+  "I work around your day, too — calls in the evenings and on weekends, so your business hours stay free for your business.",
+  "At Riva Computech, my focus as founder is simple: efficiency, practical solutions, and working smarter. If a job needs doing twice, I'll probably write a PowerShell script for it."
 ];
 
 export const OFFBOARD_PS1 = `# Offboard-User.ps1 — every step, in order, every time.
@@ -119,10 +119,10 @@ const line = "─".repeat(52);
 export function rivaFiles() {
   const svc = SERVICES.map(s => `■ ${s.name}  (${s.cmdlet})\n  ${s.blurb}\n${s.ticks.map(t => "    • " + t).join("\n")}`).join("\n\n");
   return {
-    "README.txt": `RIVA COMPUTECH\n${line}\n${TAGLINE}\n\n${LEDE}\n\n• 10+ years hands-on\n• One engineer, start to finish\n• Evenings & weekends too\n\nIn this folder\n  Services.txt       what we look after\n  About Devik.txt    who you'll work with\n  Contact.txt        how to reach us\n  Scripts\\           an example of our PowerShell automation\n\nTip: open Terminal and type  help\n`,
+    "README.txt": `RIVA COMPUTECH\n${line}\n${TAGLINE}\n\n${LEDE}\n\n• 10+ years hands-on\n• One engineer, start to finish\n• Evenings & weekends too\n\nIn this folder\n  Services.txt       what I look after\n  About Devik.txt    who you'll work with\n  Contact.txt        how to reach me\n  Scripts\\           an example of my PowerShell automation\n\nTip: open Terminal and type  help\n`,
     "Services.txt": `SERVICES  ·  PS> Get-Service\n${line}\nYour Microsoft stack, looked after end to end — as a one-off\nproject or ongoing, proactive support.\n\n${svc}\n\n${ENGAGE.map(e => `${e.title}: ${e.text}`).join("\n")}\n`,
     "About Devik.txt": `ABOUT  ·  PS> Get-ADUser devik\n${line}\n${PROFILE.map(([k, v]) => (k + "            ").slice(0, 12) + ": " + v).join("\n")}\n\n${BIO.join("\n\n")}\n\n— Devik Patel, Owner, Riva Computech\n`,
-    "Contact.txt": `CONTACT  ·  PS> Send-MailMessage\n${line}\nEmail : ${EMAIL}\nPhone : ${PHONE}\nHours : ${HOURS}\n\nHow it works\n${STEPS.map((s, i) => `  ${i + 1}. ${s[0]} — ${s[1]}`).join("\n")}\n\nYou'll get a straight answer from Devik — usually within one business day.\nOr open the Contact app to send a message right now.\n`,
+    "Contact.txt": `CONTACT  ·  PS> Send-MailMessage\n${line}\nEmail : ${EMAIL}\nPhone : ${PHONE}\nHours : ${HOURS}\n\nHow it works\n${STEPS.map((s, i) => `  ${i + 1}. ${s[0]} — ${s[1]}`).join("\n")}\n\nYou'll get a straight answer from Devik — usually within a few hours.\nOr open the Contact app to send a message right now.\n`,
     "Scripts\\Offboard-User.ps1": OFFBOARD_PS1,
     "Services.lnk": { app: "services" },
     "Health Check.lnk": { app: "health" },

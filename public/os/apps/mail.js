@@ -77,7 +77,7 @@ export default function mail(win, args) {
   <aside class="ml-side">
     <p class="kicker"><b>PS&gt;</b> Send-MailMessage</p>
     <h2 class="ph">Let's scope your project.</h2>
-    <p class="lede">Tell us what you're running and what's giving you trouble. You'll get a straight answer from Devik — usually within a few hours.</p>
+    <p class="lede">Got a project in mind, or something that just won't stay fixed? Tell me a little about it and you'll get a straight answer from me — usually within a few hours.</p>
     <ol class="ml-steps">${STEPS.map(([b, s]) => `<li><div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join("")}</ol>
     <div class="direct">
       <div class="row">${glyph("mail")}<span class="row-t"><small>Email</small><a href="mailto:${EMAIL}">${EMAIL.replace("@", "@<wbr>")}</a></span><button class="ibtn" type="button" data-copy="${EMAIL}" aria-label="Copy email" data-tip="Copy">${glyph("copy")}</button></div>

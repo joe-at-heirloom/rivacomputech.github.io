@@ -2,12 +2,11 @@
 
 **rivacomputech.com has two faces:**
 
-- **The home page (`/`)** is one page in plain words: what to do first when something breaks, what Riva
-  does, who Devik is, what it costs, answers to common questions, and how to get in touch. Modest, with
-  the feel of a computer desktop: a dark "screen" up top, app windows, and a taskbar for a menu.
+- **The home page (`/`)** is Devik's live page, kept word for word, with a few things built on top of it: first
+  aid for when something breaks, a terminal that understands plain English, common questions, and live call hours.
 - **rivaOS (`/desktop/`)** is the interactive version: a Windows 11-style desktop that runs in the
   browser, with windows, a file system, a PowerShell terminal and around 15 apps. It's linked from the
-  home page's footer for anyone curious.
+  home page's footer.
 
 There is also a **digital business card** at `/card`, for the link behind a QR code or a text message.
 
@@ -18,57 +17,46 @@ No framework and no build step: plain HTML for the home page, native ES modules 
 
 ## The home page
 
-`public/index.html` is the whole thing: HTML, CSS and script in one file. Sections, in order:
+`public/index.html` is the whole thing: HTML, CSS and script in one file. **The page that is live on
+rivacomputech.com is the reference** for its design, wording and tone ("I", not "we"). New parts use the same
+colors, cards, app windows and `PS>` labels.
 
-| Section | Link | What it's for |
-| --- | --- | --- |
-| **Hero** | `/#top` | The slogan, one sentence, and a box that asks "What's going on with your computers?" |
-| **First aid** | `/#help` | Eight common problems, each with what to do first, what not to do, and what Devik does next |
-| **Services** | `/#services` | Seven services in everyday words, then the technical terms in smaller type, then "Hands-on with" logos |
-| **About Devik** | `/#about` | Photo, a few facts, and his own words (the line about working smarter is his, from the earlier site) |
-| **Automation** | `/#automation` | A real offboarding script beside the same steps in plain words. *Run* walks through it; nothing really runs |
-| **How it works, and what it costs** | `/#how` | Free call, then a fixed price for a project or a monthly fee for support |
-| **Health check** | `/#health` | Eight questions answered *Yes*, *No* or *Not sure*, a score ring, and what to fix first |
-| **Questions people ask** | `/#faq` | Twelve short answers in a native accordion |
-| **Get in touch** | `/#contact` | The message form (with an optional good time for a call), phone, email and call hours |
+| Section | Link | | What it is |
+| --- | --- | --- | --- |
+| **Hero** | `/#home` | live + | Slogan, two buttons, a working PowerShell window. *Added:* live call hours, a link to First aid |
+| **Services** | `/#services` | live | Six services, then one-off projects and ongoing support |
+| **Why Riva** | `/#why` | live | `Compare-Object $TypicalProvider $RivaComputech` |
+| **Automation** | `/#automation` | live | A real offboarding script. *Run* plays it; nothing really runs |
+| **First aid** | `/#firstaid` | **new** | Eight common problems: what to do first, what not to do, and what Devik does next |
+| **Health check** | `/#health` | live | Eight switches, a score, what to fix first, and a button that puts it in the message |
+| **About** | `/#about` | live | Photo, `Get-ADUser devik`, and his own words |
+| **Questions** | `/#faq` | **new** | Twelve short answers |
+| **Contact** | `/#contact` | live + | How it works, contact details and the message window. *Added:* a phone field, tap-to-call |
 
-**How the parts work**
+**What was built on top, and how it works**
 
-- **The hero box has no buttons to choose from.** The visitor types, presses Enter and lands on the
-  message form with their words already in it. A link such as `/?q=our+email+is+down#contact` does the same.
-  While they type, a line appears if their words fit a first-aid guide: *Sounds like "Our email is down".
-  See what to do first.* This is plain word matching in the browser (the `words` list in the script); nothing
-  is sent anywhere until they press *Send message*.
-- **Each first-aid guide has its own link** (`/#aid-email`, `#aid-hacked`, `#aid-lost`, `#aid-files`,
-  `#aid-network`, `#aid-leaver`, `#aid-move`, `#aid-itleft`), handy to text to a client. Wide screens show
-  the list beside the open guide; phones open them in place.
-- **Call hours** appear in the header as a live line (open now, or when the next slot starts) and in the
-  Contact section, where visitors elsewhere in the US also see them in their own time zone. The hours are
-  Eastern Time and live in four places: `OPEN` in the script, `hoursAvailable` in the JSON-LD, the Contact
-  section and the answer to "When can I call?". `HOURS` in `public/os/content.js`, `public/desktop/index.html`,
-  `public/card.html` and `public/llms.txt` say them too. Change one and `npm test` lists the rest.
-- **Health check:** *Not sure* counts as something to look at, not as a failure. The button at the end puts
-  the result in the message box. Nothing is sent until the visitor presses *Send message*.
-- **A forgiving form:** name, a phone number *or* an email, and a message, with clear error messages. If
-  sending fails, the message stays put and the page offers the visitor's own email app with it filled in.
-  The "I'm not a robot" box only loads when someone starts typing (see *The contact form*).
-- **Light and dark:** the page follows the visitor's device, and the footer has *Auto*, *Light* and *Dark*.
-  The hero, automation and contact sections are navy either way. The card page and rivaOS follow the same
-  choice. The colors are the variables at the top of the page's CSS.
-- **The taskbar** is the page's menu, kept quiet on purpose: line icons in one color, and the section on
-  screen is a little brighter with a small blue mark. Phones get five items (First aid, Services, About,
-  Health, Contact) and the bar slides away while someone is typing. Wide screens add *Top*, *Questions*, a
-  clock and *Request a free call*.
-- **Works without JavaScript:** every guide is open, the questions open and close, and the form still sends.
-  The slogan types itself once per visit, and not at all for visitors who ask for reduced motion.
-- **Fonts are served from this site** (`public/fonts/`: Inter, Space Mono, Cascadia Code, all under the open
-  SIL license), so the home page contacts no font service. The outside scripts are Google Analytics
-  and, once someone uses the form, Google reCAPTCHA.
-- **Readable:** Inter at 18px, strong contrast, controls at least 44px tall. The text-size buttons in the
-  footer go up to 22px and remember the choice.
-- **Old links still work:** `/#why` goes to About; `/#terminal`, `/#settings` and `/#files` open rivaOS.
-- **Page not found (`public/404.html`):** the same dark screen with a frown and a stop code, as a nod to the
-  earlier site's 404 page. (The home page itself has no face.)
+- **First aid.** Each guide has its own link (`/#aid-email`, `#aid-hacked`, `#aid-lost`, `#aid-files`,
+  `#aid-network`, `#aid-leaver`, `#aid-move`, `#aid-itleft`), handy to text to a client. Wide screens show the
+  list beside the open guide; phones open them in place.
+- **The terminal understands plain English.** Type "our email is down" or "I lost my laptop" and it prints the
+  matching guide, read from the First aid section, so there is only one copy to edit. It also answers questions
+  about cost and hours, and offers to send anything else to Devik. This is word matching in the browser (the
+  `WORDS` list in the script); nothing is sent anywhere. All the original commands still work.
+- **Call hours** appear at the top as a live line (a tap calls when it's a good time, otherwise it goes to the
+  form), and visitors elsewhere in the US also see them in their own time zone. The hours don't know about
+  holidays. They are written in several places; change them and `npm test` lists the ones that are left.
+- **Old links still work:** `/#help` goes to First aid; `/#terminal`, `/#settings` and `/#files` open rivaOS.
+
+**What was fixed on the way**
+
+- The message form no longer gets stuck when the "I'm not a robot" box can't load, and if sending fails the
+  message stays put, with a link that opens it in the visitor's own email app.
+- Google's reCAPTCHA loads when the form comes near, not on every visit. Fonts come from this site
+  (`public/fonts/`: Inter and Cascadia Code, under the open SIL license), so the page contacts no font service.
+- `cls` in the terminal no longer removes the prompt. Phones get labels under the taskbar icons, and nothing in
+  the terminal or the profile card is cut off.
+- Color contrast, heading order and screen-reader labels pass an automated accessibility check (axe), in light and dark.
+- Without JavaScript everything can still be read, and the form still posts.
 
 To change the wording, edit `public/index.html` directly, then run `npm test`. rivaOS has its own copy in
 `public/os/content.js`; if a service or the bio changes, update both, and `public/llms.txt` too.
@@ -100,21 +88,16 @@ nothing installed beyond Node.
 
 ### The digital business card
 
-`public/card.html` is the page at `/card`: photo, *Save contact*, call, email and a link to the free chat.
+`public/card.html` is the page at `/card`: photo, *Save contact*, email, call, website and hours.
 *Save contact* downloads `public/devik-patel.vcf`, which holds the same details plus the photo. If something
 changes, edit both. Search engines are asked to skip both, because the home page is the one to find.
 
-### How the copy is written
+### Keep it true
 
-- **Modest.** No "senior", "expert", "best" or "leading", no digs at other providers, and no promises
-  the business can't keep. Say what is done and let the reader judge.
-- **True today.** 10+ years of experience, no Microsoft certifications claimed, no testimonials until
-  there are real ones. Say *how* pricing works (fixed price or monthly fee) but not amounts. Replies come
-  "usually within a few hours", which is Devik's own wording; don't turn it into a guarantee.
-- **Plain, and in US spelling.** Short sentences. Name the business and the person ("Riva Computech",
-  "Devik Patel") rather than "we", so a sentence still makes sense when it is quoted on its own.
-- **First aid is advice people act on in a hurry.** Keep each step short and safe to do without help, and
-  check it against the maker's own documentation before changing it.
+The home page sets the tone. Whatever is added should be something Devik would say, and true today: 10+ years of
+experience, no Microsoft certifications claimed, no testimonials until there are real ones, no published prices.
+US spelling. First aid is advice people act on in a hurry, so keep each step short and safe to do without help,
+and check it against the maker's own documentation before changing it.
 
 ## Search engines and AI assistants
 
@@ -154,7 +137,7 @@ public/                     ← everything the browser downloads (Workers Static
   devik.jpg · devik-640.webp · devik-160.webp   ← Devik's photo
   admin.js                  ← the site editor, only loaded at /?admin
   email/riva-logo.png       ← logo in Devik's email signature. Don't delete or rename it
-  fonts/                    ← Inter, Space Mono, Cascadia Code, and their license
+  fonts/                    ← Inter, Cascadia Code, and their license
   desktop/index.html        ← rivaOS: boot screen, no-JS fallback, SVG sprite (logo + icons)
   os/
     main.js                 ← boot: mounts the file system, starts the shell
@@ -168,11 +151,10 @@ public/                     ← everything the browser downloads (Workers Static
     apps.js · icons.js · wallpapers.js
     apps/*.js               ← one module per app, loaded on first launch
     os.css                  ← Fluent design tokens + shell styles (apps carry their own CSS)
-  404.html                  ← "page not found": the dark screen with a frown
-  og.png                    ← share image (source: tools/og.html)
+  404.html                  ← "page not found": a PowerShell error with working links
+  og.png                    ← share image, shown when someone shares a link
   llms.txt                  ← plain-text summary of the business for AI assistants
   brand/ · assets/logos/ · favicon.* · robots.txt · sitemap.xml · _headers
-tools/og.html               ← source for the share image
 tools/check.mjs             ← npm test: do the facts agree, does every link lead somewhere
 print/business-card/        ← business card: print PDF, editable SVGs, preview (not deployed)
 src/worker.js               ← the Worker: /api/ping, /api/system, /api/version, /api/weather, /api/contact
@@ -274,12 +256,9 @@ for 30 minutes, and stores nothing. The User-Agent identifies the site, as MET N
 
 ## Share image
 
-`public/og.png` (1200×630) is rendered from `tools/og.html`, which mirrors the home page's hero: the dark
-screen, the logo, the slogan in Space Mono (white, then blue) and the bloom. To change it, edit that page,
-serve the repo root (`python3 -m http.server 8090`), open `http://localhost:8090/tools/og.html` at 1200×630
-and screenshot it. Then bump `?v=` on the `og:image` / `twitter:image` URLs in `public/index.html` and
-`public/desktop/index.html` (and the `image` line in the home page's JSON-LD) so LinkedIn, Slack and others
-fetch the new image instead of a cached one.
+`public/og.png` (1200×630) is the one from the live site. To replace it, save a new picture under the same name
+and add `?v=2` (then 3, and so on) to the `og:image` / `twitter:image` addresses in `public/index.html` and
+`public/desktop/index.html`, so LinkedIn, Slack and others fetch the new one.
 
 ## Editing the content
 
@@ -288,11 +267,11 @@ tagline, services, comparison, steps, health checks, profile and bio. The Welcom
 the terminal (`Get-Service`, `Get-ADUser devik`) all read from it. Email and phone live in `public/os/core.js`.
 
 Honesty rules for copy: **10+ years**, **no Microsoft certifications** (none are claimed), and
-**no testimonials** until there are real ones. See *How the copy is written* above for the rest.
+**no testimonials** until there are real ones. See *Keep it true* above.
 
 ## ⚠️ TODO (from Devik)
 
-1. **Put this site on the domain.** rivacomputech.com still shows Devik's earlier single-page site. Its files match
+1. **Put this site on the domain.** rivacomputech.com still shows the page this one is built on. Its files match
    `rivacomputech/test-website` on GitHub, whose README says a Cloudflare project deploys it from GitHub
    (`website` in its `wrangler.jsonc`). This repo's project is called `rivaos`. To switch, connect Devik's Cloudflare project to this repository (or a copy of it
    in his account, which also lets him use the site editor) and set `name` in `wrangler.jsonc` to that
@@ -302,13 +281,13 @@ Honesty rules for copy: **10+ years**, **no Microsoft certifications** (none are
    Confirm that's intended, or pick one.
 3. **Email.** The site and `/card` show devik.patel@rivacomputech.com. The printed card still shows the Gmail
    address; change it in `print/business-card/build.py` before the next print run.
-4. **Read the answers.** *First aid* and *Questions people ask* speak for Devik. He should read them once, in
+4. **Read the answers.** *First aid* and *Questions people ask* are new and speak for Devik in the first person. Devik should read them once, in
    particular the costs, the call hours, "Where does Riva Computech work?" and "Is Riva Computech the right
-   fit for my business?", and change anything that isn't how he'd put it.
+   fit for my business?", and change anything that isn't how they'd put it.
 
 ## Brand
 
-**Slogan:** *You mind your business. We'll mind your computers.*
+**Slogan:** *Senior-level IT. No ticket queue.*
 
 The logo is the **riva wordmark**: rounded, connected letters in brand blue **`#0067c0`**. Where the
 full name is needed, "COMPUTECH" is set in small, widely spaced capitals underneath. It's the Start
@@ -316,16 +295,16 @@ button, the boot screen, the Welcome header and the share image.
 
 | File | Use |
 | --- | --- |
-| `public/brand/riva-logo.svg` (= `public/logo.svg`) | The wordmark, brand blue, for light backgrounds |
+| `public/brand/riva-logo.svg` | The wordmark, brand blue, for light backgrounds |
 | `public/brand/riva-logo-white.svg` | White, for dark or photo backgrounds |
 | `public/brand/riva-icon.svg` | Square app icon: white wordmark on a blue tile (favicon, home-screen icon) |
-| `public/brand/riva-computech-logo.svg` · `-white.svg` | Full lockup: wordmark + COMPUTECH (outlined, no font needed) |
+| `public/brand/riva-computech-logo.svg` · `-white.svg` | Full lockup: wordmark + COMPUTECH (outlined, no font needed). `public/logo.svg` is the same file, used on the home page, `/card` and the 404 page |
 
 **Business card:** `print/business-card/` has the print-ready PDF (3.5 × 2 in, 1/8 in bleed), editable
 SVGs for both sides, and a preview. See its README for print and editing notes.
 
-In the site, the wordmark is one SVG symbol (`#rivaLogo` in `public/index.html`) coloured by the
-`--logo` token: `#0067c0` in light mode, `#3d9bf0` in dark mode so it stays readable.
+In dark mode the home page, `/card` and the 404 page turn the logo white. rivaOS draws the wordmark itself
+(`#rivaLogo` in `public/desktop/index.html`), colored by the `--logo` token: `#0067c0` light, `#3d9bf0` dark.
 
 rivaOS is an original design: the wallpapers, icons and artwork are drawn for this site, the Start button
 is the riva logo, and the Welcome app carries a trademark disclaimer, so it doesn't look affiliated with Microsoft.

@@ -1,14 +1,14 @@
 # Riva Computech
 
-> Riva Computech provides remote IT support for small businesses across the United States: Microsoft 365 and email, sign-ins and access, migrations, backups, device and email security, servers and networks, and PowerShell automation.
+> Senior-level IT. No ticket queue. Riva Computech provides remote Microsoft 365, Azure and infrastructure support for small businesses across the United States, direct from the engineer who does the work.
 
 This file is a plain summary of https://rivacomputech.com/ for AI assistants and other tools. Everything in it is also on the website.
 
 **Key facts**
 
 - Name: Riva Computech
-- What it is: IT support for small businesses
-- Owner and engineer: Devik Patel. 10+ years of hands-on IT (help desk, Windows Server, virtualization, Microsoft 365 and Azure). BSc in Information Technology. Speaks English and Gujarati.
+- What it is: IT support for small businesses, with a focus on Microsoft
+- Owner and senior engineer: Devik Patel. 10+ years of hands-on IT (help desk, Windows Server, virtualization, Microsoft 365 and Azure). BSc in Information Technology. Speaks English and Gujarati.
 - Who you deal with: Devik Patel, from the first message to the finished job. There is no help desk queue and no hand-off to someone else.
 - Cost: the first 30-minute call is free. After that the client gets a plan that says what needs to be done, in what order, and what it will cost, before any work starts. One-off jobs have a fixed price. Ongoing support is a simple monthly fee. No price list is published.
 - Kinds of work: one-off jobs (a migration, a new Microsoft 365 setup, a clean-up or a rebuild) and ongoing support (regular monitoring and maintenance, with a direct line when something breaks).
@@ -19,12 +19,12 @@ This file is a plain summary of https://rivacomputech.com/ for AI assistants and
 
 **Services**
 
-- Microsoft 365 and email: tenant setup and licensing, Exchange Online, SharePoint and OneDrive, ongoing admin and clean-up.
-- Sign-ins and access: logins and access (Entra ID, formerly Azure AD, and Active Directory), hybrid identity (cloud and on-premises logins), Group Policy (rules for every PC), Azure tenant management.
-- Moving to a new system: email and mailbox migration, tenant-to-tenant migration, file and data migration, planned cutovers.
-- Backups and recovery: backup and recovery, business continuity and disaster recovery, restore testing, monitoring and maintenance.
+- Microsoft 365: tenant setup and licensing, Exchange Online, SharePoint and OneDrive, ongoing admin and clean-up.
+- Azure and identity: logins and access (Entra ID, formerly Azure AD, and Active Directory), hybrid identity (cloud and on-premises logins), Group Policy (rules for every PC), Azure tenant management.
+- Migrations: email and mailbox migration, tenant-to-tenant migration, file and data migration, planned cutovers.
+- Backup and continuity: backup and recovery, business continuity and disaster recovery, restore testing, monitoring and maintenance.
 - Devices and security: laptop and phone management (Intune), endpoint and email security, threat monitoring (EDR and SIEM).
-- Servers and networks: on-premises servers and storage, virtual servers (VMware, Hyper-V and Citrix), firewalls, networks and VPNs, domains, DNS and file storage (NAS).
+- Infrastructure and network: on-premises servers and storage, virtual servers (VMware, Hyper-V and Citrix), firewalls, networks and VPNs, domains, DNS and file storage (NAS).
 - PowerShell automation: scripting repetitive admin, such as setting up a new hire or removing access when someone leaves.
 
 **Contact**
@@ -35,7 +35,7 @@ This file is a plain summary of https://rivacomputech.com/ for AI assistants and
 
 ## Pages
 
-- [Home page](https://rivacomputech.com/): first-aid guides, services, about Devik Patel, how it works and what it costs, a quick IT health check, common questions and the contact form.
+- [Home page](https://rivacomputech.com/): services, how Riva Computech differs from a typical provider, PowerShell automation, first-aid guides, a one-minute IT health check, about Devik Patel, common questions, how it works and the contact form. The terminal at the top also understands plain English, such as "our email is down".
 - First-aid guides, each a short list of what to do first and what not to do:
   - [Our email is down](https://rivacomputech.com/#aid-email)
   - [Someone clicked a bad link, or an account was hacked](https://rivacomputech.com/#aid-hacked)
