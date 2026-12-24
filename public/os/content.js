@@ -19,7 +19,7 @@ export const SERVICES = [
     keys: "m365 office 365 o365 exchange outlook email sharepoint onedrive tenant licence license licensing teams" },
   { id: "azure", name: "Azure & identity", glyph: "id", g: ["#33cbd5", "#08868f"], cmdlet: "Sync-Identity",
     blurb: "One identity per person, in the cloud and on-prem — with the right access.",
-    ticks: ["Azure tenant & cloud management", "Entra ID & Active Directory", "Hybrid identity", "Group Policy"],
+    ticks: ["Azure tenant & cloud management", "Logins & access (Entra ID & Active Directory)", "Hybrid identity (cloud + on-prem logins)", "Group Policy (rules for every PC)"],
     keys: "azure entra active directory ad identity group policy gpo hybrid sso cloud" },
   { id: "migrate", name: "Migrations", glyph: "move", g: ["#a184ff", "#5b3cd4"], cmdlet: "Move-Tenant",
     blurb: "Planned so carefully they're boring — the good kind of boring.",
@@ -31,11 +31,11 @@ export const SERVICES = [
     keys: "backup restore recovery disaster dr bcdr continuity ransomware" },
   { id: "security", name: "Devices & security", glyph: "laptop", g: ["#ff9a6b", "#d4471f"], cmdlet: "Protect-Endpoint",
     blurb: "Laptops managed, threats watched, inboxes defended.",
-    ticks: ["Intune device management", "Endpoint & email security", "EDR / SIEM monitoring"],
+    ticks: ["Laptop & phone management (Intune)", "Endpoint & email security", "Threat monitoring (EDR / SIEM)"],
     keys: "intune device devices mdm laptop security endpoint edr siem antivirus mfa bitlocker phishing" },
   { id: "infra", name: "Infrastructure & network", glyph: "server", g: ["#7d8ca3", "#3c495c"], cmdlet: "Optimize-Infrastructure",
     blurb: "Servers, networks and storage that just work — and keep working.",
-    ticks: ["On-prem servers & storage", "VMware, Hyper-V & Citrix", "Firewalls, networks & VPNs", "Domains, DNS & NAS"],
+    ticks: ["On-prem servers & storage", "Virtual servers (VMware, Hyper-V & Citrix)", "Firewalls, networks & VPNs", "Domains, DNS & file storage (NAS)"],
     keys: "server servers network firewall vpn vmware hyper-v hyperv citrix dns nas storage wifi domain" }
 ];
 
@@ -55,7 +55,7 @@ export const COMPARE = [
 
 export const STEPS = [
   ["Send a message", "A couple of lines is plenty."],
-  ["Free 30-minute chat", "We talk through your setup and what's bugging you."],
+  ["Free 30-minute call", "We talk through your setup and what's bugging you."],
   ["A clear plan", "What needs doing, in what order, and what it'll cost: a fixed price for projects, a simple monthly fee for support."],
   ["The work gets done", "By the same engineer you spoke to, start to finish."]
 ];
@@ -85,7 +85,7 @@ export const BIO = [
   "I'm the engineer behind Riva Computech — and the person you'll actually work with.",
   "I've spent more than ten years in hands-on IT: help desk, Windows Server, virtualization and, these days, a lot of Microsoft 365 and Azure. I keep a deliberately small client list, so I know your setup, you get a direct line to me, and the person who scopes the job is the person who does it.",
   "I work remotely with small businesses across the United States, and take calls in the evenings and on weekends, so your business hours stay free for your business.",
-  "And if a job needs doing twice, I'll probably write a PowerShell script for it."
+  "My focus is simple: efficiency, practical solutions, and working smarter. If a job needs doing twice, I'll probably write a PowerShell script for it."
 ];
 
 export const OFFBOARD_PS1 = `# Offboard-User.ps1 — every step, in order, every time.
@@ -126,6 +126,6 @@ export function rivaFiles() {
     "Scripts\\Offboard-User.ps1": OFFBOARD_PS1,
     "Services.lnk": { app: "services" },
     "Health Check.lnk": { app: "health" },
-    "Book a free chat.lnk": { app: "mail" }
+    "Request a free call.lnk": { app: "mail" }
   };
 }

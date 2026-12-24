@@ -27,10 +27,10 @@ No framework and no build step: plain HTML for the home page, native ES modules 
 | **Services** | `/#services` | Seven services in everyday words, then the technical terms in smaller type, then "Hands-on with" logos |
 | **About Devik** | `/#about` | Photo, a few facts, and his own words (the line about working smarter is his, from the earlier site) |
 | **Automation** | `/#automation` | A real offboarding script beside the same steps in plain words. *Run* walks through it; nothing really runs |
-| **How it works, and what it costs** | `/#how` | Free chat, then a fixed price for a project or a monthly fee for support |
+| **How it works, and what it costs** | `/#how` | Free call, then a fixed price for a project or a monthly fee for support |
 | **Health check** | `/#health` | Eight questions answered *Yes*, *No* or *Not sure*, a score ring, and what to fix first |
 | **Questions people ask** | `/#faq` | Twelve short answers in a native accordion |
-| **Get in touch** | `/#contact` | The message form, phone, email and call hours |
+| **Get in touch** | `/#contact` | The message form (with an optional good time for a call), phone, email and call hours |
 
 **How the parts work**
 
@@ -51,14 +51,19 @@ No framework and no build step: plain HTML for the home page, native ES modules 
   the result in the message box. Nothing is sent until the visitor presses *Send message*.
 - **A forgiving form:** name, a phone number *or* an email, and a message, with clear error messages. If
   sending fails, the message stays put and the page offers the visitor's own email app with it filled in.
+  The "I'm not a robot" box only loads when someone starts typing (see *The contact form*).
+- **Light and dark:** the page follows the visitor's device, and the footer has *Auto*, *Light* and *Dark*.
+  The hero, automation and contact sections are navy either way. The card page and rivaOS follow the same
+  choice. The colors are the variables at the top of the page's CSS.
 - **The taskbar** is the page's menu, kept quiet on purpose: line icons in one color, and the section on
   screen is a little brighter with a small blue mark. Phones get five items (First aid, Services, About,
   Health, Contact) and the bar slides away while someone is typing. Wide screens add *Top*, *Questions*, a
-  clock and *Book a free chat*.
+  clock and *Request a free call*.
 - **Works without JavaScript:** every guide is open, the questions open and close, and the form still sends.
   The slogan types itself once per visit, and not at all for visitors who ask for reduced motion.
 - **Fonts are served from this site** (`public/fonts/`: Inter, Space Mono, Cascadia Code, all under the open
-  SIL license), so the home page contacts no font service. Google Analytics is the one outside script.
+  SIL license), so the home page contacts no font service. The outside scripts are Google Analytics
+  and, once someone uses the form, Google reCAPTCHA.
 - **Readable:** Inter at 18px, strong contrast, controls at least 44px tall. The text-size buttons in the
   footer go up to 22px and remember the choice.
 - **Old links still work:** `/#why` goes to About; `/#terminal`, `/#settings` and `/#files` open rivaOS.
@@ -67,6 +72,24 @@ No framework and no build step: plain HTML for the home page, native ES modules 
 
 To change the wording, edit `public/index.html` directly, then run `npm test`. rivaOS has its own copy in
 `public/os/content.js`; if a service or the bio changes, update both, and `public/llms.txt` too.
+
+### Editing without code: `/?admin`
+
+Devik's site editor, fitted to this page. Open `https://rivacomputech.com/?admin`, then click any text to change
+it, or the photo to replace it (it is cropped square and saved in every size the site uses). *Title and
+description* sets what Google shows. Visitors never load the editor (`public/admin.js`).
+
+- **Publish** needs a GitHub access token. In GitHub: *Settings → Developer settings → Fine-grained tokens →
+  Generate new token*, choose *Only select repositories* and this repository, give it *Contents: Read and
+  write*, and set an expiry date. All the changes go in as one commit on the branch you name, and the site
+  redeploys from there. The token is the lock: without one, nobody can change anything.
+- GitHub's fine-grained tokens only work on repositories that belong to the person (or organization) making the
+  token. **If Devik is to publish, the repository has to be in his account**, not only shared with him.
+- **Edit and download** needs no token: it gives you the changed `index.html` to put in `public/`.
+- The token is kept until the browser tab is closed. If one ever leaks, revoke it in GitHub.
+- A question and its answer are updated in the structured data at the same time.
+- Not covered: phone, email and call hours (they appear in several files), the names of the first-aid
+  guides, adding or removing sections, and rivaOS and `llms.txt`, which have their own copy.
 
 ### Check before you publish: `npm test`
 
@@ -86,8 +109,8 @@ changes, edit both. Search engines are asked to skip both, because the home page
 - **Modest.** No "senior", "expert", "best" or "leading", no digs at other providers, and no promises
   the business can't keep. Say what is done and let the reader judge.
 - **True today.** 10+ years of experience, no Microsoft certifications claimed, no testimonials until
-  there are real ones. Say *how* pricing works (fixed price or monthly fee) but not amounts, and don't
-  guarantee a response time.
+  there are real ones. Say *how* pricing works (fixed price or monthly fee) but not amounts. Replies come
+  "usually within a few hours", which is Devik's own wording; don't turn it into a guarantee.
 - **Plain, and in US spelling.** Short sentences. Name the business and the person ("Riva Computech",
   "Devik Patel") rather than "we", so a sentence still makes sense when it is quoted on its own.
 - **First aid is advice people act on in a hurry.** Keep each step short and safe to do without help, and
@@ -112,7 +135,8 @@ the business.
 
 Once the site is live on `rivacomputech.com`:
 
-1. Add the site to [Google Search Console](https://search.google.com/search-console) and
+1. The domain is already verified in Search Console (Devik did this for the current site), so submit the
+   sitemap again there. For a new domain: add the site to [Google Search Console](https://search.google.com/search-console) and
    [Bing Webmaster Tools](https://www.bing.com/webmasters), and submit
    `https://rivacomputech.com/sitemap.xml` in both. (Bing also supplies Microsoft Copilot's answers.)
 2. In the Cloudflare dashboard, open **Security → Settings**, filter by **Bot traffic**, and open
@@ -128,6 +152,8 @@ public/                     ← everything the browser downloads (Workers Static
   card.html                 ← digital business card (/card)
   devik-patel.vcf           ← the contact file it saves
   devik.jpg · devik-640.webp · devik-160.webp   ← Devik's photo
+  admin.js                  ← the site editor, only loaded at /?admin
+  email/riva-logo.png       ← logo in Devik's email signature. Don't delete or rename it
   fonts/                    ← Inter, Space Mono, Cascadia Code, and their license
   desktop/index.html        ← rivaOS: boot screen, no-JS fallback, SVG sprite (logo + icons)
   os/
@@ -145,7 +171,7 @@ public/                     ← everything the browser downloads (Workers Static
   404.html                  ← "page not found": the dark screen with a frown
   og.png                    ← share image (source: tools/og.html)
   llms.txt                  ← plain-text summary of the business for AI assistants
-  brand/ · assets/logos/ · favicon.svg · favicon.ico · robots.txt · sitemap.xml · _headers
+  brand/ · assets/logos/ · favicon.* · robots.txt · sitemap.xml · _headers
 tools/og.html               ← source for the share image
 tools/check.mjs             ← npm test: do the facts agree, does every link lead somewhere
 print/business-card/        ← business card: print PDF, editable SVGs, preview (not deployed)
@@ -159,7 +185,7 @@ wrangler.jsonc              ← Cloudflare config
 
 | App | What it does |
 | --- | --- |
-| **Welcome** | The introduction: slogan, "Book a free 30-min chat", tiles into everything else. Opens at start-up. |
+| **Welcome** | The introduction: slogan, "Request a free 30-min call", tiles into everything else. Opens at start-up. |
 | **Riva Services** | The six services (plus *Ask about this*), **Why Riva** (`Compare-Object`), **How it works**. |
 | **Health Check** | Eight toggles → score ring → "fix these first" → pre-filled message to Devik. Nothing is sent. |
 | **About Devik** | Profile, `Get-ADUser devik` card, bio. |
@@ -224,11 +250,18 @@ Messages go to **Formspree** (`https://formspree.io/f/xvkkjper`, set in `public/
 which forwards them to the address set in the Formspree account (rivacomputech@gmail.com when this was written). In the Formspree dashboard it's worth turning on
 *Restrict to domain* (`rivacomputech.com`) once the domain is live. The form has a `_gotcha` honeypot.
 
+**"I'm not a robot".** Devik's Formspree form is set up with Google reCAPTCHA (v2, tick box). Both forms show the
+box, using `public/os/captcha.js`, which holds the public site key. The key belongs to rivacomputech.com, so
+the box is left out on any other address (localhost, a `*.workers.dev` preview), and Formspree may then refuse
+messages sent from there. If Devik ever turns reCAPTCHA off in Formspree, set `used` to `false` in that file.
+
 If Formspree can't be reached, the app tries the Worker's `/api/contact`, then opens the visitor's own
 email app with the message filled in, so an enquiry is never lost.
 
-**Optional: Cloudflare-native email instead of (or as well as) Formspree.** Once the domain is on Cloudflare:
-enable *Email Routing*, verify rivacomputech@gmail.com as a destination, then uncomment `send_email` in
+**Optional: Cloudflare-native email instead of (or as well as) Formspree.** ⚠️ Email for
+`@rivacomputech.com` runs on **Zoho Mail**, and turning on *Email Routing* would take over the domain's mail
+records and stop it. Only do this if the email has moved elsewhere, or use a subdomain. Then: enable
+*Email Routing*, verify rivacomputech@gmail.com as a destination, then uncomment `send_email` in
 `wrangler.jsonc` and deploy. `CONTACT_FROM` must be an address on the domain. To also keep every message
 in Workers KV: `npx wrangler kv namespace create INBOX` and uncomment `kv_namespaces`. The Worker validates
 input, blocks cross-site posts, rate-limits to 5 messages a minute per visitor, and strips header injection.
@@ -259,10 +292,12 @@ Honesty rules for copy: **10+ years**, **no Microsoft certifications** (none are
 
 ## ⚠️ TODO (from Devik)
 
-1. **Is this the site that's live?** When this was last checked (December 24, 2026), rivacomputech.com was
-   serving a different page, not the one in this repo: `/desktop/` and `/llms.txt` weren't found there.
-   Find out what the domain points at before expecting a change here to show up.
-   *Custom domain* under *Deploy to Cloudflare* has the steps to point it at this repo.
+1. **Put this site on the domain.** rivacomputech.com still shows Devik's earlier single-page site. Its files match
+   `rivacomputech/test-website` on GitHub, whose README says a Cloudflare project deploys it from GitHub
+   (`website` in its `wrangler.jsonc`). This repo's project is called `rivaos`. To switch, connect Devik's Cloudflare project to this repository (or a copy of it
+   in his account, which also lets him use the site editor) and set `name` in `wrangler.jsonc` to that
+   project's name, or move the domain as described in *Deploy to
+   Cloudflare*. Afterwards, send one real message through the form to check that it arrives.
 2. **Phone numbers.** The website shows (313) 405-7164; the printed card and `/card` show (734) 765-9182.
    Confirm that's intended, or pick one.
 3. **Email.** The site and `/card` show devik.patel@rivacomputech.com. The printed card still shows the Gmail

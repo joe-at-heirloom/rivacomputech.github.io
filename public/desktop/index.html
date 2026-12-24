@@ -36,7 +36,8 @@
 <script>
 (function(){var r=document.documentElement,s={};r.classList.add('js');
 try{s=JSON.parse(localStorage.getItem('rivaos:settings')||'{}')||{}}catch(e){}
-var t=s.theme;if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+var t=s.theme;try{if(t!=='light'&&t!=='dark')t=localStorage.getItem('rc-theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 r.setAttribute('data-theme',t);
 if(s.motion==='reduce'||(s.motion!=='full'&&matchMedia('(prefers-reduced-motion: reduce)').matches))r.classList.add('rm');})();
 </script>

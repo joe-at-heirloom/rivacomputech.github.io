@@ -34,7 +34,7 @@ export default function welcome(win) {
       <h2 class="ph">${esc(SLOGAN[0])}<br><span class="hl">${esc(SLOGAN[1])}</span></h2>
       <p class="lede">${esc(LEDE)}</p>
       <div class="cta">
-        <button class="btn accent lg" type="button" data-go="mail">${glyph("chat")}Book a free 30-min chat</button>
+        <button class="btn accent lg" type="button" data-go="mail">${glyph("chat")}Request a free 30-min call</button>
         <button class="btn lg" type="button" data-go="services">See services</button>
       </div>
       <ul class="meta-row"><li>${glyph("check")}10+ years hands-on</li><li>${glyph("check")}One engineer, start to finish</li><li>${glyph("check")}Evenings &amp; weekends too</li></ul>

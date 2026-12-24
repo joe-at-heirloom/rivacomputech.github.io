@@ -45,7 +45,7 @@ ${PROFILE.map(([k, v]) => `<span class="c-h">${esc((k + "           ").slice(0, 
       <h2 class="ph">Hi, I'm Devik.</h2>
       ${BIO.map(p => `<p>${esc(p)}</p>`).join("")}
       <div class="sign"><img class="avatar sm" src="/devik-160.webp" alt="" width="36" height="36"><span><b>Devik Patel</b><small>Owner, Riva Computech</small></span></div>
-      <div class="cta"><button class="btn accent lg" type="button" data-go="mail">${glyph("chat")}Book a free 30-min chat</button><button class="btn lg" type="button" data-go="services">See services</button></div>
+      <div class="cta"><button class="btn accent lg" type="button" data-go="mail">${glyph("chat")}Request a free 30-min call</button><button class="btn lg" type="button" data-go="services">See services</button></div>
     </div>
   </div></div>`;
   page.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) os.launch(b.dataset.go); });

@@ -331,7 +331,7 @@ export function createShell({ host, cwd = fs.RIVA, onExit, onClear }) {
       const topic = c.args[0]?.v?.toLowerCase();
       if (topic && HELP[topic]) { c.fmt(""); c.fmt("NAME", { cls: "c-h" }); c.fmt("    " + display(topic)); c.fmt(""); c.fmt("SYNOPSIS", { cls: "c-h" }); c.fmt("    " + HELP[topic]); c.fmt(""); return; }
       c.fmt(""); c.fmt("rivaOS PowerShell " + VERSION + " — a friendly subset. Try one of these:", { cls: "c-w" }); c.fmt("");
-      const groups = [["Riva Computech", [["Get-Service", "What Riva Computech looks after"], ["Get-ADUser devik", "Who you'll be working with"], ["Test-ITHealth", "The one-minute health check"], ["Invoke-Migration", "Watch a (simulated) migration"], ["Invoke-Automation", "Open Offboard-User.ps1"], ["book", "Book a free 30-min chat"]]],
+      const groups = [["Riva Computech", [["Get-Service", "What Riva Computech looks after"], ["Get-ADUser devik", "Who you'll be working with"], ["Test-ITHealth", "The one-minute health check"], ["Invoke-Migration", "Watch a (simulated) migration"], ["Invoke-Automation", "Open Offboard-User.ps1"], ["book", "Request a free 30-min call"]]],
         ["Files", [["ls / dir", "List a folder"], ["cd <folder>", "Change folder"], ["cat <file>", "Show a file"], ["mkdir / ni", "New folder / file"], ["cp · mv · rm", "Copy, move, delete"], ["echo hi > a.txt", "Write to a file"], ["tree", "Show the folder tree"]]],
         ["System", [["Get-Process / kill", "Open windows"], ["start <app|file>", "Open something"], ["notepad <file>", "Edit a file"], ["Get-ComputerInfo", "About this PC"], ["Test-Connection", "Ping the Cloudflare edge"], ["Get-Weather", "Local weather"], ["irm <url>", "Call a web API"], ["cls · history · exit", ""]]]];
       groups.forEach(([g, rows]) => { c.fmt(g, { cls: "c-h" }); rows.forEach(([a, b]) => c.emit("  " + pad(a, 22) + b, { html: "  " + `<span class="c-y">${esc(pad(a, 22))}</span>` + esc(b) })); c.fmt(""); });
@@ -494,7 +494,7 @@ export function createShell({ host, cwd = fs.RIVA, onExit, onClear }) {
     "format-table": c => (c.input || []).forEach(r => c.emit(r.text, r)),
     "test-connection": async c => {
       const a = c.bind({ params: ["targetname", "count"], switches: ["quiet"], pos: [0] }); const tgt = String(a.targetname || "rivacomputech.com"); const n = Math.min(+a.count || 4, 10);
-      if (/devik|riva(?!computech\.com)/i.test(tgt) && !/\./.test(tgt)) { c.emit(""); c.emit(`Pinging ${tgt} with 32 bytes of data:`); c.emit("Reply from devik: time<1 business day"); c.emit("Reply from devik: evenings & weekends too"); c.emit("Reply from devik: anywhere in the US"); c.emit(""); return; }
+      if (/devik|riva(?!computech\.com)/i.test(tgt) && !/\./.test(tgt)) { c.emit(""); c.emit(`Pinging ${tgt} with 32 bytes of data:`); c.emit("Reply from devik: usually within a few hours"); c.emit("Reply from devik: evenings & weekends too"); c.emit("Reply from devik: anywhere in the US"); c.emit(""); return; }
       const s = await system();
       if (!s) { c.say("# The Cloudflare Worker isn't running here (static preview), so there's no edge to ping.", "c-gr"); return; }
       c.emit(""); c.emit(`Pinging ${tgt} [Cloudflare edge ${s.colo}] with 32 bytes of data:`);

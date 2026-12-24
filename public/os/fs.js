@@ -246,7 +246,7 @@ function seedUser() {
   const lnk = (dir, name, app, args) => write(join(dir, name + ".lnk"), json({ app, args }), { mime: SHORTCUT });
   lnk(DESKTOP, "Riva Services", "services");
   lnk(DESKTOP, "Health Check", "health");
-  lnk(DESKTOP, "Book a free chat", "mail");
+  lnk(DESKTOP, "Request a free call", "mail");
   lnk(DESKTOP, "Terminal", "terminal");
   write(join(DESKTOP, "Read me.txt"),
 `Welcome to rivaOS 👋
@@ -263,7 +263,7 @@ Things to try
   • Start → Settings → Personalization to change the wallpaper
 
 Need help with your real Microsoft 365 or Azure setup?
-Open "Book a free chat" on the desktop. You'll be talking to Devik.
+Open "Request a free call" on the desktop. You'll be talking to Devik.
 `);
   write(join(DOCS, "Notes.txt"), "Things to ask Devik:\n- \n- \n- \n");
   write(join(DOCS, "Scripts\\Hello.ps1"),

@@ -95,7 +95,12 @@ export const settings = {
   data: Object.assign({}, DEFAULTS, store.get("settings", {})),
   get(k) { return this.data[k]; },
   set(k, v) { this.data[k] = v; store.set("settings", this.data); this.apply(); bus.emit("settings", { key: k, value: v }); },
-  theme() { const t = this.data.theme; return t === "light" || t === "dark" ? t : (mqDark.matches ? "dark" : "light"); },
+  // "auto" follows the choice made on the home page (its footer has Light and Dark), then the device.
+  theme() {
+    let t = this.data.theme;
+    if (t !== "light" && t !== "dark") try { t = localStorage.getItem("rc-theme"); } catch {}
+    return t === "light" || t === "dark" ? t : (mqDark.matches ? "dark" : "light");
+  },
   apply() {
     const s = this.data;
     root.setAttribute("data-theme", this.theme());

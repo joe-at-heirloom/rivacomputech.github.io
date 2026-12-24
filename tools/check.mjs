@@ -5,6 +5,7 @@
  *  2. Phone, email and call hours are the same everywhere they appear.
  *  3. Every internal link, image, font and #anchor points at something that exists.
  *  4. Every first-aid guide is wired up: a button, a panel, and a rule in the word matcher.
+ *  5. The files that other things depend on are still here.
  */
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -80,6 +81,12 @@ for (const [, hash] of llms.matchAll(/rivacomputech\.com\/#([\w-]+)/g)) check(ho
 const guides = [...home.matchAll(/class="pick"[^>]*aria-controls="([^"]+)"/g)].map(m => m[1]);
 check(guides.length > 0, "First aid: no guides found.");
 guides.forEach(g => { check(home.includes(`['${g}',/`), `First aid: ${g} has no rule in the word matcher.`); check(llms.includes("#" + g), `llms.txt: ${g} is missing.`); });
+
+/* 5. files used from outside the site */
+check(existsSync(join(PUB, "email/riva-logo.png")), "email/riva-logo.png is missing: Devik's email signature loads it from the website.");
+const reply = home.match(/usually within ([^.<]+)/)[1];
+for (const [name, s] of Object.entries({ "index.html": home, "llms.txt": llms, "os/apps/mail.js": read("os/apps/mail.js") }))
+  for (const m of s.matchAll(/(?:usually within|usually get a reply within|usually replies within) ([^.<]+)/g)) check(m[1] === reply, `${name}: says replies come within ${m[1]}, not ${reply}.`);
 
 if (problems.length) {
   console.error(`✗ ${problems.length} problem${problems.length > 1 ? "s" : ""}:\n` + problems.map(p => "  - " + p).join("\n"));

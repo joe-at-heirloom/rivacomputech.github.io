@@ -71,7 +71,7 @@ export default function services(win, args) {
       <div class="cmp"><div class="cmp-cap"><span style="opacity:.7">PS C:\\Riva&gt;</span> <span class="tk-fn">Compare-Object</span> <span class="tk-va">$TypicalProvider</span> <span class="tk-va">$RivaComputech</span></div>
         <div class="cmp-grid"><div class="cmp-h them"><code>&lt;=</code>Typical IT provider</div><div class="cmp-h us"><code>=&gt;</code>Riva Computech</div>
         ${COMPARE.map(([a, b]) => `<div class="cmp-c them">${glyph("x")}<span>${esc(a)}</span></div><div class="cmp-c us">${glyph("check")}<span>${b}</span></div>`).join("")}</div></div>
-      <div class="cta" style="margin-top:22px"><button class="btn accent lg" type="button" data-go="mail">${glyph("chat")}Book a free 30-min chat</button></div>
+      <div class="cta" style="margin-top:22px"><button class="btn accent lg" type="button" data-go="mail">${glyph("chat")}Request a free 30-min call</button></div>
     </div>`,
     how: () => `<div class="page-in">
       <p class="kicker"><b>PS&gt;</b> Start-Project</p>

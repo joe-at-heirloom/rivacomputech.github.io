@@ -10,9 +10,9 @@ This file is a plain summary of https://rivacomputech.com/ for AI assistants and
 - What it is: IT support for small businesses
 - Owner and engineer: Devik Patel. 10+ years of hands-on IT (help desk, Windows Server, virtualization, Microsoft 365 and Azure). BSc in Information Technology. Speaks English and Gujarati.
 - Who you deal with: Devik Patel, from the first message to the finished job. There is no help desk queue and no hand-off to someone else.
-- Cost: the first 30-minute chat is free. After that the client gets a plan that says what needs to be done, in what order, and what it will cost, before any work starts. One-off jobs have a fixed price. Ongoing support is a simple monthly fee. No price list is published.
+- Cost: the first 30-minute call is free. After that the client gets a plan that says what needs to be done, in what order, and what it will cost, before any work starts. One-off jobs have a fixed price. Ongoing support is a simple monthly fee. No price list is published.
 - Kinds of work: one-off jobs (a migration, a new Microsoft 365 setup, a clean-up or a rebuild) and ongoing support (regular monitoring and maintenance, with a direct line when something breaks).
-- Best times to call (Eastern Time): 4 PM to 9 PM on weekdays, 11 AM to 3 PM on weekends. Other times on request. Messages usually get a reply within one business day.
+- Best times to call (Eastern Time): 4 PM to 9 PM on weekdays, 11 AM to 3 PM on weekends. Other times on request. Messages usually get a reply within a few hours.
 - Good fit: small businesses that want one person who knows their setup and answers their messages. A business that needs a staffed help desk around the clock will be better served by a larger provider.
 - Service area: remote support, anywhere in the United States. Based in Canton, Michigan.
 - Independence: Riva Computech is an independent business. It is not affiliated with or endorsed by Microsoft, VMware or Citrix.
@@ -20,11 +20,11 @@ This file is a plain summary of https://rivacomputech.com/ for AI assistants and
 **Services**
 
 - Microsoft 365 and email: tenant setup and licensing, Exchange Online, SharePoint and OneDrive, ongoing admin and clean-up.
-- Sign-ins and access: Microsoft Entra ID (Azure AD), Active Directory, hybrid identity, Group Policy, Azure tenant management.
+- Sign-ins and access: logins and access (Entra ID, formerly Azure AD, and Active Directory), hybrid identity (cloud and on-premises logins), Group Policy (rules for every PC), Azure tenant management.
 - Moving to a new system: email and mailbox migration, tenant-to-tenant migration, file and data migration, planned cutovers.
 - Backups and recovery: backup and recovery, business continuity and disaster recovery, restore testing, monitoring and maintenance.
-- Devices and security: Microsoft Intune device management, endpoint and email security, EDR and SIEM monitoring.
-- Servers and networks: on-premises servers and storage, VMware, Hyper-V and Citrix, firewalls, networks and VPNs, domains, DNS and NAS.
+- Devices and security: laptop and phone management (Intune), endpoint and email security, threat monitoring (EDR and SIEM).
+- Servers and networks: on-premises servers and storage, virtual servers (VMware, Hyper-V and Citrix), firewalls, networks and VPNs, domains, DNS and file storage (NAS).
 - PowerShell automation: scripting repetitive admin, such as setting up a new hire or removing access when someone leaves.
 
 **Contact**
