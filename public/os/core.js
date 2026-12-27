@@ -9,10 +9,10 @@ export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const reduced = () => root.classList.contains("rm");
 export const uid = () => Math.random().toString(36).slice(2, 10);
 
-export const EMAIL = "devik.patel@rivacomputech.com";
+export const EMAIL = "rivacomputech@gmail.com";
 export const PHONE = "+1 (313) 405-7164";
 export const PHONE_TEL = "+13134057164";
-/** Contact form endpoint (Formspree). Where its messages are delivered is set in the Formspree dashboard. */
+/** Contact form endpoint (Formspree). Messages go to rivacomputech@gmail.com. */
 export const FORMSPREE = "https://formspree.io/f/xvkkjper";
 export const VERSION = "26.11";
 
@@ -95,12 +95,7 @@ export const settings = {
   data: Object.assign({}, DEFAULTS, store.get("settings", {})),
   get(k) { return this.data[k]; },
   set(k, v) { this.data[k] = v; store.set("settings", this.data); this.apply(); bus.emit("settings", { key: k, value: v }); },
-  // "auto" follows the choice made on the home page (its footer has Light and Dark), then the device.
-  theme() {
-    let t = this.data.theme;
-    if (t !== "light" && t !== "dark") try { t = localStorage.getItem("rc-theme"); } catch {}
-    return t === "light" || t === "dark" ? t : (mqDark.matches ? "dark" : "light");
-  },
+  theme() { const t = this.data.theme; return t === "light" || t === "dark" ? t : (mqDark.matches ? "dark" : "light"); },
   apply() {
     const s = this.data;
     root.setAttribute("data-theme", this.theme());

@@ -66,7 +66,7 @@ export async function initShell() {
   }
   addEventListener("hashchange", () => openRoute(location.hash));
   hideBoot();
-  if (!store.get("tipShown") && !wm.compact) setTimeout(() => { store.set("tipShown", 1); notify({ title: "Welcome to rivaOS", body: "Everything here works. Try dragging a window to the screen edge.", app: "welcome", actions: [{ label: "Request a free call", run: () => launch("mail") }] }); }, 5000);
+  if (!store.get("tipShown") && !wm.compact) setTimeout(() => { store.set("tipShown", 1); notify({ title: "Welcome to rivaOS", body: "Everything here works. Try dragging a window to the screen edge.", app: "welcome", actions: [{ label: "Book a free chat", run: () => launch("mail") }] }); }, 5000);
 }
 function hideBoot() {
   const b = $("#boot"); if (!b) return;
@@ -498,7 +498,7 @@ function renderStartBody() {
   }
   const rec = settings.get("showRecent") ? recent().slice(0, 6) : [];
   const recs = rec.map(p => { const n = fs.stat(p); return `<button class="rec" type="button" data-open="${esc(p)}">${fileIcon(n, 32, { thumb: false })}<span><b>${esc(fs.displayName(n))}</b><small>${ago(n.mtime)}</small></span></button>`; });
-  const sugg = [["mail", "Request a free 30-min call", "Talk it through with Devik"], ["health", "Run the IT health check", "8 questions · about a minute"], ["services", "See what Riva looks after", "Microsoft 365, Azure, migrations…"], ["terminal", "Try the PowerShell terminal", "Type help to start"]];
+  const sugg = [["mail", "Book a free 30-min chat", "Talk it through with Devik"], ["health", "Run the IT health check", "8 questions · about a minute"], ["services", "See what Riva looks after", "Microsoft 365, Azure, migrations…"], ["terminal", "Try the PowerShell terminal", "Type help to start"]];
   while (recs.length < 4 && sugg.length) { const [id, t, s] = sugg.shift(); recs.push(`<button class="rec" type="button" data-launch="${id}">${appIcon(id, 32)}<span><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`); }
   body.innerHTML = `<div class="st-h"><span>Pinned</span><button class="btn" type="button" data-view="all">All apps${glyph("chev-r")}</button></div>
     <div class="pins">${START_PINS.map(pinHTML).join("")}</div>
@@ -521,7 +521,7 @@ const SETTINGS_INDEX = [
   ["Accent color", "Personalization", "palette", "settings:personalization", "accent color colour"],
   ["About this PC", "System", "info", "settings:about", "about pc system device specs version cloudflare edge"],
   ["Storage & reset", "Privacy & storage", "disk", "settings:privacy", "storage reset clear data privacy"],
-  ["Copy Devik's email", EMAIL, "copy", "act:copy", "email copy address"],
+  ["Copy Devik's email", "rivacomputech@gmail.com", "copy", "act:copy", "email copy address"],
   ["Lock", "Power", "lock", "act:lock", "lock sleep screen"],
   ["Restart", "Power", "refresh", "act:restart", "restart reboot reload"],
   ["Shut down", "Power", "power", "act:shutdown", "shut down off power"]
@@ -665,7 +665,7 @@ async function renderWidgets() {
       <div class="wg wg-weather" id="wg-wx"><h4>${glyph("weather")}Weather</h4><div class="spin" style="border-color:rgba(255,255,255,.3);border-top-color:#fff"></div></div>
       <div class="wg wg-riva"><h4>${appIcon("welcome", 16)}Riva Computech</h4><span class="pill"><span class="dot"></span>${esc(STATUS)}</span>
         <p>Microsoft 365, Azure &amp; infrastructure help for small businesses.</p>
-        <div class="btns"><button class="btn accent" type="button" data-w="mail">Request a free call</button><button class="btn" type="button" data-w="health">Health check</button></div></div>
+        <div class="btns"><button class="btn accent" type="button" data-w="mail">Book a free chat</button><button class="btn" type="button" data-w="health">Health check</button></div></div>
       <div class="wg wg-edge" id="wg-edge"><h4>${glyph("globe")}Served from the edge</h4><div class="spin"></div></div>
       <div class="wg wg-tip"><h4>${glyph("sparkle")}Tip</h4><p>${TIPS[Math.floor(Math.random() * TIPS.length)]}</p></div>
       <div class="wg wide"><h4>${glyph("briefcase")}Services</h4><div style="display:flex;flex-wrap:wrap;gap:8px">${SERVICES.map(s => `<button class="btn" type="button" data-w="services" data-focus="${s.id}"><span class="app-ico" style="--s:18px;--g1:${s.g[0]};--g2:${s.g[1]}">${glyph(s.glyph)}</span>${esc(s.name)}</button>`).join("")}</div></div>
@@ -718,7 +718,7 @@ async function shutdown() {
   track("power", { action: "shutdown" });
   const el = await powerScreen("Shutting down", 1500);
   wm.list().forEach(w => w.close(true));
-  el.innerHTML = `<button class="power-btn" type="button" aria-label="Power on">${glyph("power")}</button><div class="msg">rivaOS is off.</div><small>Riva Computech is still around: call on evenings and weekends.</small>`;
+  el.innerHTML = `<button class="power-btn" type="button" aria-label="Power on">${glyph("power")}</button><div class="msg">rivaOS is off.</div><small>Riva Computech is still on call: evenings, weekends &amp; holidays.</small>`;
   const b = $(".power-btn", el); b.focus(); b.addEventListener("click", () => { location.hash = ""; location.reload(); });
 }
 

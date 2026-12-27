@@ -1,10 +1,9 @@
 /* Contact: a mail-compose window.
    Delivery order: Formspree (primary) → the Cloudflare Worker's /api/contact (if email is configured there)
    → the visitor's own email app (mailto:), so a message can always get through. */
-import { h, $, $$, esc, root, glyph, injectCSS, os, api, EMAIL, PHONE, PHONE_TEL, FORMSPREE, copyText, track, sound } from "../core.js";
+import { h, $, $$, esc, glyph, injectCSS, os, api, EMAIL, PHONE, PHONE_TEL, FORMSPREE, copyText, track, sound } from "../core.js";
 import * as fs from "../fs.js";
 import { STEPS, HOURS } from "../content.js";
-import { mount as mountCaptcha } from "../captcha.js";
 import "./common.js";
 
 injectCSS("mail", `
@@ -39,7 +38,6 @@ injectCSS("mail", `
 .m-msg{flex:1;display:flex;padding:14px 22px;min-height:180px}
 .m-msg textarea{flex:1;resize:none;border:0;background:transparent;font-size:14.5px;line-height:1.6}
 .m-msg textarea:focus{border:0;padding-bottom:8px;background:transparent}
-.m-robot{padding:0 22px 12px;min-height:90px}
 .m-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;border-top:1px solid var(--divider);background:var(--mica);flex-wrap:wrap}
 .m-status{font-size:13px;color:var(--text-2)}
 .m-status.bad{color:var(--bad)}
@@ -61,7 +59,6 @@ injectCSS("mail", `
 :root.compact .m-chips{padding:10px 14px}
 :root.compact .m-msg{padding:10px 14px;min-height:160px}
 :root.compact .m-foot{padding:10px 14px}
-:root.compact .m-robot{padding:0 14px 10px}
 :root.compact .ml-side{padding:20px 16px}
 :root.compact .m-to{font-size:12.5px}
 :root.compact .m-to em{display:block}
@@ -77,10 +74,10 @@ export default function mail(win, args) {
   <aside class="ml-side">
     <p class="kicker"><b>PS&gt;</b> Send-MailMessage</p>
     <h2 class="ph">Let's scope your project.</h2>
-    <p class="lede">Got a project in mind, or something that just won't stay fixed? Tell me a little about it and you'll get a straight answer from me — usually within a few hours.</p>
+    <p class="lede">Tell us what you're running and what's giving you trouble. You'll get a straight answer from Devik — usually within one business day.</p>
     <ol class="ml-steps">${STEPS.map(([b, s]) => `<li><div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join("")}</ol>
     <div class="direct">
-      <div class="row">${glyph("mail")}<span class="row-t"><small>Email</small><a href="mailto:${EMAIL}">${EMAIL.replace("@", "@<wbr>")}</a></span><button class="ibtn" type="button" data-copy="${EMAIL}" aria-label="Copy email" data-tip="Copy">${glyph("copy")}</button></div>
+      <div class="row">${glyph("mail")}<span class="row-t"><small>Email</small><a href="mailto:${EMAIL}">${EMAIL}</a></span><button class="ibtn" type="button" data-copy="${EMAIL}" aria-label="Copy email" data-tip="Copy">${glyph("copy")}</button></div>
       <div class="row">${glyph("phone")}<span class="row-t"><small>Phone</small><a href="tel:${PHONE_TEL}">${PHONE}</a></span><button class="ibtn" type="button" data-copy="${PHONE}" aria-label="Copy phone number" data-tip="Copy">${glyph("copy")}</button></div>
       <div class="row">${glyph("clock")}<span class="row-t"><small>Hours</small><b>${esc(HOURS)}</b></span></div>
     </div>
@@ -88,26 +85,20 @@ export default function mail(win, args) {
   <div class="ml-main">
     <form class="ml-form" novalidate>
       <input type="text" name="company_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="m-row"><span class="m-lbl">To</span><span class="m-to"><img class="avatar xs" src="/devik-160.webp" alt="" width="22" height="22"><span>Devik Patel <em>&lt;${EMAIL}&gt;</em></span></span></div>
+      <div class="m-row"><span class="m-lbl">To</span><span class="m-to"><span class="avatar xs" aria-hidden="true">DP</span><span>Devik Patel <em>&lt;${EMAIL}&gt;</em></span></span></div>
       <div class="m-row m-from"><label class="m-lbl" for="m-name-${win.id}">From</label>
         <input class="field" id="m-name-${win.id}" name="name" placeholder="Your name" autocomplete="name" required>
         <input class="field" name="email" type="email" placeholder="you@company.com" autocomplete="email" aria-label="Your email" required></div>
       <div class="m-row"><label class="m-lbl" for="m-sub-${win.id}">Subject</label><input class="field" id="m-sub-${win.id}" name="subject" placeholder="Tenant migration, M365 setup, backups…"></div>
-      <div class="m-row"><label class="m-lbl" for="m-when-${win.id}">When</label><input class="field" id="m-when-${win.id}" name="preferred_time" autocomplete="off" placeholder="A good day and time for a call, optional"></div>
       <div class="m-chips" role="group" aria-label="Quick subjects">${CHIPS.map(c => `<button class="chip" type="button" aria-pressed="false">${esc(c)}</button>`).join("")}</div>
       <div class="m-msg"><textarea class="field" name="message" required aria-label="Message" placeholder="What are you running, and what's giving you trouble?"></textarea></div>
-      <div class="m-robot" hidden></div>
       <div class="m-foot"><span class="m-status" role="status" aria-live="polite"></span><button class="btn accent lg" type="submit">${glyph("send")}<span>Send</span></button></div>
     </form>
-    <div class="m-sent" hidden><div class="tick">${glyph("check")}</div><h3>Message sent</h3><p>Devik usually replies within a few hours.</p><p style="font-size:12.5px">A copy is in Documents › Sent.</p><button class="btn" type="button" id="m-again">Write another</button></div>
+    <div class="m-sent" hidden><div class="tick">${glyph("check")}</div><h3>Message sent</h3><p>Devik usually replies within one business day.</p><p style="font-size:12.5px">A copy is in Documents › Sent.</p><button class="btn" type="button" id="m-again">Write another</button></div>
   </div>`;
   win.body.append(wrap);
   const form = $("form", wrap), F = n => form.elements[n], status = $(".m-status", wrap), sendB = $("[type=submit]", form);
   const set = (t, cls = "") => { status.textContent = t; status.className = "m-status " + cls; };
-  // The "I'm not a robot" box is only fetched once someone starts on the form.
-  let robot = null, robotLoad = null;
-  const getRobot = () => robotLoad ||= mountCaptcha($(".m-robot", wrap), () => root.getAttribute("data-theme") === "dark").then(x => { robot = x; });
-  form.addEventListener("input", getRobot);
   function prefill(a = {}) {
     if (a.subject) { F("subject").value = a.subject; syncChips(); }
     if (a.message) F("message").value = a.message;
@@ -131,29 +122,26 @@ export default function mail(win, args) {
   form.addEventListener("input", e => e.target.classList?.remove("invalid"));
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    const d = { name: F("name").value.trim(), email: F("email").value.trim(), subject: F("subject").value.trim(), when: F("preferred_time").value.trim(), message: F("message").value.trim(), company_website: F("company_website").value };
+    const d = { name: F("name").value.trim(), email: F("email").value.trim(), subject: F("subject").value.trim(), message: F("message").value.trim(), company_website: F("company_website").value };
     const bad = [!d.name && "name", !isEmail(d.email) && "email", !d.message && "message"].filter(Boolean);
     bad.forEach(n => F(n).classList.add("invalid"));
     if (bad.length) { set(bad.includes("email") && d.email ? "That email address doesn't look right." : "Please add your name, email and a message.", "bad"); F(bad[0]).focus(); sound("error"); return; }
     sendB.disabled = true; set("Sending…");
-    await getRobot();
-    if (robot?.works && !robot.token()) { set("Please tick “I'm not a robot”, then send again.", "bad"); sendB.disabled = false; return; }
     // 1. Formspree
     try {
       const r = await viaFormspree(d);
       if (r.ok) { sent(d, "formspree"); return; }
-      robot?.reset();
-      if ((r.status === 422 || r.status === 400) && !/captcha/i.test(r.error || "")) { set(r.error || "Please check the form and try again.", "bad"); sendB.disabled = false; return; }
+      if (r.status === 422 || r.status === 400) { set(r.error || "Please check the form and try again.", "bad"); sendB.disabled = false; return; }
     } catch { /* network or blocked: try the next route */ }
     // 2. The Cloudflare Worker (only answers 200 when an email binding or KV inbox is configured)
     try {
-      await api("contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...d, message: d.message + (d.when ? `\n\nA good time for a call: ${d.when}` : "") }) }, 15000);
+      await api("contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) }, 15000);
       sent(d, "worker");
     } catch (err) {
       if (err.status === 429) { set("You've sent a few already — please wait a minute and try again.", "bad"); sendB.disabled = false; return; }
       if (err.status === 400) { set(err.body?.error || "Please check the form and try again.", "bad"); sendB.disabled = false; return; }
       // 3. Nothing else worked: hand off to the visitor's email app.
-      const body = `${d.message}\n\n— ${d.name} <${d.email}>${d.when ? `\nA good time for a call: ${d.when}` : ""}`;
+      const body = `${d.message}\n\n— ${d.name} <${d.email}>`;
       location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(d.subject || "New inquiry from rivacomputech.com")}&body=${encodeURIComponent(body)}`;
       set("Opening your email app… If nothing happens, email " + EMAIL + " directly.", "ok");
       sendB.disabled = false;
@@ -167,14 +155,14 @@ export default function mail(win, args) {
       const r = await fetch(FORMSPREE, {
         method: "POST", signal: ctl.signal,
         headers: { accept: "application/json", "content-type": "application/json" },
-        body: JSON.stringify({ name: d.name, email: d.email, subject: d.subject, preferred_time: d.when || "Not specified", message: d.message, "g-recaptcha-response": robot?.token() || undefined, _subject: `Riva inquiry: ${d.subject || d.name}`, _gotcha: d.company_website })
+        body: JSON.stringify({ name: d.name, email: d.email, subject: d.subject, message: d.message, _subject: `Riva inquiry: ${d.subject || d.name}`, _gotcha: d.company_website })
       });
       let body = {}; try { body = await r.json(); } catch {}
       return { ok: r.ok, status: r.status, error: body.errors?.map(e => e.message).join(" ") };
     } finally { clearTimeout(t); }
   }
   function sent(d, how) {
-    sendB.disabled = false; set(""); robot?.reset();
+    sendB.disabled = false; set("");
     try {
       const stamp = new Date().toISOString().slice(0, 16).replace("T", " ").replace(":", ".");
       fs.write(fs.join(fs.DOCS, `Sent\\${stamp} ${(d.subject || "Message").replace(/[<>:"/\\|?*]/g, "").slice(0, 60)}.txt`),

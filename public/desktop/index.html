@@ -19,16 +19,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Riva Computech" />
 <meta property="og:title" content="rivaOS — Riva Computech's interactive desktop" />
-<meta property="og:description" content="Senior-level Microsoft 365, Azure and infrastructure support for small businesses, shown as a desktop you can use. No ticket queue, no hand-offs." />
+<meta property="og:description" content="IT support for small businesses, shown as a desktop you can use: Microsoft 365, Azure and infrastructure help with no ticket queues and no hand-offs." />
 <meta property="og:url" content="https://rivacomputech.com/desktop/" />
-<meta property="og:image" content="https://rivacomputech.com/og.png" />
+<meta property="og:image" content="https://rivacomputech.com/og.png?v=5" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Riva Computech. Senior-level IT. No ticket queue." />
+<meta property="og:image:alt" content="Riva Computech. You mind your business. We'll mind your computers." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://rivacomputech.com/og.png" />
+<meta name="twitter:image" content="https://rivacomputech.com/og.png?v=5" />
 
-<link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
@@ -36,14 +35,17 @@
 <script>
 (function(){var r=document.documentElement,s={};r.classList.add('js');
 try{s=JSON.parse(localStorage.getItem('rivaos:settings')||'{}')||{}}catch(e){}
-var t=s.theme;try{if(t!=='light'&&t!=='dark')t=localStorage.getItem('rc-theme')}catch(e){}
-if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+var t=s.theme;if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 r.setAttribute('data-theme',t);
 if(s.motion==='reduce'||(s.motion!=='full'&&matchMedia('(prefers-reduced-motion: reduce)').matches))r.classList.add('rm');})();
 </script>
 
-<!-- Segoe UI Variable is used on Windows, SF on Apple; Inter covers everyone else. Cascadia Code = Windows Terminal's font.
-     Both are served from /fonts (see the top of os.css). -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<!-- Segoe UI Variable is used on Windows, SF on Apple; Inter covers everyone else. Cascadia Code = Windows Terminal's font. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.3.0/index.min.css" />
 <link rel="stylesheet" href="/os/os.css" />
 <link rel="modulepreload" href="/os/main.js" />
 </head>
@@ -54,7 +56,7 @@ if(s.motion==='reduce'||(s.motion!=='full'&&matchMedia('(prefers-reduced-motion:
 <noscript>
   <main class="nojs">
     <h2>Riva Computech</h2>
-    <p><b>Senior-level IT. No ticket queue.</b> Senior Microsoft 365, Azure and infrastructure support, direct from the engineer who does the work. No hand-offs, and cover across evenings and weekends. Remote support for small businesses, anywhere in the United States.</p>
+    <p><b>You mind your business. We'll mind your computers.</b> IT support for small businesses: Microsoft 365, Azure and infrastructure, direct from the engineer who does the work. No ticket queues, no hand-offs, and cover across evenings, weekends and holidays.</p>
     <h3>Services</h3>
     <ul>
       <li><b>Microsoft 365</b>: tenant setup &amp; licensing, Exchange Online, SharePoint &amp; OneDrive, ongoing admin.</li>
@@ -66,9 +68,9 @@ if(s.motion==='reduce'||(s.motion!=='full'&&matchMedia('(prefers-reduced-motion:
       <li><b>PowerShell automation</b>: repetitive admin, scripted so it's done the same way every time.</li>
     </ul>
     <h3>About</h3>
-    <p>Devik Patel, owner and senior engineer, with 10+ years of hands-on IT: help desk, Windows Server, virtualization and, these days, a lot of Microsoft 365 and Azure.</p>
+    <p>Devik Patel, owner and engineer, with 10+ years of hands-on IT: help desk, Windows Server, virtualization and, these days, a lot of Microsoft 365 and Azure.</p>
     <h3>Contact</h3>
-    <p>Email <a href="mailto:devik.patel@rivacomputech.com">devik.patel@rivacomputech.com</a> · Phone <a href="tel:+13134057164">+1 (313) 405-7164</a><br />Best times for a call (Eastern Time): 4 PM to 9 PM on weekdays, 11 AM to 3 PM on weekends.</p>
+    <p>Email <a href="mailto:rivacomputech@gmail.com">rivacomputech@gmail.com</a> · Phone <a href="tel:+13134057164">+1 (313) 405-7164</a><br />Weekdays, evenings, weekends &amp; holidays.</p>
     <p><a href="/">Go to the main site</a></p>
     <p><small>Turn on JavaScript to use the full rivaOS desktop.</small></p>
   </main>

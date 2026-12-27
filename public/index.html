@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <!-- Google tag (gtag.js) -->
@@ -22,9 +22,6 @@
 <meta property="og:description" content="Senior Microsoft 365, Azure &amp; infrastructure help — direct, no ticket queues, no hand-offs." />
 <meta property="og:url" content="https://rivacomputech.com/" />
 <meta property="og:image" content="https://rivacomputech.com/og.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Riva Computech. Senior-level IT. No ticket queue." />
 <meta name="twitter:card" content="summary_large_image" />
 
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
@@ -42,146 +39,26 @@ d.setAttribute('data-theme',t);
 if(m==='reduce'||(m!=='full'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('rm');})();
 </script>
 
-<!-- Segoe UI Variable is used on Windows, SF on Apple; Inter covers everyone else. Cascadia Code = Windows Terminal's font.
-     Both are served from /fonts, so the page contacts no font service. -->
-<style>
-@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Cascadia Code";src:url(/fonts/cascadia-code-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Cascadia Code";src:url(/fonts/cascadia-code-700.woff2) format("woff2");font-weight:700;font-display:swap}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<!-- Segoe UI Variable is used on Windows, SF on Apple; Inter covers everyone else. Cascadia Code = Windows Terminal's font. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.6/index.min.css" />
 
-<!-- If you change a question or answer here, change it in the Questions section too, then run "npm test". -->
 <script type="application/ld+json">
 {
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "WebSite",
-   "@id": "https://rivacomputech.com/#website",
-   "url": "https://rivacomputech.com/",
-   "name": "Riva Computech",
-   "inLanguage": "en-US",
-   "publisher": {
-    "@id": "https://rivacomputech.com/#business"
-   }
-  },
-  {
-   "@type": "ProfessionalService",
-   "@id": "https://rivacomputech.com/#business",
-   "name": "Riva Computech",
-   "url": "https://rivacomputech.com/",
-   "slogan": "Senior-level IT. No ticket queue.",
-   "description": "Senior Microsoft 365, Azure and infrastructure IT consulting: tenant setup, migrations, backup & recovery, security and PowerShell automation.",
-   "email": "devik.patel@rivacomputech.com",
-   "telephone": "+1-313-405-7164",
-   "image": "https://rivacomputech.com/og.png",
-   "logo": "https://rivacomputech.com/logo.svg",
-   "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Canton",
-    "addressRegion": "MI",
-    "addressCountry": "US"
-   },
-   "areaServed": {
-    "@type": "Country",
-    "name": "United States"
-   },
-   "founder": {
-    "@id": "https://rivacomputech.com/#devik"
-   },
-   "contactPoint": {
-    "@type": "ContactPoint",
-    "contactType": "customer support",
-    "telephone": "+1-313-405-7164",
-    "email": "devik.patel@rivacomputech.com",
-    "availableLanguage": [
-     "English",
-     "Gujarati"
-    ],
-    "hoursAvailable": [
-     { "@type": "OpeningHoursSpecification", "dayOfWeek": [ "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" ], "opens": "16:00", "closes": "21:00" },
-     { "@type": "OpeningHoursSpecification", "dayOfWeek": [ "Saturday", "Sunday" ], "opens": "11:00", "closes": "15:00" }
-    ]
-   },
-   "knowsAbout": [
-    "Microsoft 365",
-    "Microsoft Azure",
-    "Exchange Online",
-    "SharePoint",
-    "OneDrive",
-    "Microsoft Intune",
-    "Microsoft Entra ID",
-    "Active Directory",
-    "Email migration",
-    "Tenant-to-tenant migration",
-    "Backup and disaster recovery",
-    "Endpoint security",
-    "PowerShell",
-    "Windows Server",
-    "VMware",
-    "Hyper-V",
-    "Citrix"
-   ],
-   "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "IT services for small businesses",
-    "itemListElement": [
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Microsoft 365", "description": "Tenant setup & licensing, Exchange Online, SharePoint & OneDrive, ongoing admin & clean-up." } },
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Azure & identity", "description": "Azure tenant & cloud management, logins & access (Entra ID & Active Directory), hybrid identity (cloud + on-prem logins), Group Policy (rules for every PC)." } },
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Migrations", "description": "Email & mailbox migration, tenant-to-tenant migration, file & data migration, minimal-disruption cutovers." } },
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Backup & continuity", "description": "Backup & recovery, business continuity & disaster recovery, restore testing, proactive monitoring & maintenance." } },
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Devices & security", "description": "Laptop & phone management (Intune), endpoint & email security, threat monitoring (EDR / SIEM)." } },
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Infrastructure & network", "description": "On-prem servers & storage, virtual servers (VMware, Hyper-V & Citrix), firewalls, networks & VPNs, domains, DNS & file storage (NAS)." } },
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "PowerShell automation", "description": "Repetitive admin, scripted: the same steps, in the same order, every single time." } }
-    ]
-   }
-  },
-  {
-   "@type": "Person",
-   "@id": "https://rivacomputech.com/#devik",
-   "name": "Devik Patel",
-   "jobTitle": "Owner & senior engineer",
-   "image": "https://rivacomputech.com/devik.jpg",
-   "worksFor": {
-    "@id": "https://rivacomputech.com/#business"
-   },
-   "knowsLanguage": [
-    "English",
-    "Gujarati"
-   ],
-   "knowsAbout": [
-    "Microsoft 365",
-    "Microsoft Azure",
-    "IT infrastructure"
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://rivacomputech.com/#faq",
-   "url": "https://rivacomputech.com/",
-   "inLanguage": "en-US",
-   "isPartOf": {
-    "@id": "https://rivacomputech.com/#website"
-   },
-   "about": {
-    "@id": "https://rivacomputech.com/#business"
-   },
-   "mainEntity": [
-    { "@type": "Question", "name": "What does Riva Computech do?", "acceptedAnswer": { "@type": "Answer", "text": "Riva Computech is remote IT support for small businesses, with a focus on Microsoft: Microsoft 365, Azure and identity, migrations, backup and continuity, devices and security, infrastructure and networks, and PowerShell automation." } },
-    { "@type": "Question", "name": "Who will I deal with?", "acceptedAnswer": { "@type": "Answer", "text": "Me, Devik Patel. I scope the job, do the work and answer your messages. There's no ticket queue and no hand-off to someone else." } },
-    { "@type": "Question", "name": "What does it cost?", "acceptedAnswer": { "@type": "Answer", "text": "The first 30-minute call is free. After that you get a clear plan: what needs doing, in what order, and what it'll cost. One-off projects have a fixed price. Ongoing support is a simple monthly fee." } },
-    { "@type": "Question", "name": "When can I call?", "acceptedAnswer": { "@type": "Answer", "text": "The best times are 4 PM to 9 PM on weekdays and 11 AM to 3 PM on weekends, Eastern Time. Another time? Just ask — I'll do my best, depending on availability. Messages usually get a reply within a few hours." } },
-    { "@type": "Question", "name": "Where do you work?", "acceptedAnswer": { "@type": "Answer", "text": "Remotely, for small businesses anywhere in the United States. Riva Computech is based in Canton, Michigan." } },
-    { "@type": "Question", "name": "Do you take one-off projects, or only ongoing support?", "acceptedAnswer": { "@type": "Answer", "text": "Both. A one-off project might be a migration, a new tenant, a clean-up or a rebuild. Ongoing support means proactive monitoring and maintenance, plus a direct line when something breaks." } },
-    { "@type": "Question", "name": "Is Riva Computech the right fit for my business?", "acceptedAnswer": { "@type": "Answer", "text": "If you run a small business and want one senior engineer who knows your setup, yes. If you need a staffed help desk around the clock, a bigger provider will suit you better." } },
-    { "@type": "Question", "name": "Is Riva Computech part of Microsoft?", "acceptedAnswer": { "@type": "Answer", "text": "No. Riva Computech is independent, and not affiliated with or endorsed by Microsoft, VMware or Citrix." } },
-    { "@type": "Question", "name": "Which technologies do you work with?", "acceptedAnswer": { "@type": "Answer", "text": "Mostly Microsoft: Microsoft 365, Exchange Online, SharePoint, OneDrive, Intune, Entra ID, Active Directory, Azure and Windows Server. Also VMware, Hyper-V and Citrix, plus firewalls, VPNs, DNS and NAS storage." } },
-    { "@type": "Question", "name": "Does Microsoft back up my Microsoft 365 data?", "acceptedAnswer": { "@type": "Answer", "text": "Only up to a point. Microsoft keeps the service running and holds deleted items for a limited time. Getting older data back, or recovering after a ransomware attack, is largely up to you. A separate backup of mail, OneDrive and SharePoint covers that gap." } },
-    { "@type": "Question", "name": "What is MFA, and do I need it?", "acceptedAnswer": { "@type": "Answer", "text": "MFA (multi-factor authentication) means signing in with a second step, such as a code on your phone, as well as your password. A 2023 Microsoft study found that it reduced the risk of an account being compromised by more than 99%. It's worth turning on for every account, including admins." } },
-    { "@type": "Question", "name": "What is a Microsoft 365 tenant?", "acceptedAnswer": { "@type": "Answer", "text": "A tenant is your organization's own Microsoft 365 account: its users, email, files and settings. A tenant-to-tenant migration moves all of that from one tenant to another, for example after a merger." } }
-   ]
-  }
- ]
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Riva Computech",
+  "description": "Senior Microsoft 365, Azure and infrastructure IT consulting: tenant setup, migrations, backup & recovery, security and PowerShell automation.",
+  "email": "devik.patel@rivacomputech.com",
+  "url": "https://rivacomputech.com/",
+  "telephone": "+1-313-405-7164",
+  "address": { "@type": "PostalAddress", "addressLocality": "Canton", "addressRegion": "MI", "addressCountry": "US" },
+  "areaServed": { "@type": "Country", "name": "United States" },
+  "founder": { "@type": "Person", "name": "Devik Patel", "jobTitle": "Owner" },
+  "knowsAbout": ["Microsoft 365","Microsoft Azure","Exchange Online","SharePoint","Microsoft Intune","Microsoft Entra ID","Active Directory","Data migration","Backup and disaster recovery","PowerShell","Windows Server","VMware","Hyper-V","Citrix"]
 }
 </script>
 
@@ -353,11 +230,10 @@ p{text-wrap:pretty}
 /* kicker — every section is introduced by the cmdlet that would fetch it */
 .kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:6px 12px 6px 10px;border-radius:999px;
   font:500 13px/1.2 var(--mono);color:var(--accent-ink);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 16%,transparent)}
-.kicker b{font-weight:500;color:var(--text-2)}
+.kicker b{font-weight:500;opacity:.6}
 .kicker i.plain{font-style:normal;font-weight:650;color:var(--text)}
 @media (max-width:480px){.kicker:has(.plain) b,.kicker:has(.plain) .cmd,.kicker i.plain::before{display:none}}
 .kicker i.plain::before{content:"—";margin:0 8px 0 2px;font-weight:400;opacity:.45}
-.cmp-cap .c-gr{color:var(--text-2);white-space:nowrap}
 
 /* sections */
 .sec{position:relative;padding:84px 0}
@@ -396,8 +272,6 @@ p{text-wrap:pretty}
 .ai-why{--g1:#33cbd5;--g2:#08868f}
 .ai-code{--g1:#a184ff;--g2:#5b3cd4}
 .ai-health{--g1:#43d283;--g2:#118c50}
-.ai-aid{--g1:#ff7a7a;--g2:#c42b1c}
-.ai-faq{--g1:#6b7cff;--g2:#3a45c4}
 .ai-about{--g1:#ffb35e;--g2:#e26b08}
 .ai-mail{--g1:#55b0ff;--g2:#0b66c4}
 
@@ -441,7 +315,6 @@ textarea.field{resize:vertical;min-height:150px;line-height:1.55}
 .brand{display:inline-flex;align-items:center;gap:13px;color:var(--text);text-decoration:none;line-height:1}
 .brand .bmark{width:46px;height:46px;flex:none}
 .brand .blogo{height:72px;width:auto}
-:root[data-theme="dark"] .blogo{filter:brightness(0) invert(1)}      /* the white logo, as in brand/ */
 .hero-brand{--blink:curblink}
 @keyframes curblink{50%{opacity:0}}
 .hero-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:48px;padding-top:40px;padding-bottom:104px}
@@ -458,16 +331,6 @@ textarea.field{resize:vertical;min-height:150px;line-height:1.55}
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:30px 0 0;padding:0;list-style:none;font-size:14px;font-weight:550;color:var(--text-2)}
 .hero-meta li{display:inline-flex;align-items:center;gap:7px}
 .hero-meta .i{width:16px;height:16px;color:var(--ok);stroke-width:2.4}
-
-/* ===== HERO · call hours and the way to first aid ===== */
-.hero-now{display:inline-flex;align-items:center;gap:11px;min-height:40px;padding:6px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--stroke);
-  font-size:14px;line-height:1.3;font-weight:600;text-decoration:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background-color .15s}
-.hero-now[hidden]{display:none}
-.hero-now:hover{background:var(--surface-hover)}
-.dot.off{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);animation:none}
-.hero-fix{display:flex;align-items:flex-start;gap:9px;margin:20px 0 0;font-size:15px;line-height:1.5;color:var(--text-2)}
-.hero-fix .i{margin-top:1px;color:var(--ring-bad)}
-.hero-fix a,.faq a,.aid a:not(.btn),.urgent a{color:var(--accent-ink);font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px}
 
 /* Windows Terminal (always dark, like the real thing on acrylic) */
 .term-slot{position:relative;min-height:440px;display:flex;align-items:center;justify-content:flex-end}
@@ -504,7 +367,6 @@ textarea.field{resize:vertical;min-height:150px;line-height:1.55}
 .t-input-row{display:flex;align-items:baseline;white-space:pre}
 .t-input{flex:1;min-width:0;padding:0;border:0;outline:0;background:transparent;font:inherit;color:#F9F1A5;caret-color:#cccccc}
 .t-link{color:#61D6D6;text-decoration:underline;text-decoration-color:rgba(97,214,214,.45);text-underline-offset:3px;cursor:pointer}
-.t-step{padding-left:3ch;text-indent:-3ch}
 .t-link:hover{text-decoration-color:currentColor}
 .c-g{color:#16C60C}.c-y{color:#F9F1A5}.c-c{color:#61D6D6}.c-r{color:#E74856}.c-gr{color:#8a8a8a}.c-w{color:#F2F2F2}.c-b{color:#3B78FF}
 .c-h{color:#16C60C;font-weight:700}
@@ -527,7 +389,7 @@ textarea.field{resize:vertical;min-height:150px;line-height:1.55}
 .tech ul{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:22px 44px;margin:0;padding:0;list-style:none}
 .tech img{height:26px;width:auto;max-width:130px;filter:grayscale(1);opacity:.62;transition:filter .25s,opacity .25s}
 .tech li:hover img{filter:none;opacity:1}
-.tech .citrix{display:inline-flex;align-items:center;gap:8px;font:650 19px/1 var(--font-display);color:#5f6670;letter-spacing:-.01em}
+.tech .citrix{display:inline-flex;align-items:center;gap:8px;font:650 19px/1 var(--font-display);color:#5f6670;opacity:.85;letter-spacing:-.01em}
 .tech .citrix img{height:22px}
 :root[data-theme="dark"] .tech img{filter:grayscale(1) invert(1) brightness(1.6);opacity:.55}
 :root[data-theme="dark"] .tech li:hover img{filter:grayscale(1) invert(1) brightness(2);opacity:.9}
@@ -618,56 +480,6 @@ textarea.field{resize:vertical;min-height:150px;line-height:1.55}
 .ed-out .row{display:flex;justify-content:space-between;gap:18px;max-width:430px}
 .auto-note{margin:14px 4px 0;font-size:13px;color:var(--text-3)}
 
-/* ===== FIRST AID · problems on the left, what to do on the right ===== */
-.aid{max-width:1060px}
-.aid-body h3{margin:0;font-size:inherit;font-weight:inherit;letter-spacing:0}
-.pick{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border:0;border-radius:7px;background:none;text-align:left;font:600 14.5px/1.35 var(--font);color:var(--text);cursor:pointer;transition:background-color .12s}
-.pick:hover{background:var(--hover)}
-.pick .hc-ico{width:34px;height:34px}
-.pick .hc-ico .i{width:18px;height:18px}
-.pick-t{flex:1;text-wrap:balance}
-.chev{width:18px;height:18px;color:var(--text-3);transition:transform .25s var(--ease)}
-.aid-t{margin:0 0 20px;font:650 22px/1.25 var(--font-display);letter-spacing:-.01em}
-.first{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:fa}
-.first li{position:relative;padding-left:40px;font-size:15.5px;line-height:1.55;color:var(--text-2)}
-.first li b{color:var(--text);font-weight:650}
-.first li::before{counter-increment:fa;content:counter(fa);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
-  font:650 13px/1 var(--font);color:var(--accent-ink);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
-.dont{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0;padding:12px 16px;border-radius:7px;font-size:15px;line-height:1.5;color:#5f3b00;background:#fff4ce;border:1px solid rgba(157,93,0,.2)}
-.dont p{margin:0}
-.dont .i{margin-top:1px;color:#9d5d00}
-:root[data-theme="dark"] .dont{color:#fbe7b2;background:#433519;border-color:rgba(255,255,255,.08)}
-:root[data-theme="dark"] .dont .i{color:#fce100}
-.then{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;margin-top:22px;padding-top:20px;border-top:1px solid var(--stroke)}
-.then p{margin:0;font-size:15px;line-height:1.55;color:var(--text-2);max-width:44ch}
-.aid-more{margin:18px 4px 0;font-size:15px;color:var(--text-2)}
-.aid-more a{color:var(--accent-ink);font-weight:600;text-underline-offset:3px}
-html:not(.js) .aid-body{padding:20px 28px 28px}
-html:not(.js) .aid-p{padding:4px 0 30px}
-html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
-@media (min-width:861px){
-  .js .aid-body{display:grid;grid-template-columns:330px minmax(0,1fr);align-content:start;padding:12px 0;
-    background:linear-gradient(90deg,var(--sunken) 329px,var(--stroke) 329px 330px,transparent 330px)}
-  .js .aid-body h3{grid-column:1;padding:0 12px 4px}
-  .js .aid .pick{position:relative}
-  .js .aid .pick .chev{display:none}
-  .js .aid .pick[aria-expanded="true"]{background:var(--surface-hover);box-shadow:0 0 0 1px var(--stroke)}
-  .js .aid .pick[aria-expanded="true"]::before{content:"";position:absolute;left:0;top:50%;width:3px;height:20px;margin-top:-10px;border-radius:3px;background:var(--accent)}
-  /* every guide shares one cell, so the window keeps its height when you switch */
-  .js .aid-p{grid-column:2;grid-row:1 / span 12;padding:18px 34px 20px;visibility:hidden}
-  .js .aid-p.open{visibility:visible;animation:fadeIn .3s ease both}
-}
-@media (max-width:860px){
-  .js .aid-body{padding:6px 8px 8px}
-  .js .aid-body h3 + .aid-p + h3{border-top:1px solid var(--stroke)}
-  .js .aid-body .pick{min-height:60px;margin:3px 0}
-  .js .aid .pick[aria-expanded="true"] .chev{transform:rotate(180deg)}
-  .js .aid-p{display:none;padding:6px 12px 24px}
-  .js .aid-p.open{display:block;animation:fadeIn .3s ease both}
-  .js .aid-t{display:none}
-  .then{flex-direction:column;align-items:stretch}
-}
-
 /* ===== HEALTH CHECK · a Settings-style app ===== */
 .hc{max-width:1060px}
 .hc-body{display:grid;grid-template-columns:330px minmax(0,1fr);background:var(--win-body)}
@@ -691,7 +503,7 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
 .hc-fixes li{position:relative;padding-left:28px;font-size:13px;line-height:1.42;color:var(--text-2)}
 .hc-fixes li::before{counter-increment:fx;content:counter(fx);position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
   font:600 11px/1 var(--font);color:var(--on-accent);background:var(--accent)}
-.hc-score > .hc-note{margin:16px 0 0;font-size:12.5px;color:var(--text-3);display:flex;gap:7px;align-items:flex-start}
+.hc-note{margin:14px 0 0;font-size:12.5px;color:var(--text-3);display:flex;gap:7px;align-items:flex-start}
 .hc-note .i{width:15px;height:15px;margin-top:2px}
 .hc-list{padding:18px;display:grid;gap:4px;align-content:start}
 .hc-row{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 18px;border-radius:7px;background:var(--surface);border:1px solid var(--stroke);cursor:pointer;transition:background-color .12s}
@@ -710,31 +522,12 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
 .avatar.lg{width:112px;height:112px;font-size:38px;box-shadow:0 0 0 5px var(--win-body),0 14px 30px -12px rgba(10,40,100,.6)}
 .profile-id h3{font-size:24px;font-weight:650;letter-spacing:-.015em}
 .profile-id p{margin:2px 0 0;color:var(--text-2);font-size:14.5px}
-.adout span.ad{display:block}
 .adout{margin:0;padding:18px 20px;border-radius:9px;background:#0c0c0c;color:#cccccc;font:12.5px/1.65 var(--mono);white-space:pre;overflow:auto;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .about-copy p{font-size:17.5px;color:var(--text-2);margin:0 0 18px}
-.about-copy .kicker{font-size:13px;margin-bottom:20px;color:var(--accent-ink)}
-.about-copy .sec-head + p{font-size:19.5px;color:var(--text)}
+.about-copy p:first-of-type{font-size:19.5px;color:var(--text)}
 .about-copy .sign{display:flex;align-items:center;gap:14px;margin-top:30px;font-size:14px;color:var(--text-3)}
 .about-copy .sign b{display:block;font-size:16px;color:var(--text);font-weight:650}
-
-/* ===== QUESTIONS · Fluent expanders ===== */
-.faq-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:64px;align-items:start}
-.faq-head .sec-head{margin-bottom:28px}
-.faq h3{margin:34px 4px 12px;font:600 12px/1 var(--font);text-transform:uppercase;letter-spacing:.08em;color:var(--text-3)}
-.faq h3:first-child{margin-top:6px}
-.faq details{margin-bottom:6px;border-radius:8px;background:var(--surface);border:1px solid var(--stroke);transition:background-color .12s}
-.faq details:hover{background:var(--surface-hover)}
-.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 18px;border-radius:8px;cursor:pointer;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq h4{font:600 16px/1.4 var(--font)}
-.faq details[open] .chev{transform:rotate(180deg)}
-.faq details p{margin:0;padding:0 52px 18px 18px;font-size:15.5px;line-height:1.6;color:var(--text-2)}
-.faq details p.src{margin-top:-8px;font-size:13.5px}
-@media (min-width:1001px){.faq-head{position:sticky;top:84px}}
-@media (max-width:1000px){.faq-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
-@media (max-width:760px){.faq details p{padding-right:18px}}
 
 /* ===== CONTACT · a mail compose window ===== */
 .contact-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:center}
@@ -766,7 +559,6 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
 .avail-h b{font-weight:650}.avail-h span{font-weight:500;color:var(--text-2)}
 .avail ul{list-style:none;margin:10px 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14.5px;font-weight:600;color:var(--text)}
 .avail li span{display:inline-block;min-width:78px;font-weight:500;color:var(--text-2)}
-.avail p + p{margin-top:4px}
 .avail p{margin:0;font-size:13.5px;line-height:1.45;color:var(--text-2)}
 .m-row{display:flex;align-items:center;gap:12px;padding:10px 22px;border-bottom:1px solid var(--stroke)}
 .m-lbl{flex:none;width:64px;font-size:14px;color:var(--text-3)}
@@ -781,7 +573,6 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
 .m-priv{margin:0;padding:0 22px 18px;text-align:right;font-size:12.5px;line-height:1.45;color:var(--text-3)}
 .m-foot{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap;padding:12px 22px 22px}
 #form-status{margin-right:auto;font-size:14px;font-weight:600}
-#form-status a{color:var(--accent-ink)}
 #form-status.ok{color:var(--ok)}#form-status.err{color:var(--bad)}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 .m-sent{padding:64px 32px 70px;text-align:center}
@@ -791,10 +582,9 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
 .m-sent p{margin:0 auto 26px;max-width:36ch;color:var(--text-2)}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 .m-captcha{padding:10px 22px 0;min-height:88px}
-.m-captcha:has(> [hidden]){display:none}
 .m-captcha > div{max-width:100%}
 @media (max-width:420px){
-  .m-captcha{padding:10px 16px 0;min-height:78px}
+  .m-captcha{padding:10px 16px 0;height:78px}
   .m-captcha > div{transform:scale(.85);transform-origin:0 0}
 }
 
@@ -804,13 +594,12 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
 .foot .brand .bmark{width:38px;height:38px}
 .foot .brand .blogo{height:60px}
 .foot p{margin:16px 0 0;max-width:34ch;color:var(--text-2);font-size:14.5px}
-.foot h2{font:600 12px/1 var(--font);text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);margin-bottom:14px}
+.foot h4{font:600 12px/1 var(--font);text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);margin-bottom:14px}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .foot ul a{color:var(--text-2);text-decoration:none;font-size:14.5px}
 .foot ul a:hover{color:var(--accent-ink)}
 .foot-loc{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--text-2)}
 .foot-loc .i{width:16px;height:16px;flex:none;color:var(--accent)}
-.foot ul a[href^="/"]{white-space:nowrap}
 .legal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;align-items:start;margin-top:56px;padding-top:24px;border-top:1px solid var(--stroke);font-size:12.5px;color:var(--text-3)}
 .legal span:last-child{grid-column:2 / 4}
 .legal kbd{font:500 11.5px/1 var(--mono);padding:2px 5px;border-radius:4px;border:1px solid var(--stroke-2)}
@@ -836,7 +625,6 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
 .tb-btn[data-tip]:hover::before{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);padding:6px 10px;border-radius:5px;
   background:var(--acrylic-strong);border:1px solid var(--stroke);box-shadow:var(--shadow-fly);font:12px/1 var(--font);color:var(--text);white-space:nowrap;pointer-events:none;
   backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);animation:fadeIn .15s ease .35s both}
-.tb-lbl{display:none}
 .tb-cta{height:34px;padding:0 14px;margin-right:6px}
 .tb-theme .i-sun{display:none}
 :root[data-theme="dark"] .tb-theme .i-sun{display:block}
@@ -932,14 +720,14 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
   .legal span:last-child{grid-column:auto;max-width:70ch}
 }
 @media (max-width:760px){
-  :root{--tb-h:62px}
+  :root{--tb-h:56px}
   .wrap{padding-left:20px;padding-right:20px}
   .sec{padding:68px 0}
   .sec-head{margin-bottom:32px}
   .hero-top{padding-top:20px}
   .hero-main{padding-top:40px}
   .hero h1{font-size:clamp(40px,11.5vw,56px)}
-  .term-body{height:404px;font-size:12.5px;padding:10px 14px 14px}
+  .term-body{height:330px;font-size:12.5px;padding:10px 14px 14px}
   .term-tab{min-width:0}
   .term-plus{display:none}
   .svc-grid,.engage{grid-template-columns:minmax(0,1fr)}
@@ -971,18 +759,9 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
   .taskbar{grid-template-columns:minmax(0,1fr);padding:0 6px env(safe-area-inset-bottom)}
   .tb-left,.tb-right,.tb-opt{display:none}
   .tb-mid{justify-content:space-around;width:100%;gap:0}
-  .tb-btn{flex:1;width:auto;min-width:0;height:56px;align-content:center;gap:5px}
-  .tb-lbl{display:block;font:550 10.5px/1 var(--font);color:var(--text-2);white-space:nowrap}
-  .tb-app.active{background:none}
-  .tb-app.active .tb-lbl{color:var(--text);font-weight:650}
-  .tb-app::after{display:none}
-  .tb-app.active::after{display:block;bottom:auto;top:0}
+  .tb-btn{width:48px;height:46px}
   .tb-btn[data-tip]:hover::before{display:none}
   .foot-grid{grid-template-columns:minmax(0,1fr)}
-  .hero-now{min-height:36px;padding:5px 13px;font-size:13px}
-  .adout{white-space:pre-wrap}
-  .adout .c-gr{white-space:nowrap}
-  .adout span.ad{padding-left:14ch;text-indent:-14ch}
   .profile{padding:26px 20px 22px}
   .avatar.lg{width:92px;height:92px;font-size:32px}
 }
@@ -991,6 +770,8 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
 }
 @media print{.taskbar,.toasts,.lock,.restart,.emu,.mica{display:none!important}body{padding:0}}
 </style>
+<script>window.rcCaptchaReady=function(){window.__rcCaptcha=true};</script>
+<script src="https://www.google.com/recaptcha/api.js?onload=rcCaptchaReady&render=explicit" async defer></script>  
 </head>
 <body>
 <a class="skip" href="#services">Skip to content</a>
@@ -1091,11 +872,6 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3.5H7.5A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V7.5z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
   <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.6-5.7L20 8.5M20 4.5v4h-4M20 12a8 8 0 0 1-13.6 5.7L4 15.5M4 19.5v-4h4"/></symbol>
   <!-- Win11 caption glyphs -->
-  <symbol id="i-aid" viewBox="0 0 24 24"><path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z"/></symbol>
-  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15h-17zM12 10v4.2M12 16.9v.1"/></symbol>
-  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 9.5a12.5 12.5 0 0 1 17 0M6.5 12.8a8.3 8.3 0 0 1 11 0M9.4 16a4.2 4.2 0 0 1 5.2 0M12 19v.1"/></symbol>
-  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.5 2.4c-.8.4-1.100.9-1.100 1.700M12 16.6v.1"/></symbol>
-  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
   <symbol id="c-min" viewBox="0 0 10 10"><path d="M0 5.5h10"/></symbol>
   <symbol id="c-max" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" rx="1.5"/></symbol>
   <symbol id="c-x" viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9"/></symbol>
@@ -1110,13 +886,12 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
     <a class="brand hero-brand boot-in" href="#home" aria-label="riva computech — home">
       <img class="blogo" src="logo.svg?v=2" alt="" />
     </a>
-    <a class="hero-now boot-in" id="hero-now" href="#contact" hidden><span class="dot"></span><span></span></a>
   </header>
 
   <div class="wrap hero-main">
     <div class="hero-copy">
       <p class="kicker boot-in" style="--d:120">Microsoft 365 · Azure · Infrastructure</p>
-      <h1 class="boot-in" style="--d:180"><span><span class="nw">Senior-level</span> IT.</span><br><span class="hl">No ticket queue.</span></h1>
+      <h1 class="boot-in" style="--d:180"><span class="nw">Senior-level</span> IT.<br><span class="hl">No ticket queue.</span></h1>
       <p class="lede boot-in" style="--d:260">Senior Microsoft 365, Azure and infrastructure support — direct from the engineer who does the work. No hand-offs, and cover across evenings and weekends.</p>
       <p class="hero-for boot-in" style="--d:300">Remote support for small businesses, anywhere in the United States.</p>
       <div class="cta-row boot-in" style="--d:340">
@@ -1128,7 +903,6 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
         <li><svg class="i"><use href="#i-check"/></svg>One engineer, start to finish</li>
         <li><svg class="i"><use href="#i-check"/></svg>Evenings &amp; weekends too</li>
       </ul>
-      <p class="hero-fix boot-in" style="--d:480"><svg class="i"><use href="#i-aid"/></svg><span>Something broken right now? <a href="#firstaid">Start here</a></span></p>
     </div>
 
     <div class="term-slot" id="term-slot">
@@ -1179,10 +953,10 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
     <span class="tech-lbl">Hands-on with</span>
     <ul>
       <li><img src="assets/logos/microsoft.svg" alt="Microsoft" width="120" height="26" loading="lazy" /></li>
-      <li><span class="citrix"><img src="assets/logos/azure.svg" alt="" width="22" height="22" loading="lazy" />Azure</span></li>
+      <li><img src="assets/logos/azure.svg" alt="Microsoft Azure" width="100" height="26" loading="lazy" /></li>
       <li><img src="assets/logos/windows.svg" alt="Windows" width="120" height="26" loading="lazy" /></li>
       <li><img src="assets/logos/vmware.svg" alt="VMware" width="110" height="26" loading="lazy" /></li>
-      <li><span class="citrix"><img src="assets/logos/citrix.svg" alt="" width="22" height="22" loading="lazy" />Citrix</span></li>
+      <li><span class="citrix"><img src="assets/logos/citrix.svg" alt="" width="22" height="22" loading="lazy" />citrix</span></li>
     </ul>
   </div>
 </section>
@@ -1255,7 +1029,7 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
       <p class="rv">Bigger providers route you through queues and whoever's free that day. With Riva Computech you get a senior engineer who knows your setup — and owns the outcome.</p>
     </div>
     <div class="card cmp rv">
-      <div class="cmp-cap" aria-hidden="true"><span class="c-gr">PS C:\Riva&gt;</span> <span><span class="tk-fn">Compare-Object</span> <span class="tk-va">$TypicalProvider</span> <span class="tk-va">$RivaComputech</span></span></div>
+      <div class="cmp-cap" aria-hidden="true"><span class="c-gr" style="opacity:.7">PS C:\Riva&gt;</span> <span><span class="tk-fn">Compare-Object</span> <span class="tk-va">$TypicalProvider</span> <span class="tk-va">$RivaComputech</span></span></div>
       <div class="cmp-grid">
         <div class="cmp-h them"><code>&lt;=</code> Typical IT provider</div>
         <div class="cmp-h us"><code>=&gt;</code> Riva Computech</div>
@@ -1333,140 +1107,18 @@ if ($Manager) {
     Add-MailboxPermission $User -User $Manager -AccessRights FullAccess
 }
 
-# 3. Free up the licenses
+# 3. Free up the licences
 $skus = (Get-MgUserLicenseDetail -UserId $User).SkuId
 Set-MgUserLicense -UserId $User -AddLicenses @() -RemoveLicenses $skus
 
 Write-Host "✔ $User offboarded." -ForegroundColor Green</code></pre>
         <div class="ed-term" id="ed-term" hidden>
           <div class="ed-term-h"><b>Terminal</b><span>Output</span><span>Problems</span></div>
-          <div class="ed-out" id="ed-out" tabindex="0" role="log" aria-live="polite"></div>
+          <div class="ed-out" id="ed-out" role="log" aria-live="polite"></div>
         </div>
       </div>
       <p class="auto-note">An example of the kind of script I build — tailored to your tenant and your processes.</p>
     </div>
-  </div>
-</section>
-
-<!-- ════════════════ FIRST AID · Get-FirstAid ════════════════ -->
-<!-- The terminal in the hero reads these guides too. A new guide also needs a line in WORDS in the script. -->
-<section class="sec" id="firstaid">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="kicker rv"><b>PS&gt;</b> <span class="cmd">Get-FirstAid</span> <i class="plain">When something breaks</i></p>
-      <h2 class="rv">Something wrong right now? Start here.</h2>
-      <p class="rv">Pick the closest one. Here's what to do first, before I even look at it — and the one thing not to do.</p>
-    </div>
-    <div class="win aid rv" id="aid">
-      <div class="win-bar">
-        <span class="app-ico ai-aid"><svg class="i"><use href="#i-aid"/></svg></span>
-        <span class="ttl">Riva First Aid</span>
-        <div class="caps">
-          <button class="cap" type="button" data-cap="min" aria-label="Minimize"><svg><use href="#c-min"/></svg></button>
-          <button class="cap" type="button" data-cap="max" aria-label="Maximize"><svg><use href="#c-max"/></svg></button>
-          <button class="cap x" type="button" data-cap="close" aria-label="Close"><svg><use href="#c-x"/></svg></button>
-        </div>
-      </div>
-      <div class="aid-body">
-        <h3><button class="pick" type="button" aria-expanded="true" aria-controls="aid-email"><span class="hc-ico"><svg class="i"><use href="#i-mail"/></svg></span><span class="pick-t">Our email is down</span><svg class="i chev"><use href="#i-chev"/></svg></button></h3>
-        <div class="aid-p open" id="aid-email">
-          <p class="aid-t" aria-hidden="true">Our email is down</p>
-          <ol class="first">
-            <li><b>See who it affects.</b> One person, or everyone? Try <a href="https://outlook.office.com">outlook.office.com</a> in a web browser. If email works there, the trouble is the app or that one computer.</li>
-            <li><b>Check Microsoft's own status page</b> at <a href="https://status.cloud.microsoft">status.cloud.microsoft</a>. If they're having an outage, all you can do is wait it out.</li>
-            <li><b>Check the bills.</b> A domain name or Microsoft 365 plan that didn't renew can stop email for the whole company.</li>
-            <li><b>Copy the exact words</b> of any error or bounce message. They usually point to the cause.</li>
-          </ol>
-          <div class="dont"><svg class="i"><use href="#i-warn"/></svg><p><b>Don't</b> delete the mailbox or the user to "start fresh". The mail can go with it.</p></div>
-          <div class="then"><p>From there, I trace where messages stop — the domain settings, the licenses or the computer — and fix it there.</p><a class="btn btn-accent" href="#contact" data-tell="Our email is down">Get help with this <svg class="i arr"><use href="#i-arrow"/></svg></a></div>
-        </div>
-        <h3><button class="pick" type="button" aria-expanded="false" aria-controls="aid-hacked"><span class="hc-ico"><svg class="i"><use href="#i-warn"/></svg></span><span class="pick-t">Someone clicked a bad link, or an account was hacked</span><svg class="i chev"><use href="#i-chev"/></svg></button></h3>
-        <div class="aid-p" id="aid-hacked">
-          <p class="aid-t" aria-hidden="true">Someone clicked a bad link, or an account was hacked</p>
-          <ol class="first">
-            <li><b>Change that account's password</b> from a different device, one you trust.</li>
-            <li><b>Sign the account out everywhere.</b> A new password on its own doesn't end sessions that are already open. In the Microsoft 365 admin center it's under <span class="nw">Users &gt; Active users.</span></li>
-            <li><b>Look for mail rules and forwarding you didn't set up.</b> Intruders use them to hide replies from you.</li>
-            <li><b>If money or bank details came up,</b> call your bank first, on a number you already have.</li>
-          </ol>
-          <div class="dont"><svg class="i"><use href="#i-warn"/></svg><p><b>Don't</b> delete the email. It shows what happened and who else got it.</p></div>
-          <div class="then"><p>From there, I check where the account was used, remove anything left behind, and turn on MFA so it's harder to repeat.</p><a class="btn btn-accent" href="#contact" data-tell="Someone clicked a bad link, or an account was hacked">Get help with this <svg class="i arr"><use href="#i-arrow"/></svg></a></div>
-        </div>
-        <h3><button class="pick" type="button" aria-expanded="false" aria-controls="aid-lost"><span class="hc-ico"><svg class="i"><use href="#i-laptop"/></svg></span><span class="pick-t">A laptop or phone was lost or stolen</span><svg class="i chev"><use href="#i-chev"/></svg></button></h3>
-        <div class="aid-p" id="aid-lost">
-          <p class="aid-t" aria-hidden="true">A laptop or phone was lost or stolen</p>
-          <ol class="first">
-            <li><b>Change the person's password</b> and sign their account out everywhere.</li>
-            <li><b>Lock or erase it remotely,</b> through Intune if the company manages it, or Apple's Find My or Google's Find Hub if not.</li>
-            <li><b>Write down what was on it,</b> and whether it was encrypted (BitLocker on Windows, FileVault on a Mac). That decides how much there is to worry about.</li>
-            <li><b>If it was stolen, report it</b> to the police and your insurer. Both will ask for the serial number.</li>
-          </ol>
-          <div class="dont"><svg class="i"><use href="#i-warn"/></svg><p><b>Don't</b> remove the device from your account before it's erased. Once it's off the list, you can't lock it or wipe it.</p></div>
-          <div class="then"><p>From there, I lock down the account and the device, check for sign-ins that shouldn't be there, and set up the replacement.</p><a class="btn btn-accent" href="#contact" data-tell="A laptop or phone was lost or stolen">Get help with this <svg class="i arr"><use href="#i-arrow"/></svg></a></div>
-        </div>
-        <h3><button class="pick" type="button" aria-expanded="false" aria-controls="aid-files"><span class="hc-ico"><svg class="i"><use href="#i-doc"/></svg></span><span class="pick-t">Files are missing or locked</span><svg class="i chev"><use href="#i-chev"/></svg></button></h3>
-        <div class="aid-p" id="aid-files">
-          <p class="aid-t" aria-hidden="true">Files are missing or locked</p>
-          <ol class="first">
-            <li><b>Odd file names, or a note asking for money?</b> That's ransomware. Unplug the network cable and turn off Wi-Fi on that computer right away, but leave it switched on.</li>
-            <li><b>Just missing?</b> Look in the recycle bin in OneDrive or SharePoint. On a work account, deleted files are normally kept for 93 days.</li>
-            <li><b>Pause OneDrive syncing</b> on the computer with the problem, so it doesn't spread to everyone else's copies.</li>
-            <li><b>Find out when the last good backup was,</b> and keep that backup away from any computer with the problem.</li>
-          </ol>
-          <div class="dont"><svg class="i"><use href="#i-warn"/></svg><p><b>Don't</b> pay, reply or wipe anything before you've talked to someone.</p></div>
-          <div class="then"><p>From there, I work out what happened and how far it went, then restore from the cleanest copy there is.</p><a class="btn btn-accent" href="#contact" data-tell="Files are missing or locked">Get help with this <svg class="i arr"><use href="#i-arrow"/></svg></a></div>
-        </div>
-        <h3><button class="pick" type="button" aria-expanded="false" aria-controls="aid-network"><span class="hc-ico"><svg class="i"><use href="#i-wifi"/></svg></span><span class="pick-t">The internet or the server keeps going down</span><svg class="i chev"><use href="#i-chev"/></svg></button></h3>
-        <div class="aid-p" id="aid-network">
-          <p class="aid-t" aria-hidden="true">The internet or the server keeps going down</p>
-          <ol class="first">
-            <li><b>Write down the times it happens.</b> A pattern is the best clue there is.</li>
-            <li><b>See what's affected.</b> One computer or all of them? Only Wi-Fi, or wired computers too?</li>
-            <li><b>Restart things in order:</b> the modem first, then the router or firewall, then the switches. Give each one a couple of minutes.</li>
-            <li><b>If the server has to be restarted,</b> shut it down from its own menu, not with the power button.</li>
-          </ol>
-          <div class="dont"><svg class="i"><use href="#i-warn"/></svg><p><b>Don't</b> press the small reset button on the back of the router. It wipes the settings your office depends on.</p></div>
-          <div class="then"><p>From there, I read the logs, find the part that's failing, and tell you whether it needs a setting or a replacement.</p><a class="btn btn-accent" href="#contact" data-tell="The internet or the server keeps going down">Get help with this <svg class="i arr"><use href="#i-arrow"/></svg></a></div>
-        </div>
-        <h3><button class="pick" type="button" aria-expanded="false" aria-controls="aid-leaver"><span class="hc-ico"><svg class="i"><use href="#i-door"/></svg></span><span class="pick-t">Someone is leaving the company</span><svg class="i chev"><use href="#i-chev"/></svg></button></h3>
-        <div class="aid-p" id="aid-leaver">
-          <p class="aid-t" aria-hidden="true">Someone is leaving the company</p>
-          <ol class="first">
-            <li><b>Agree on the exact time access ends,</b> and block their sign-in then. Blocking can be undone at any point.</li>
-            <li><b>Decide who gets their email and files</b> before the last day, not after.</li>
-            <li><b>Change the shared passwords they knew:</b> Wi-Fi, bank portals, social media, the alarm.</li>
-            <li><b>Collect the laptop, phone and keys,</b> and check that nothing renews on their company card.</li>
-          </ol>
-          <div class="dont"><svg class="i"><use href="#i-warn"/></svg><p><b>Don't</b> delete the account on the last day. Microsoft 365 normally lets you bring a deleted account back for 30 days, and no longer.</p></div>
-          <div class="then"><p>From there, I close the account, keep the mail and files, and free up the license — with the same script you can run on this page.</p><a class="btn btn-accent" href="#contact" data-tell="Someone is leaving the company">Get help with this <svg class="i arr"><use href="#i-arrow"/></svg></a></div>
-        </div>
-        <h3><button class="pick" type="button" aria-expanded="false" aria-controls="aid-move"><span class="hc-ico"><svg class="i"><use href="#i-move"/></svg></span><span class="pick-t">We're moving to Microsoft 365</span><svg class="i chev"><use href="#i-chev"/></svg></button></h3>
-        <div class="aid-p" id="aid-move">
-          <p class="aid-t" aria-hidden="true">We're moving to Microsoft 365</p>
-          <ol class="first">
-            <li><b>List what you have:</b> mailboxes, shared mailboxes, calendars, and roughly how much is in them.</li>
-            <li><b>Find the login for your domain name.</b> The whole move depends on it, and it's often in someone's personal email.</li>
-            <li><b>Pick a quiet week.</b> Not payroll, and not the end of the month.</li>
-            <li><b>Plan to keep the old system for a month</b> after the move, in case something was missed.</li>
-          </ol>
-          <div class="dont"><svg class="i"><use href="#i-warn"/></svg><p><b>Don't</b> cancel the old provider first. Mail can stop the same day, and old messages may go with it.</p></div>
-          <div class="then"><p>From there, I plan the move step by step, copy the mail and files across, and switch over when it's quiet.</p><a class="btn btn-accent" href="#contact" data-tell="We're moving to Microsoft 365">Get help with this <svg class="i arr"><use href="#i-arrow"/></svg></a></div>
-        </div>
-        <h3><button class="pick" type="button" aria-expanded="false" aria-controls="aid-itleft"><span class="hc-ico"><svg class="i"><use href="#i-book"/></svg></span><span class="pick-t">Our IT person left and nothing is written down</span><svg class="i chev"><use href="#i-chev"/></svg></button></h3>
-        <div class="aid-p" id="aid-itleft">
-          <p class="aid-t" aria-hidden="true">Our IT person left and nothing is written down</p>
-          <ol class="first">
-            <li><b>Find out who holds the main logins:</b> Microsoft 365 admin, domain name, firewall, backups.</li>
-            <li><b>Make sure two people you trust</b> can sign in to each one.</li>
-            <li><b>Check what's billed</b> to that person's card or personal email, and move it to the company.</li>
-            <li><b>Then change the passwords,</b> one at a time, and write down each one somewhere safe.</li>
-          </ol>
-          <div class="dont"><svg class="i"><use href="#i-warn"/></svg><p><b>Don't</b> switch off their account before checking what runs on it. Backups and scheduled jobs often do.</p></div>
-          <div class="then"><p>From there, I map out what you have, get the logins back into your hands, and write it all down.</p><a class="btn btn-accent" href="#contact" data-tell="Our IT person left and nothing is written down">Get help with this <svg class="i arr"><use href="#i-arrow"/></svg></a></div>
-        </div>
-      </div>
-    </div>
-    <p class="aid-more">Not on the list? <a href="#contact">Tell me what's going on</a>.</p>
   </div>
 </section>
 
@@ -1516,7 +1168,7 @@ Write-Host "✔ $User offboarded." -ForegroundColor Green</code></pre>
           <label class="hc-row"><span class="hc-ico"><svg class="i"><use href="#i-door"/></svg></span><span class="hc-txt"><b>Leavers lose access the same day</b><small>Accounts, devices and shared passwords.</small></span>
             <span class="sw"><input type="checkbox" role="switch" data-short="Offboarding isn't same-day" data-fix="Automate offboarding so nothing gets missed — like the script above."><i></i></span></label>
           <label class="hc-row"><span class="hc-ico"><svg class="i"><use href="#i-book"/></svg></span><span class="hc-txt"><b>It's all written down</b><small>If your IT person vanished tomorrow, someone could pick it up.</small></span>
-            <span class="sw"><input type="checkbox" role="switch" data-short="Setup isn't documented" data-fix="Document the essentials: admin accounts, licenses, DNS, vendors and renewal dates."><i></i></span></label>
+            <span class="sw"><input type="checkbox" role="switch" data-short="Setup isn't documented" data-fix="Document the essentials: admin accounts, licences, DNS, vendors and renewal dates."><i></i></span></label>
         </div>
       </div>
     </div>
@@ -1528,12 +1180,18 @@ Write-Host "✔ $User offboarded." -ForegroundColor Green</code></pre>
   <div class="wrap about-grid">
     <div class="card profile rv">
       <div class="profile-id">
-        <div class="avatar lg"><img src="devik-640.webp" alt="Devik Patel" width="112" height="112" loading="lazy" /></div>
+        <div class="avatar lg"><img src="devik.jpg" alt="Devik Patel" width="112" height="112" loading="lazy" /></div>
         <div><h3>Devik Patel</h3><p>Owner · Riva Computech</p></div>
       </div>
 <pre class="adout" aria-label="Devik's profile, formatted as PowerShell output"><span class="c-gr">PS C:\Riva&gt;</span> <span class="c-y">Get-ADUser</span> devik <span class="c-gr">-Properties</span> *
 
-<span class="ad"><span class="c-h">Name       </span> : Devik Patel</span><span class="ad"><span class="c-h">Title      </span> : Owner &amp; senior engineer</span><span class="ad"><span class="c-h">Experience </span> : 10+ years hands-on IT</span><span class="ad"><span class="c-h">Education  </span> : BSc Information Technology</span><span class="ad"><span class="c-h">Focus      </span> : Microsoft 365, Azure, infrastructure</span><span class="ad"><span class="c-h">Languages  </span> : English, Gujarati</span><span class="ad"><span class="c-h">Enabled    </span> : <span class="c-g">True</span></span></pre>
+<span class="c-h">Name       </span> : Devik Patel
+<span class="c-h">Title      </span> : Owner &amp; senior engineer
+<span class="c-h">Experience </span> : 10+ years hands-on IT
+<span class="c-h">Education  </span> : BSc Information Technology
+<span class="c-h">Focus      </span> : Microsoft 365, Azure, infrastructure
+<span class="c-h">Languages  </span> : English, Gujarati
+<span class="c-h">Enabled    </span> : <span class="c-g">True</span></pre>
     </div>
     <div class="about-copy">
       <p class="kicker rv"><b>PS&gt;</b> <span class="cmd">Get-ADUser devik</span> <i class="plain">About me</i></p>
@@ -1542,38 +1200,7 @@ Write-Host "✔ $User offboarded." -ForegroundColor Green</code></pre>
       <p class="rv">I've spent more than ten years in hands-on IT: help desk, Windows Server, virtualization and, these days, a lot of Microsoft 365 and Azure. I keep a deliberately small client list, so I know your setup, you get a direct line to me, and the person who scopes the job is the person who does it.</p>
       <p class="rv">I work around your day, too — calls in the evenings and on weekends, so your business hours stay free for your business.</p>
       <p class="rv">At Riva Computech, my focus as founder is simple: efficiency, practical solutions, and working smarter. If a job needs doing twice, I'll probably write a PowerShell script for it.</p>
-      <div class="sign rv"><span class="avatar sm" aria-hidden="true"><img src="devik-160.webp" alt="" width="32" height="32" loading="lazy" /></span><span><b>Devik Patel</b>Owner, Riva Computech</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════ QUESTIONS · Get-Help ════════════════ -->
-<!-- If you change a question or answer here, change it in the JSON-LD block in <head> too, then run "npm test". -->
-<section class="sec" id="faq">
-  <div class="wrap faq-grid">
-    <div class="faq-head">
-      <div class="sec-head">
-        <p class="kicker rv"><b>PS&gt;</b> <span class="cmd">Get-Help</span> <i class="plain">Questions people ask</i></p>
-        <h2 class="rv">Straight answers.</h2>
-        <p class="rv">Short, and in plain English. If yours isn't here, just ask.</p>
-      </div>
-      <a class="btn btn-std rv" href="#contact">Ask me something <svg class="i arr"><use href="#i-arrow"/></svg></a>
-    </div>
-    <div class="faq rv">
-      <h3>Working with me</h3>
-      <details open><summary><h4>What does Riva Computech do?</h4><svg class="i chev"><use href="#i-chev"/></svg></summary><p>Riva Computech is remote IT support for small businesses, with a focus on Microsoft: Microsoft 365, Azure and identity, migrations, backup and continuity, devices and security, infrastructure and networks, and PowerShell automation.</p></details>
-      <details><summary><h4>Who will I deal with?</h4><svg class="i chev"><use href="#i-chev"/></svg></summary><p>Me, Devik Patel. I scope the job, do the work and answer your messages. There's no ticket queue and no hand-off to someone else.</p></details>
-      <details><summary><h4>What does it cost?</h4><svg class="i chev"><use href="#i-chev"/></svg></summary><p>The first 30-minute call is free. After that you get a clear plan: what needs doing, in what order, and what it'll cost. One-off projects have a fixed price. Ongoing support is a simple monthly fee.</p></details>
-      <details><summary><h4>When can I call?</h4><svg class="i chev"><use href="#i-chev"/></svg></summary><p>The best times are 4 PM to 9 PM on weekdays and 11 AM to 3 PM on weekends, Eastern Time. Another time? Just ask — I'll do my best, depending on availability. Messages usually get a reply within a few hours.</p></details>
-      <details><summary><h4>Where do you work?</h4><svg class="i chev"><use href="#i-chev"/></svg></summary><p>Remotely, for small businesses anywhere in the United States. Riva Computech is based in Canton, Michigan.</p></details>
-      <details><summary><h4>Do you take one-off projects, or only ongoing support?</h4><svg class="i chev"><use href="#i-chev"/></svg></summary><p>Both. A one-off project might be a migration, a new tenant, a clean-up or a rebuild. Ongoing support means proactive monitoring and maintenance, plus a direct line when something breaks.</p></details>
-      <details><summary><h4>Is Riva Computech the right fit for my business?</h4><svg class="i chev"><use href="#i-chev"/></svg></summary><p>If you run a small business and want one senior engineer who knows your setup, yes. If you need a staffed help desk around the clock, a bigger provider will suit you better.</p></details>
-      <details><summary><h4>Is Riva Computech part of Microsoft?</h4><svg class="i chev"><use href="#i-chev"/></svg></summary><p>No. Riva Computech is independent, and not affiliated with or endorsed by Microsoft, VMware or Citrix.</p></details>
-      <h3>The technology, in plain English</h3>
-      <details><summary><h4>Which technologies do you work with?</h4><svg class="i chev"><use href="#i-chev"/></svg></summary><p>Mostly Microsoft: Microsoft 365, Exchange Online, SharePoint, OneDrive, Intune, Entra ID, Active Directory, Azure and Windows Server. Also VMware, Hyper-V and Citrix, plus firewalls, VPNs, DNS and NAS storage.</p></details>
-      <details><summary><h4>Does Microsoft back up my Microsoft 365 data?</h4><svg class="i chev"><use href="#i-chev"/></svg></summary><p>Only up to a point. Microsoft keeps the service running and holds deleted items for a limited time. Getting older data back, or recovering after a ransomware attack, is largely up to you. A separate backup of mail, OneDrive and SharePoint covers that gap.</p><p class="src">Microsoft calls this split <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility">shared responsibility</a>.</p></details>
-      <details><summary><h4>What is MFA, and do I need it?</h4><svg class="i chev"><use href="#i-chev"/></svg></summary><p>MFA (multi-factor authentication) means signing in with a second step, such as a code on your phone, as well as your password. A 2023 Microsoft study found that it reduced the risk of an account being compromised by more than 99%. It's worth turning on for every account, including admins.</p><p class="src">Source: <a href="https://www.microsoft.com/en-us/research/publication/how-effective-is-multifactor-authentication-at-deterring-cyberattacks/">Microsoft Research, May 2023</a>.</p></details>
-      <details><summary><h4>What is a Microsoft 365 tenant?</h4><svg class="i chev"><use href="#i-chev"/></svg></summary><p>A tenant is your organization's own Microsoft 365 account: its users, email, files and settings. A tenant-to-tenant migration moves all of that from one tenant to another, for example after a merger.</p></details>
+      <div class="sign rv"><span class="avatar sm" aria-hidden="true"><img src="devik.jpg" alt="" width="32" height="32" loading="lazy" /></span><span><b>Devik Patel</b>Owner, Riva Computech</span></div>
     </div>
   </div>
 </section>
@@ -1596,10 +1223,10 @@ Write-Host "✔ $User offboarded." -ForegroundColor Green</code></pre>
       <div class="direct rv">
         <div class="direct-row"><svg class="i"><use href="#i-mail"/></svg><div><small>Email</small><a href="mailto:devik.patel@rivacomputech.com">devik.patel<wbr>@rivacomputech.com</a></div>
           <button class="btn btn-std btn-sm copy" type="button" data-copy="devik.patel@rivacomputech.com"><svg class="i"><use href="#i-copy"/></svg>Copy</button></div>
-        <div class="direct-row"><svg class="i"><use href="#i-phone"/></svg><div><small>Phone</small><a href="tel:+13134057164">+1 (313) 405-7164</a></div></div>
+        <div class="direct-row"><svg class="i"><use href="#i-phone"/></svg><div><small>Phone</small><span class="v">+1 (313) 405-7164</span></div></div>
         <div class="direct-row"><svg class="i"><use href="#i-clock"/></svg><div><small>Hours</small><span class="v hrs"><span class="hrs-l"><i>Mon – Fri</i> 4:00 PM – 9:00 PM</span><span class="hrs-l"><i>Sat &amp; Sun</i> 11:00 AM – 3:00 PM</span><em>Eastern Time. Another time? Just ask — I'll do my best, depending on availability.</em></span></div></div>
       </div>
-      <p class="urgent rv"><b>Something broken right now?</b> <a href="tel:+13134057164">Call</a> or <a href="mailto:devik.patel@rivacomputech.com?subject=URGENT">email me</a> with “URGENT” in the subject and I'll respond as soon as I can.</p>
+      <p class="urgent rv"><b>Something broken right now?</b> Call or email me with “URGENT” in the subject and I'll respond as soon as I can.</p>
     </div>
 
     <div class="win mail rv" id="mail">
@@ -1622,21 +1249,19 @@ Write-Host "✔ $User offboarded." -ForegroundColor Green</code></pre>
             <li><span>Sat &amp; Sun</span>11:00 AM – 3:00 PM</li>
           </ul>
           <p>Another time? Just ask — I'll do my best, depending on availability.</p>
-          <p id="avail-local" hidden></p>
         </div>
       
-        <div class="m-row"><span class="m-lbl">To</span><span class="m-to"><span class="avatar xs" aria-hidden="true"><img src="devik-160.webp" alt="" width="22" height="22" loading="lazy" /></span><span>Devik Patel <em>&lt;devik.patel<wbr>@rivacomputech.com&gt;</em></span></span></div>
+        <div class="m-row"><span class="m-lbl">To</span><span class="m-to"><span class="avatar xs" aria-hidden="true"><img src="devik.jpg" alt="" width="22" height="22" loading="lazy" /></span><span>Devik Patel <em>&lt;devik.patel<wbr>@rivacomputech.com&gt;</em></span></span></div>
         <div class="m-row m-from">
           <label class="m-lbl" for="f-name">From</label>
           <input class="field" id="f-name" name="name" type="text" placeholder="Your name" required autocomplete="name" />
           <input class="field" id="f-email" name="email" type="email" placeholder="you@company.com" required autocomplete="email" aria-label="Your email" />
         </div>
-        <div class="m-row"><label class="m-lbl" for="f-phone">Phone</label><input class="field" id="f-phone" name="phone" type="tel" placeholder="So I can call you, optional" autocomplete="tel" /></div>
         <div class="m-row"><label class="m-lbl" for="f-subject">Subject</label><input class="field" id="f-subject" name="enquiry_subject" type="text" placeholder="What do you need? Migration, M365, backups, security…" /></div>
         <div class="m-row"><label class="m-lbl" for="f-when">When</label><input class="field" id="f-when" name="preferred_time" type="text" placeholder="Day &amp; time (ET), optional" autocomplete="off" /></div>
         <div class="m-msg"><label class="sr-only" for="f-msg">Message</label><textarea class="field" id="f-msg" name="message" rows="9" required placeholder="Tell me a bit about your setup so I can come prepared:&#10;• What you're running (Microsoft 365, Azure, servers, devices…)&#10;• Roughly how many users or devices&#10;• What's not working, or what you'd like to change&#10;• Any deadline or urgency"></textarea></div>
       
-        <!-- the reCAPTCHA v2 checkbox is drawn here by os/captcha.js, on rivacomputech.com only -->
+        <!-- reCAPTCHA v2 checkbox is rendered here by JS -->
         <div class="m-captcha"><div id="captcha"></div></div>
       
         <div class="m-foot">
@@ -1668,12 +1293,12 @@ Write-Host "✔ $User offboarded." -ForegroundColor Green</code></pre>
         <p>Senior Microsoft 365, Azure &amp; infrastructure help — direct from the engineer doing the work. Remote support for small businesses across the United States.</p>
       </div>
       <nav aria-label="Footer">
-        <h2>Explore</h2>
-        <ul><li><a href="#services">Services</a></li><li><a href="#why">Why Riva</a></li><li><a href="#automation">Automation</a></li><li><a href="#firstaid">First aid</a></li><li><a href="#health">Health check</a></li><li><a href="#about">About</a></li><li><a href="#faq">Questions</a></li><li><a href="/desktop/">Try the full desktop</a></li></ul>
+        <h4>Explore</h4>
+        <ul><li><a href="#services">Services</a></li><li><a href="#why">Why Riva</a></li><li><a href="#automation">Automation</a></li><li><a href="#health">Health check</a></li><li><a href="#about">About</a></li></ul>
       </nav>
       <div>
-        <h2>Get in touch</h2>
-        <ul><li><a href="#contact">Request a free 30-min call</a></li><li><a href="tel:+13134057164">+1 (313) 405-7164</a></li><li><a href="mailto:devik.patel@rivacomputech.com">devik.patel@rivacomputech.com</a></li><li class="foot-loc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Canton, Michigan, USA</span></li></ul>
+        <h4>Get in touch</h4>
+        <ul><li><a href="#contact">Request a free 30-min call</a></li><li><a href="mailto:devik.patel@rivacomputech.com">devik.patel@rivacomputech.com</a></li><li class="foot-loc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Canton, Michigan, USA</span></li></ul>
       </div>
     </div>
     <div class="legal">
@@ -1688,16 +1313,14 @@ Write-Host "✔ $User offboarded." -ForegroundColor Green</code></pre>
   <div class="tb-left"></div>
   <div class="tb-mid">
     <a class="tb-btn tb-start tb-app" href="#home" data-sec="home" aria-label="Home" data-tip="Home">
-      <img class="bmark" src="favicon.svg?v=2" alt="" /><span class="tb-lbl">Home</span>
+      <img class="bmark" src="favicon.svg?v=2" alt="" />
     </a>
-    <a class="tb-btn tb-app" href="#services" data-sec="services" aria-label="Services" data-tip="Services"><span class="app-ico ai-svc"><svg class="i"><use href="#i-briefcase"/></svg></span><span class="tb-lbl">Services</span></a>
+    <a class="tb-btn tb-app" href="#services" data-sec="services" aria-label="Services" data-tip="Services"><span class="app-ico ai-svc"><svg class="i"><use href="#i-briefcase"/></svg></span></a>
     <a class="tb-btn tb-app tb-opt" href="#why" data-sec="why" aria-label="Why Riva" data-tip="Why Riva"><span class="app-ico ai-why"><svg class="i"><use href="#i-chat"/></svg></span></a>
     <a class="tb-btn tb-app tb-opt" href="#automation" data-sec="automation" aria-label="Automation" data-tip="Automation"><span class="app-ico ai-code"><svg class="i"><use href="#i-code"/></svg></span></a>
-    <a class="tb-btn tb-app" href="#firstaid" data-sec="firstaid" aria-label="First aid" data-tip="First aid"><span class="app-ico ai-aid"><svg class="i"><use href="#i-aid"/></svg></span><span class="tb-lbl">First aid</span></a>
-    <a class="tb-btn tb-app" href="#health" data-sec="health" aria-label="Health check" data-tip="Health check"><span class="app-ico ai-health"><svg class="i"><use href="#i-shield"/></svg></span><span class="tb-lbl">Health</span></a>
-    <a class="tb-btn tb-app" href="#about" data-sec="about" aria-label="About Devik" data-tip="About Devik"><span class="app-ico ai-about"><svg class="i"><use href="#i-user"/></svg></span><span class="tb-lbl">About</span></a>
-    <a class="tb-btn tb-app tb-opt" href="#faq" data-sec="faq" aria-label="Questions" data-tip="Questions"><span class="app-ico ai-faq"><svg class="i"><use href="#i-help"/></svg></span></a>
-    <a class="tb-btn tb-app" href="#contact" data-sec="contact" aria-label="Contact" data-tip="Contact"><span class="app-ico ai-mail"><svg class="i"><use href="#i-mail"/></svg></span><span class="tb-lbl">Contact</span></a>
+    <a class="tb-btn tb-app" href="#health" data-sec="health" aria-label="Health check" data-tip="Health check"><span class="app-ico ai-health"><svg class="i"><use href="#i-shield"/></svg></span></a>
+    <a class="tb-btn tb-app" href="#about" data-sec="about" aria-label="About Devik" data-tip="About Devik"><span class="app-ico ai-about"><svg class="i"><use href="#i-user"/></svg></span></a>
+    <a class="tb-btn tb-app" href="#contact" data-sec="contact" aria-label="Contact" data-tip="Contact"><span class="app-ico ai-mail"><svg class="i"><use href="#i-mail"/></svg></span></a>
   </div>
   <div class="tb-right">
     <button class="tb-btn tb-theme" id="theme-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false" data-tip="Switch to dark mode"><svg class="i i-moon"><use href="#i-moon"/></svg><svg class="i i-sun"><use href="#i-sun"/></svg></button>
@@ -1740,7 +1363,6 @@ function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}
 var EMAIL="devik.patel@rivacomputech.com";
 var LOGO='<img class="bmark" src="favicon.svg?v=2" alt="" />';
-function track(name,data){ try{ gtag("event",name,data||{}) }catch(e){} }
 $("#year").textContent=new Date().getFullYear();
 
 /* ───────── toasts ───────── */
@@ -1844,70 +1466,11 @@ function hlPS(src,cmdPos){
   return out+esc(src.slice(last));
 }
 
-/* ═══════════ first aid: one set of guides, used by the window and by the terminal ═══════════ */
-var picks=$$(".pick");
-function guide(id){ return picks.filter(function(b){return b.getAttribute("aria-controls")===id})[0] }
-function openAid(id,toggle){
-  var b=guide(id); if(!b) return;
-  var phone=matchMedia("(max-width:860px)").matches, shut=toggle&&phone&&b.getAttribute("aria-expanded")==="true";
-  picks.forEach(function(x){
-    var on=x===b&&!shut; x.setAttribute("aria-expanded",on);
-    $("#"+x.getAttribute("aria-controls")).classList.toggle("open",on);
-  });
-}
-function goAid(id){ $("#aid").classList.remove("is-min"); openAid(id); go(matchMedia("(max-width:860px)").matches?guide(id):"#firstaid"); try{ history.replaceState(null,"","#"+id) }catch(_){} }
-picks.forEach(function(b){ b.addEventListener("click",function(){
-  var top=b.getBoundingClientRect().top; openAid(b.getAttribute("aria-controls"),true);
-  scrollBy({top:b.getBoundingClientRect().top-top,behavior:"instant"});      /* on phones, a guide closing above must not move the one you tapped */
-  track("first_aid",{guide:b.getAttribute("aria-controls")});
-}) });
-function fromHash(){ var id=location.hash.slice(1); if(guide(id)) setTimeout(function(){goAid(id)},60); else if(id==="help") go("#firstaid"); else if(/^(terminal|settings|files)$/.test(id)) location.replace("/desktop/#"+id) }   /* the last three are rivaOS apps */
-addEventListener("hashchange",fromHash); fromHash();
-d.addEventListener("click",function(e){ var a=e.target.closest("[data-tell]"); if(!a) return; e.preventDefault(); tell(a.getAttribute("data-tell")) });
-function tell(what){ prefill({subject:what,message:"Hi Devik,\n\n"+what.replace(/([^.!?])$/,"$1.")+"\n\n",focus:"name"}) }
-
-/* plain English → the guide it sounds like. The most matching words wins; the order settles a tie (most urgent first). */
-var WORDS=[
-  ["aid-files",/ransom|encrypt|locked files?|files? (are |is )?(locked|missing|gone|deleted|lost)|missing files?|lost (a |my |our |some |all )?(files?|folders?|documents?|data)|deleted|backups?|restore|recover/g],
-  ["aid-hacked",/hack(ed|er)?|phish\w*|scam\w*|suspicious|breach\w*|compromis\w*|clicked|bad link|broken? into|broke into|spam|virus|malware|password (was )?(stolen|leaked)|mfa/g],
-  ["aid-lost",/(lost|stolen|missing|left) .{0,18}(laptop|phone|computer|ipad|tablet|macbook|device)|(laptop|phone|computer|ipad|tablet|macbook|device)s? .{0,14}(lost|stolen|missing|gone)|stole|theft/g],
-  ["aid-leaver",/offboard\w*|(employee|someone|staff|person|coworker|colleague) .{0,12}(left|leaving|quit|leaves|fired)|let go|last day|terminated|resign\w*/g],
-  ["aid-itleft",/(it|tech|computer) (guy|person|man|provider|company|admin|manager) .{0,14}(left|quit|gone|vanished|disappeared|retired|unresponsive)|nothing (is )?(written|documented)|no documentation|(don't|do not|dont) (have|know) (the |our |any )?(admin|password)/g],
-  ["aid-move",/migrat\w*|mov(e|ing) .{0,24}(365|office|email|mail|outlook|cloud|google|sharepoint)|switch\w* .{0,24}(365|email|mail|provider|google)|gmail to|from (gmail|google|godaddy)/g],
-  ["aid-network",/internet|wi-?fi|network|router|firewall|server|vpn|connection|offline|slow|drops?|dropping/g],
-  ["aid-email",/e-?mails?|outlook|mailbox|inbox|exchange|bounc\w*|calendar/g]];
-function matchAid(text){
-  var best=null, top=0; text=text.toLowerCase().replace(/[’`]/g,"'");
-  WORDS.forEach(function(w){ var n=(text.match(w[1])||[]).length*(w[0]==="aid-email"||w[0]==="aid-network"?1:1.5); if(n>top){top=n;best=w[0]} });
-  return best;
-}
-function clean(el){ return esc(el.textContent.replace(/\s+/g," ").trim()) }
-function outAid(id,said){
-  var p=$("#"+id), title=clean($(".aid-t",p));
-  tline(""); tline(title,"c-h");
-  $$(".first li",p).forEach(function(li,i){ tline('<span class="c-y">'+(i+1)+'</span>  '+clean(li),"t-step") });
-  tline('<span class="c-r">!</span>  '+clean($(".dont p",p)),"t-step"); tline("");
-  tline(link("Open the guide","#"+id)+"  "+'<a class="t-link" href="#contact" data-tell="'+esc(said||$(".aid-t",p).textContent)+'">Send this to Devik</a>'); tline("");
-  track("terminal_first_aid",{guide:id});
-}
-/* words that aren't a command: answer them if we can, otherwise offer to pass them on */
-function plainEnglish(raw){
-  var id=matchAid(raw);
-  if(id){ outAid(id,raw.trim()); return true }
-  if(/\b(costs?|price|prices|pricing|how much|charge|rates?|fees?)\b/i.test(raw)){
-    tline(""); tline("First 30-minute call : free"); tline("One-off projects     : a fixed price, agreed up front"); tline("Ongoing support      : a simple monthly fee"); tline(""); tline(link("Ask for a price","#contact")); return true }
-  if(/\b(hours?|open|available|when can)\b/i.test(raw)){
-    tline(""); tline("Mon – Fri  4:00 PM – 9:00 PM","pre"); tline("Sat & Sun  11:00 AM – 3:00 PM","pre"); tline('<span class="c-gr"># Eastern Time. Another time? Just ask.</span>'); return true }
-  if(/\s/.test(raw.trim())&&!/^\S+-\S+/.test(raw.trim())&&!/^[$.\\\/]/.test(raw.trim())){
-    tline("That one needs a person, not a script."); tline('<a class="t-link" href="#contact" data-tell="'+esc(raw.trim())+'">Send it to Devik</a>'); return true }
-  return false;
-}
-
 /* ═══════════ the terminal ═══════════ */
 var term=$("#term"), tbody=$("#term-body"), slot=$("#term-slot");
 var PROMPT='<span class="t-ps">PS C:\\Riva&gt;</span> ';
 var hist=[], hIdx=0, inputRow=null, input=null, busy=false, typing=null, tabState=null;
-var NAMES=["Get-Service","Get-ADUser","Get-FirstAid","Get-Help","Get-Command","Get-Date","Get-ChildItem","Test-ITHealth","Test-Connection","Invoke-Migration","Invoke-Automation","Start-Assessment","Send-MailMessage","Set-Location","Clear-Host","Stop-Computer","Restart-Computer","book","help","whoami","cls","exit"];
+var NAMES=["Get-Service","Get-ADUser","Get-Help","Get-Command","Get-Date","Get-ChildItem","Test-ITHealth","Test-Connection","Invoke-Migration","Invoke-Automation","Start-Assessment","Send-MailMessage","Set-Location","Clear-Host","Stop-Computer","Restart-Computer","book","help","whoami","cls","exit"];
 var SVC=[["Microsoft 365","#svc-m365"],["Azure & identity","#svc-azure"],["Migrations","#svc-migrate"],["Backup & continuity","#svc-backup"],["Devices & security","#svc-security"],["Infrastructure & network","#svc-infra"],["PowerShell automation","#automation"]];
 function tline(html,cls){
   var el=d.createElement("div"); el.className="t-l"+(cls?" "+cls:""); el.innerHTML=html||"";
@@ -1920,12 +1483,12 @@ function outServices(){
   tline(""); tline("Status  DisplayName","pre c-h"); tline("------  -----------","pre c-h");
   SVC.forEach(function(s){ tline('<span class="c-g">Running</span> '+link(s[0],s[1]),"pre") }); tline("");
 }
-function hint(){ tline('<span class="c-gr"># Or say what\'s wrong, like: </span><a class="t-link" href="#firstaid" data-run="our email is down">our email is down</a>'); tline('<span class="c-gr"># Try: help · book · Get-ADUser devik · Invoke-Migration</span>') }
+function hint(){ tline('<span class="c-gr"># Try: help · book · Get-ADUser devik · Invoke-Migration</span>') }
 
 var CMD={
   help:function(){
     tline(""); tline("Name               Synopsis","pre c-h"); tline("----               --------","pre c-h");
-    [["Get-Service","What Riva Computech looks after"],["Get-ADUser devik","Who you'll be working with"],["Get-FirstAid","What to do when something breaks"],["Test-ITHealth","The one-minute health check"],
+    [["Get-Service","What Riva Computech looks after"],["Get-ADUser devik","Who you'll be working with"],["Test-ITHealth","The one-minute health check"],
      ["Invoke-Migration","Watch a (simulated) migration"],["Invoke-Automation","See a real automation script"],["book","Request a free 30-min call"],
      ["Get-Date","What time is it?"],["cls","Clear the screen"]].forEach(function(r){
       var pad=r[0]+"                   ".slice(r[0].length);
@@ -1933,17 +1496,12 @@ var CMD={
     }); tline("");
   },
   "get-service":outServices,
-  "get-firstaid":function(a){
-    var id=a.length&&matchAid(a.join(" ")); if(id){ outAid(id); return }
-    tline(""); picks.forEach(function(b){ var t=$(".pick-t",b).textContent; tline('<a class="t-link" href="#'+b.getAttribute("aria-controls")+'" data-run="'+esc(t)+'">'+esc(t)+'</a>') }); tline("");
-  },
   "get-aduser":function(){
     var rows=[["DistinguishedName","CN=Devik Patel,OU=Owners,DC=riva,DC=local"],["Enabled",'<span class="c-g">True</span>'],["GivenName","Devik"],["Surname","Patel"],
       ["Title","Owner &amp; senior engineer"],["Experience","10+ years hands-on IT"],["Focus","Microsoft 365, Azure, infrastructure"],["Languages","English, Gujarati"],["SamAccountName","devik"]];
     tline(""); rows.forEach(function(r){ tline('<span class="c-h">'+(r[0]+"                  ").slice(0,17)+'</span> : '+r[1],"pre") });
     tline(""); tline("More: "+link("#about","#about"));
   },
-  "get-help-online":function(){ tline("Opening the questions… "+link("#faq","#faq")); go("#faq") },
   whoami:function(){ tline("riva\\devik"); tline('<span class="c-gr"># Owner, Riva Computech. Try Get-ADUser devik for the full record.</span>') },
   "test-ithealth":function(){ tline("Opening Riva Health Check… "+link("#health","#health")); go("#health") },
   "invoke-automation":function(){ tline("Opening Offboard-User.ps1… "+link("#automation","#automation")); go("#automation") },
@@ -1951,11 +1509,11 @@ var CMD={
   "get-date":function(){ var n=new Date(); tline(""); tline(n.toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"})+" "+n.toLocaleTimeString("en-US")); tline("") },
   "get-childitem":function(){
     tline(""); tline("    Directory: C:\\Riva"); tline(""); tline("Mode   Name","pre c-h"); tline("----   ----","pre c-h");
-    [["d----","Services","#services"],["d----","Why-Riva","#why"],["d----","Automation","#automation"],["d----","FirstAid","#firstaid"],["d----","HealthCheck","#health"],["d----","About","#about"],["-a---","Questions.txt","#faq"],["-a---","Contact.txt","#contact"]]
+    [["d----","Services","#services"],["d----","Why-Riva","#why"],["d----","Automation","#automation"],["d----","HealthCheck","#health"],["d----","About","#about"],["-a---","Contact.txt","#contact"]]
       .forEach(function(r){ tline(r[0]+"  "+link(r[1],r[2]),"pre") }); tline("");
   },
   "set-location":function(a){
-    var map={services:"#services",why:"#why","why-riva":"#why",automation:"#automation",firstaid:"#firstaid","questions.txt":"#faq",questions:"#faq",health:"#health",healthcheck:"#health",about:"#about",contact:"#contact","contact.txt":"#contact"};
+    var map={services:"#services",why:"#why","why-riva":"#why",automation:"#automation",health:"#health",healthcheck:"#health",about:"#about",contact:"#contact","contact.txt":"#contact"};
     var k=(a[0]||"").replace(/[\\\/.]+$/,"").toLowerCase();
     if(map[k]){ go(map[k]) } else if(k&&k!=="~"&&k!=="."){ tline('<span class="c-r">Set-Location: Cannot find path \''+esc(a[0])+'\' because it does not exist.</span>') }
   },
@@ -1978,9 +1536,9 @@ var CMD={
   "restart-computer":function(){ tline("Restarting…"); setTimeout(restart,400) },
   sudo:function(){ tline("sudo works on Windows 11 now — but there's no queue here to skip."); tline('<span class="c-gr"># Type book to request a call with Devik.</span>') },
   exit:function(){ setTimeout(function(){closeTerm("close")},120) },
-  "clear-host":function(){ $$(".t-l:not(.t-input-row)",tbody).forEach(function(l){l.remove()}) }
+  "clear-host":function(){ $$(".t-l",tbody).forEach(function(l){l.remove()}) }
 };
-var ALIAS={"get-help":"help","?":"help","man":"help","get-command":"help","gcm":"help","gsv":"get-service","services":"get-service","about":"get-aduser","health":"test-ithealth","firstaid":"get-firstaid","fix":"get-firstaid","faq":"get-help-online",
+var ALIAS={"get-help":"help","?":"help","man":"help","get-command":"help","gcm":"help","gsv":"get-service","services":"get-service","about":"get-aduser","health":"test-ithealth",
   "automation":"invoke-automation","script":"invoke-automation","migrate":"invoke-migration","book":"start-assessment","contact":"start-assessment","send-mailmessage":"start-assessment",
   "date":"get-date","ls":"get-childitem","dir":"get-childitem","gci":"get-childitem","cd":"set-location","sl":"set-location","ping":"test-connection",
   "shutdown":"stop-computer","stop-process":"stop-computer","restart":"restart-computer","cls":"clear-host","clear":"clear-host","quit":"exit"};
@@ -1991,15 +1549,13 @@ function run(raw){
   if(c==="$psversiontable"){ tline(""); tline("Name                 Value","pre c-h"); tline("----                 -----","pre c-h");
     tlines(["PSVersion            7.5.0","PSEdition            Core","OS                   Microsoft Windows 10.0.26100","Platform             Win32NT","Patience             Unlimited"],"pre"); tline(""); return }
   var fn=CMD[ALIAS[c]||c];
-  if(fn&&c!=="exit"&&parts.length>2&&c.indexOf("-")<0&&c!=="firstaid"&&c!=="fix"&&matchAid(raw)) fn=null;   /* "help, our email is down" is a sentence, not the help command */
   if(fn) fn(args);
-  else if(plainEnglish(raw)) return;
   else { tline('<span class="c-r">'+esc(parts[0])+': The term \''+esc(parts[0])+'\' is not recognized as a name of a cmdlet, function, script file, or executable program.\nCheck the spelling of the name, or if a path was included, verify that the path is correct and try again.</span>');
          tline('<span class="c-gr"># Type help to see what Riva\'s terminal can do.</span>') }
 }
 function mountInput(){
   inputRow=d.createElement("div"); inputRow.className="t-l t-input-row";
-  inputRow.innerHTML=PROMPT+'<input class="t-input" id="t-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Type a PowerShell command, or say what is wrong in plain English, then press Enter" />';
+  inputRow.innerHTML=PROMPT+'<input class="t-input" id="t-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Type a PowerShell command, then press Enter" />';
   tbody.appendChild(inputRow); input=inputRow.querySelector("input");
   input.addEventListener("keydown",function(e){
     if(busy){ e.preventDefault(); return }
@@ -2017,14 +1573,7 @@ function mountInput(){
   });
 }
 tbody.addEventListener("click",function(e){
-  var a=e.target.closest(".t-link");
-  if(a){
-    e.preventDefault(); if(a.hasAttribute("data-tell")||busy) return;      /* data-tell links are handled with the ones in First Aid */
-    var h=a.getAttribute("href"), say=a.getAttribute("data-run");
-    if(say){ hist.push(say); hIdx=hist.length; run(say); tbody.scrollTop=tbody.scrollHeight }
-    else if(guide(h.slice(1))) goAid(h.slice(1)); else go(h);
-    return;
-  }
+  var a=e.target.closest(".t-link"); if(a){ e.preventDefault(); go(a.getAttribute("href")); return }
   if(input&&!busy&&!(window.getSelection&&String(window.getSelection()))) input.focus({preventScroll:true});
 });
 function playIntro(fast){
@@ -2121,7 +1670,7 @@ runBtn.addEventListener("click",function(){
     [row("Sign-in blocked","✔"),550],
     [row("Active sessions revoked","✔"),450],
     [row("Mailbox → shared, access for sam","✔"),700],
-    [row("Licenses removed (2)","✔"),600],
+    [row("Licences removed (2)","✔"),600],
     ['<span class="ok">✔ alex@contoso.com offboarded.</span>  <span class="mut">(6.4s)</span>',400],
     ['<span class="mut"># By hand: four admin portals and a checklist. Every time.</span>',500]
   ];
@@ -2174,7 +1723,6 @@ chips.forEach(function(c){ c.addEventListener("click",function(){
 }) });
 function prefill(o){
   if(o.subject!=null){ fSubj.value=o.subject; chips.forEach(function(x){x.setAttribute("aria-pressed","false")}) }
-  if(form.hidden){ $("#m-sent").hidden=true; form.hidden=false }
   if(o.message&&(!fMsg.value.trim()||fMsg.value===lastPrefill)){ fMsg.value=o.message; lastPrefill=o.message }
   var mail=$("#mail"); if(mail.classList.contains("is-min")) mail.classList.remove("is-min");
   go("#contact");
@@ -2183,79 +1731,54 @@ function prefill(o){
     f.focus({preventScroll:true});
   },reduced()?0:650);
 }
-/* ── reCAPTCHA: the same box as before, but nothing loads from Google until the form is near (see os/captcha.js) ── */
-var captcha=null, captchaBox=$("#captcha"), captchaAsked=false;
-function wantCaptcha(){
-  if(captchaAsked) return; captchaAsked=true;
-  import("/os/captcha.js").then(function(m){ return m.mount(captchaBox,function(){return theme()==="dark"},innerWidth<=420?258:304) })
-    .then(function(c){ captcha=c; if(!c) captchaBox.hidden=true },function(){ captchaBox.hidden=true });
+/* ── reCAPTCHA (explicit render so it matches the site theme) ── */
+var CAPTCHA_KEY="6LdZtBouAAAAAOg51LLcC_6tTyClb6h255AvaIp2";
+var captchaBox=$("#captcha"), captchaId=null, captchaReady=!!window.__rcCaptcha;
+function renderCaptcha(){
+  if(!captchaReady||!window.grecaptcha||!grecaptcha.render||form.hidden) return;
+  /* reCAPTCHA refuses to render twice into the same element, so give every render a fresh one */
+  captchaBox.innerHTML="";
+  var host=d.createElement("div"); captchaBox.appendChild(host);
+  try{ captchaId=grecaptcha.render(host,{sitekey:CAPTCHA_KEY,theme:theme()}) }catch(_){ captchaId=null }
 }
-form.addEventListener("focusin",wantCaptcha);
-if("IntersectionObserver" in window){ var cio=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ cio.disconnect(); wantCaptcha() } },{rootMargin:"500px 0px"}); cio.observe($("#mail")) }
-function resetCaptcha(){ if(captcha) captcha.reset() }
-/* redraw when the visitor switches light/dark */
-new MutationObserver(function(){ if(captcha&&captcha.works) captcha.redraw() }).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+function resetCaptcha(){ try{ if(captchaId!==null) grecaptcha.reset(captchaId) }catch(_){} }
+function captchaToken(){ try{ return captchaId!==null?grecaptcha.getResponse(captchaId):"" }catch(_){ return "" } }
+window.rcCaptchaReady=function(){ captchaReady=true; renderCaptcha() };
+if(captchaReady) renderCaptcha();
+/* re-render when the visitor switches light/dark */
+new MutationObserver(renderCaptcha).observe(root,{attributes:true,attributeFilter:["data-theme"]});
 
 /* ── submit ── */
 function setStatus(cls,msg){ status.className=cls; status.textContent=msg }
-/* if it can't be sent from here, the visitor's own email app opens with everything already in it */
-function failed(msg){
-  resetCaptcha(); setStatus("err",msg+" ");
-  var a=d.createElement("a"), f=form.elements, body=[fMsg.value.trim(),"",fName.value.trim(),f.phone.value.trim(),f.preferred_time.value.trim()&&"Good time for a call: "+f.preferred_time.value.trim()].filter(function(x,i){return x||i===1}).join("\n");
-  a.href="mailto:"+EMAIL+"?subject="+encodeURIComponent(fSubj.value.trim()||"Hello from your website")+"&body="+encodeURIComponent(body);
-  a.textContent="Send it from your own email instead"; status.append(a);
-}
 form.addEventListener("submit",function(e){
   e.preventDefault(); setStatus("","");
 
   if(!form.checkValidity()){ setStatus("err","Please add your name, email and a message."); form.reportValidity(); return }
-  var token=captcha?captcha.token():"";
-  if(captcha&&captcha.works&&!token){ setStatus("err","Please tick “I’m not a robot” before sending."); return }
+  if(!captchaToken()){ setStatus("err","Please tick “I’m not a robot” before sending."); return }
 
   $("#f-_subject").value="New enquiry: "+(fSubj.value.trim()||"rivacomputech.com");
 
   sendBtn.disabled=true; sendBtn.querySelector("span").textContent="Sending…";
   /* every field always arrives in the email, even when left blank */
   var payload=new FormData(form);
-  if(token) payload.set("g-recaptcha-response",token);
-  ["phone","enquiry_subject","preferred_time"].forEach(function(k){ if(!String(payload.get(k)||"").trim()) payload.set(k,"Not specified") });
+  ["enquiry_subject","preferred_time"].forEach(function(k){ if(!String(payload.get(k)||"").trim()) payload.set(k,"Not specified") });
   fetch(form.getAttribute("action"),{method:"POST",headers:{"Accept":"application/json"},body:payload})
     .then(function(r){ return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,body:j}}) })
     .then(function(res){
       if(res.ok&&res.body.ok!==false){
-        form.reset(); lastPrefill=""; resetCaptcha(); track("message_sent");
+        form.reset(); lastPrefill=""; chips.forEach(function(x){x.setAttribute("aria-pressed","false")});
+        resetCaptcha();
         form.hidden=true; $("#m-sent").hidden=false;
         toast("Request sent","I'll get back to you as soon as I can.");
-      } else failed("That didn't go through.");
+      } else {
+        resetCaptcha();
+        setStatus("err",(res.body.errors&&res.body.errors.map(function(x){return x.message}).join(", "))||"Something went wrong — please email "+EMAIL+".");
+      }
     })
-    .catch(function(){ failed("That didn't go through.") })
+    .catch(function(){ resetCaptcha(); setStatus("err","Network error — please email "+EMAIL+".") })
     .then(function(){ sendBtn.disabled=false; sendBtn.querySelector("span").textContent="Send" });
 });
-$("#m-again").addEventListener("click",function(){ $("#m-sent").hidden=true; form.hidden=false; fName.focus() });
-
-/* ═══════════ call hours (Eastern Time): is now a good time to call? ═══════════
-   To change the hours, edit them here, in the contact section (twice), in "When can I call?" and in the
-   JSON-LD at the top. "npm test" lists the other files that mention them. */
-var OPEN={wk:[16,21],we:[11,15]};     /* Mon – Fri 4 PM – 9 PM, Sat & Sun 11 AM – 3 PM */
-function clock12(h){ h=(h+24)%24; var m=Math.round(h%1*60); h=Math.floor(h); return (h%12||12)+(m?":"+("0"+m).slice(-2):"")+(h<12?" AM":" PM") }
-function eastern(){
-  var p={}; new Intl.DateTimeFormat("en-US",{timeZone:"America/Detroit",hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});
-  var t=new Date(Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)); return {day:t.getUTCDay(),hour:p.hour+p.minute/60,ms:+t};
-}
-function hoursOn(day){ return day%6?OPEN.wk:OPEN.we }
-function calls(){
-  try{
-    var e=eastern(), h=hoursOn(e.day), on=e.hour>=h[0]&&e.hour<h[1], now=$("#hero-now"), local=$("#avail-local");
-    $(".dot",now).classList.toggle("off",!on);
-    $("span:last-child",now).textContent=on?"Good time to call: until "+clock12(h[1])+" ET":e.hour<h[0]?"Calls today from "+clock12(h[0])+" ET":"Calls tomorrow from "+clock12(hoursOn((e.day+1)%7)[0])+" ET";
-    now.setAttribute("href",on?"tel:+13134057164":"#contact"); now.hidden=false;
-    /* someone in another US time zone sees the hours in their own time too */
-    var n=new Date(), diff=Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate(),n.getHours(),n.getMinutes())-e.ms)/9e5)/4;
-    if(diff&&diff>=-6&&diff<=2){ local.textContent="Where you are: "+clock12(OPEN.wk[0]+diff)+" – "+clock12(OPEN.wk[1]+diff)+" on weekdays, "+clock12(OPEN.we[0]+diff)+" – "+clock12(OPEN.we[1]+diff)+" on weekends."; local.hidden=false }
-  }catch(_){}
-}
-calls(); setInterval(calls,60000);
-$$('a[href^="tel:"]').forEach(function(a){ a.addEventListener("click",function(){ track("call") }) });
+$("#m-again").addEventListener("click",function(){ $("#m-sent").hidden=true; form.hidden=false; renderCaptcha(); fName.focus() });
 
 /* ═══════════ easter eggs ═══════════ */
 function typingInField(t){ return t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable) }
@@ -2282,13 +1805,6 @@ function typingInField(t){ return t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA
   $("#emu-close").addEventListener("click",close);
   modal.addEventListener("click",function(e){ if(e.target===modal) close() });
 })();
-})();
-</script>
-<!-- The site editor: open the site with ?admin (or #admin). Visitors never load admin.js. See README.md. -->
-<script>
-(function(){
-  function load(){ if(/[?&]admin\b/.test(location.search)||location.hash==="#admin"){ var s=document.createElement("script"); s.src="/admin.js"; document.body.append(s) } }
-  load(); addEventListener("hashchange",load);
 })();
 </script>
 </body>

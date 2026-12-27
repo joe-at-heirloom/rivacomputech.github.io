@@ -34,7 +34,7 @@ export default function welcome(win) {
       <h2 class="ph">${esc(SLOGAN[0])}<br><span class="hl">${esc(SLOGAN[1])}</span></h2>
       <p class="lede">${esc(LEDE)}</p>
       <div class="cta">
-        <button class="btn accent lg" type="button" data-go="mail">${glyph("chat")}Request a free 30-min call</button>
+        <button class="btn accent lg" type="button" data-go="mail">${glyph("chat")}Book a free 30-min chat</button>
         <button class="btn lg" type="button" data-go="services">See services</button>
       </div>
       <ul class="meta-row"><li>${glyph("check")}10+ years hands-on</li><li>${glyph("check")}One engineer, start to finish</li><li>${glyph("check")}Evenings &amp; weekends too</li></ul>
@@ -47,7 +47,7 @@ export default function welcome(win) {
          ["health", "IT health check", "Eight quick checks, one score."],
          ["code", "Automation", "A real script you can run.", { path: "C:\\Riva\\Scripts\\Offboard-User.ps1" }],
          ["about", "About Devik", "The engineer you'll actually work with."],
-         ["mail", "Contact", "Straight answers, usually within a few hours."],
+         ["mail", "Contact", "Straight answers, usually within a day."],
          ["terminal", "Terminal", "Type help. Yes, it's PowerShell."]]
         .map(([id, t, s, a]) => `<button class="tile" type="button" data-go="${id}"${a ? ` data-args='${esc(JSON.stringify(a))}'` : ""}>${appIcon(id, 36)}<span><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`).join("")}
     </div>
@@ -57,7 +57,7 @@ export default function welcome(win) {
       <img src="/assets/logos/azure.svg" alt="Microsoft Azure" width="92" height="24" loading="lazy" />
       <img src="/assets/logos/windows.svg" alt="Windows" width="110" height="24" loading="lazy" />
       <img src="/assets/logos/vmware.svg" alt="VMware" width="100" height="24" loading="lazy" />
-      <span class="citrix"><img src="/assets/logos/citrix.svg" alt="" width="20" height="20" loading="lazy" />Citrix</span>
+      <span class="citrix"><img src="/assets/logos/citrix.svg" alt="" width="20" height="20" loading="lazy" />citrix</span>
     </div>
 
     <div class="wel-foot">
