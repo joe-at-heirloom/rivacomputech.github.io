@@ -6,7 +6,7 @@
  *   npm run dev       → http://localhost:8787
  *   npm run deploy    → https://rivaos.<your-subdomain>.workers.dev
  *
- * See README.md → "Deploy to Cloudflare" for the custom domain and contact-form email setup.
+ * See README.md → "Deploy to Cloudflare" for the custom domain, and "The message form" for email.
  */
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -37,11 +37,15 @@
     { "name": "CONTACT_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
   ]
 
-  // ── Turn these on once the domain is on Cloudflare (README → "Turn on the contact form") ──
-  // Email each enquiry to Devik via Cloudflare Email Routing (the address must be a verified destination):
+  // ── Optional, once the domain is on Cloudflare (README → "The message form"). Formspree delivers the messages today ──
+  //
+  // WARNING: do NOT switch on Cloudflare Email Routing for this domain while its mailboxes are hosted elsewhere.
+  // It wants the domain's MX records for itself: Cloudflare refuses to turn it on while others exist (error 2008), and
+  // deleting those to get past that stops incoming mail. So leave the next line out until the mailboxes move.
+  // It emails each message to Devik (the address must be a verified destination):
   // , "send_email": [{ "name": "MAILER", "destination_address": "rivacomputech@gmail.com" }]
   //
-  // Also keep a copy of every enquiry in Workers KV (create it with: npx wrangler kv namespace create INBOX):
+  // Keep a copy of every message in Workers KV (create it with: npx wrangler kv namespace create INBOX):
   // , "kv_namespaces": [{ "binding": "INBOX", "id": "<id printed by the command above>" }]
   //
   // Serve on the real domain (Cloudflare creates the DNS records and certificate):
