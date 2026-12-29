@@ -79,7 +79,7 @@ export default function settingsApp(win, args) {
     system: () => `<h2>System</h2>
       <div class="st-hero"><span class="ico">${glyph("desktop")}</span><span><b>RIVAOS-${esc(settings.get("deviceId"))}</b><small>rivaOS ${VERSION} · ${esc(uaName())}</small></span></div>
       <h3>Display</h3>
-      ${select("theme", "Mode", "", "moon", [["auto", "Use my device setting"], ["light", "Light"], ["dark", "Dark"]])}
+      ${select("theme", "Mode", "", "moon", [["auto", "Same as the main website"], ["light", "Light"], ["dark", "Dark"]])}
       ${range("brightness", "Brightness", "Dims rivaOS, not your screen", "sun", 30, 100, settings.get("brightness"), "%")}
       ${toggle("nightlight", "Night light", "Warmer colors at night", "nightlight")}
       <h3>Sound & notifications</h3>
@@ -101,7 +101,7 @@ export default function settingsApp(win, args) {
       <div class="wall-pick">${WALLPAPERS.map(w => `<button type="button" class="${wp === w.id ? "on" : ""}" data-wall="${w.id}" style="background-image:url(&quot;${wallpaperURL(w.id, t)}&quot;)" aria-label="${w.name}"><span>${w.name}</span></button>`).join("")}
         <button type="button" class="browse ${file ? "on" : ""}" data-wall="browse">${glyph("folder")}Browse photos</button></div>
       <h3>Colors</h3>
-      ${select("theme", "Mode", "", "moon", [["auto", "Use my device setting"], ["light", "Light"], ["dark", "Dark"]])}
+      ${select("theme", "Mode", "", "moon", [["auto", "Same as the main website"], ["light", "Light"], ["dark", "Dark"]])}
       ${toggle("transparency", "Transparency effects", "Frosted-glass taskbar, Start and menus", "layers")}
       <div class="row">${glyph("palette")}<span class="row-t"><b>Accent color</b><small>${esc(ACCENTS[settings.get("accent")]?.name || "")}</small></span></div>
       <div class="swatches">${Object.entries(ACCENTS).map(([k, a]) => `<button type="button" data-accent="${k}" class="${settings.get("accent") === k ? "on" : ""}" style="background:${t === "dark" ? a.d : a.l}" aria-label="${a.name}" data-tip="${a.name}"></button>`).join("")}</div>

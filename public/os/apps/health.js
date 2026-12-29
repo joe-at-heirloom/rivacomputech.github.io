@@ -24,7 +24,7 @@ injectCSS("health", `
 .hc-note .i{width:14px;height:14px;margin-top:2px;flex:none}
 .hc-list{flex:1;overflow:auto;padding:24px 26px;background:var(--layer-2)}
 .hc-list h2{font:600 22px var(--font-display);margin-bottom:4px}
-.hc-list > p{color:var(--text-2);margin:0 0 16px;font-size:13.5px}
+.hc-list > p:not(.kicker){color:var(--text-2);margin:0 0 16px;font-size:13.5px}
 .hc-row{cursor:pointer}
 .hc-row .hc-ico{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink);flex:none}
 .hc-row .hc-ico .i{width:18px;height:18px}
@@ -49,8 +49,8 @@ export default function health(win) {
       <div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="54"/><circle class="val" cx="60" cy="60" r="54"/></svg><div class="ring-n"><b>0</b><small>of 8 checks</small></div></div>
       <h3 id="hc-t">Let's see where you stand</h3><p id="hc-p">Switch on each item that's true for your business today.</p>
       <div class="hc-fixes" hidden><h4>Fix these first</h4><ol></ol></div>
-      <button class="btn accent lg" type="button" id="hc-cta">${glyph("chat")}Talk it through with Devik</button>
-      <p class="hc-note">${glyph("lock")}<span>Private: runs in your browser. A quick self-check, not an audit.</span></p>
+      <button class="btn accent lg" type="button" id="hc-cta">${glyph("chat")}<span>Talk it through with me</span></button>
+      <p class="hc-note">${glyph("lock")}<span>Runs entirely in your browser — nothing is sent. A quick self-check, not a full audit.</span></p>
     </aside>
     <div class="hc-list"><p class="kicker"><b>PS&gt;</b> Test-ITHealth</p><h2>How healthy is your setup?</h2><p>Eight quick checks covering the gaps that cause the most pain.</p>
       ${HEALTH.map((q, i) => `<label class="row hc-row"><span class="hc-ico">${glyph(q.glyph)}</span><span class="row-t"><b>${esc(q.t)}</b><small>${esc(q.s)}</small></span><span class="tgl"><input type="checkbox" role="switch" data-i="${i}" ${saved.includes(i) ? "checked" : ""} aria-label="${esc(q.t)}"></span></label>`).join("")}
@@ -63,22 +63,24 @@ export default function health(win) {
     $(".ring-n b", wrap).textContent = n;
     ring.style.strokeDashoffset = String(339.3 * (1 - n / 8));
     const any = boxes.some(b => b.dataset.touched) || n > 0;
-    wrap.dataset.state = !any ? "none" : n >= 7 ? "good" : n >= 4 ? "warn" : "bad";
+    wrap.dataset.state = !any ? "none" : n === 8 ? "good" : n >= 4 ? "warn" : "bad";
     const [t, p] = !any ? ["Let's see where you stand", "Switch on each item that's true for your business today."]
-      : n === 8 ? ["Excellent. Genuinely rare.", "You've covered the basics most businesses miss. Worth a second opinion on the details?"]
-      : n >= 6 ? ["In good shape", "A couple of gaps worth closing before they matter."]
-      : n >= 4 ? ["Some real gaps", "Nothing unusual, but these are the ones that cause the bad days."]
-      : ["Let's fix this together", "Most small businesses start here. The good news: these are quick wins."];
+      : n === 8 ? ["Looking healthy", "Great shape. A second pair of eyes never hurts, though."]
+      : n >= 6 ? ["Nearly there", `${n === 7 ? "One gap" : "Two gaps"} away from a clean bill of health.`]
+      : n >= 4 ? ["Getting there", "Solid foundations, with some gaps worth closing."]
+      : ["Needs attention", "A few gaps here could really hurt — the good news is most are quick to fix."];
     $("#hc-t", wrap).textContent = t; $("#hc-p", wrap).textContent = p;
+    $("#hc-cta span", wrap).textContent = n === 8 ? "Get a second opinion" : "Talk it through with me";
     const fx = $(".hc-fixes", wrap); fx.hidden = !any || !miss.length;
     $("ol", fx).innerHTML = miss.slice(0, 3).map(i => `<li>${esc(HEALTH[i].fix)}</li>`).join("");
-    return { n, miss };
+    return { any, n, miss };
   }
   wrap.addEventListener("change", e => { if (e.target.dataset.i != null) { e.target.dataset.touched = 1; update(); } });
   $("#hc-cta", wrap).addEventListener("click", () => {
-    const { n, miss } = update();
-    const msg = `I ran the rivaOS health check: ${n}/8.\n` + (miss.length ? `Gaps:\n${miss.map(i => "- " + HEALTH[i].short).join("\n")}\n\n` : "\n") + "What's going on with our setup: ";
-    os.launch("mail", { subject: `Health check: ${n}/8`, message: msg, focus: "msg" });
+    const { any, n, miss } = update();
+    if (!any) { os.launch("mail", { subject: "IT health check" }); return; }
+    const gaps = miss.length ? `\n\nGaps:\n${miss.map(i => "- " + HEALTH[i].short).join("\n")}` : "";
+    os.launch("mail", { subject: `IT health check — ${n}/8`, message: `Hi Devik,\n\nI ran the health check on your site and scored ${n}/8.${gaps}\n\nCould we talk it through?\n`, focus: "msg" });
   });
   update();
 }

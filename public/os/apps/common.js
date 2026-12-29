@@ -32,7 +32,7 @@ injectCSS("page", `
 .techs .citrix{display:flex;align-items:center;gap:6px;font:700 17px var(--font);color:#5a5f66;opacity:.8;letter-spacing:-.02em}
 :root[data-theme=dark] .techs .citrix{color:#c9cdd2}
 .legal{font-size:11.5px;color:var(--text-3);margin-top:22px;line-height:1.5}
-.avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#ffb35e,#e26b08);color:#fff;font:700 24px var(--font-display);flex:none;box-shadow:0 0 0 4px var(--accent-soft)}
+.avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:linear-gradient(150deg,#ffb35e,#e26b08);color:#fff;font:700 24px var(--font-display);flex:none;box-shadow:0 0 0 4px var(--accent-soft)}
 .avatar.sm{width:36px;height:36px;font-size:13px;box-shadow:none}
 .avatar.xs{width:22px;height:22px;font-size:9px;box-shadow:none}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--divider);padding:0 28px;flex:none;background:var(--mica);overflow-x:auto;scrollbar-width:none}

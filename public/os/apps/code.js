@@ -103,11 +103,11 @@ export default async function code(win, args) {
     const t0 = performance.now();
     try { await sh.run(ta.value, name(), argsF.value); } catch (e) { host.line(`<span class="c-r">${esc(e.message)}</span>`); }
     const secs = ((performance.now() - t0) / 1000).toFixed(1);
-    host.line(`<span class="c-gr"># Finished in ${secs}s.${/offboard/i.test(name()) ? " By hand: four admin portals and a checklist. Every time." : ""}</span>`);
+    host.line(sh.S.abort ? '<span class="c-r">^C  Stopped.</span>' : `<span class="c-gr"># Finished in ${secs}s.${/offboard/i.test(name()) ? " By hand: four admin portals and a checklist. Every time." : ""}</span>`);
     running = false; runB.disabled = false; stopB.disabled = true;
   }
   runB.addEventListener("click", run);
-  stopB.addEventListener("click", () => { sh.abort(); host.line('<span class="c-r">^C  Stopped.</span>'); });
+  stopB.addEventListener("click", () => sh.abort());
   argsF.addEventListener("keydown", e => { if (e.key === "Enter") run(); });
   ta.addEventListener("input", () => { const d = ta.value !== saved; if (d !== dirty) { dirty = d; header(); } paint(); });
   ["keyup", "click"].forEach(ev => ta.addEventListener(ev, paint));

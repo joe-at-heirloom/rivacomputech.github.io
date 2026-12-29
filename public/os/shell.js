@@ -1,7 +1,7 @@
 /* rivaOS · the shell: desktop, taskbar, Start, Quick Settings, notifications, widgets,
    lock screen and power. Apps reach it through `os` (os.notify, os.lock, os.fileops…). */
 
-import { d, h, $, $$, esc, glyph, LOGO, os, bus, settings, store, sound, reduced, clamp, sleep, system, api, copyText, EMAIL, uid, track } from "./core.js";
+import { d, h, $, $$, esc, glyph, LOGO, os, bus, settings, store, sound, reduced, clamp, sleep, system, api, WX, copyText, EMAIL, uid, track } from "./core.js";
 import * as fs from "./fs.js";
 import { wm } from "./wm.js";
 import { APPS, START_PINS, launch, openPath, recent, openRoute } from "./apps.js";
@@ -23,7 +23,7 @@ export async function initShell() {
     <div class="wins" id="wins"></div>
   </div>
   <nav class="taskbar acrylic" id="taskbar" aria-label="Taskbar">
-    <div class="tb-l"><button class="tbb tb-widgets" id="tb-widgets" type="button" aria-label="Widgets" aria-expanded="false">${glyph("weather", "i wi")}<span><b>Widgets</b><small>Weather &amp; more</small></span></button></div>
+    <div class="tb-l"><button class="tbb tb-widgets" id="tb-widgets" type="button" aria-expanded="false">${glyph("weather", "i wi")}<span><b>Widgets</b> <small>Weather &amp; more</small></span></button></div>
     <div class="tb-c">
       <button class="tbb tb-start" id="tb-start" type="button" aria-label="Start" aria-expanded="false" data-tip="Start">${LOGO}</button>
       <button class="tbb tb-search" id="tb-search" type="button" aria-label="Search">${glyph("search")}<span>Search</span></button>
@@ -31,7 +31,7 @@ export async function initShell() {
     </div>
     <div class="tb-r">
       <button class="tbb tb-tray" id="tb-qs" type="button" aria-label="Quick settings" aria-expanded="false" data-tip="Quick settings">${glyph("wifi")}${glyph("volume")}${glyph("battery")}</button>
-      <button class="tbb tb-clock" id="tb-clock" type="button" aria-label="Notifications and calendar" aria-expanded="false"><span id="clk-t"></span><span id="clk-d"></span><span class="bdg" id="nc-badge" hidden></span></button>
+      <button class="tbb tb-clock" id="tb-clock" type="button" aria-expanded="false"><span class="sr-only">Notifications and calendar: </span><span id="clk-t"></span> <span id="clk-d"></span><span class="bdg" id="nc-badge" hidden></span></button>
       <button class="tb-show" id="tb-show" type="button" aria-label="Show desktop" data-tip="Show desktop"></button>
     </div>
   </nav>
@@ -66,7 +66,8 @@ export async function initShell() {
   }
   addEventListener("hashchange", () => openRoute(location.hash));
   hideBoot();
-  if (!store.get("tipShown") && !wm.compact) setTimeout(() => { store.set("tipShown", 1); notify({ title: "Welcome to rivaOS", body: "Everything here works. Try dragging a window to the screen edge.", app: "welcome", actions: [{ label: "Book a free chat", run: () => launch("mail") }] }); }, 5000);
+  // On a phone, Welcome already shows the way back on its first screen. A link straight to an app doesn't.
+  if (!store.get("tipShown") && (!wm.compact || routed)) setTimeout(() => { store.set("tipShown", 1); notify({ title: "Welcome to rivaOS", body: "This is the desktop version of my website, and everything in it works. To go back: Start → Main website.", app: "welcome", actions: [{ label: "Request a free call", run: () => launch("mail") }] }); }, 5000);
 }
 function hideBoot() {
   const b = $("#boot"); if (!b) return;
@@ -393,6 +394,7 @@ function initTaskbar() {
   $("#tb-qs").addEventListener("click", () => openFly("qs", $("#tb-qs")));
   $("#tb-clock").addEventListener("click", () => openFly("nc", $("#tb-clock")));
   $("#tb-widgets").addEventListener("click", () => openFly("widgets", $("#tb-widgets")));
+  $(".tb-c").addEventListener("scroll", e => e.currentTarget.classList.toggle("moved", e.currentTarget.scrollLeft > 0), { passive: true });
   d.addEventListener("pointerdown", e => { if (flyOpen && !flyOpen.contains(e.target) && !e.target.closest("#tb-start,#tb-search,#tb-qs,#tb-clock,#tb-widgets,.menu")) closeFly(); }, true);
   tbPrefs(); renderTaskbar();
 }
@@ -408,6 +410,7 @@ function renderTaskbar() {
     const cls = "tbb app" + (ws.length ? " running" : "") + (act === id && !wm.active?.minimized ? " active" : "");
     return `<button class="${cls}" type="button" data-app="${id}" aria-label="${esc(name)}${ws.length ? " — running" : ""}" data-tip="${esc(name)}">${appIcon(id, 24)}</button>`;
   }).join("");
+  tbApps.querySelector(".active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 function buttonRect(app) { const b = tbApps?.querySelector(`[data-app="${app}"]`); return b ? b.getBoundingClientRect() : null; }
 function winX(x, y) {
@@ -453,6 +456,7 @@ function initStart() {
   s.innerHTML = `<div class="st-search">${glyph("search")}<input class="field" id="st-q" type="search" placeholder="Search apps, settings and files" aria-label="Search" autocomplete="off" spellcheck="false" /></div>
     <div class="st-body" id="st-body"></div>
     <div class="st-foot"><button class="st-user" type="button" id="st-user"><span class="av">${glyph("user")}</span>Guest</button>
+    <a class="st-user st-site" href="/">${glyph("home")}Main website</a>
     <button class="ibtn" type="button" id="st-power" aria-label="Power" data-tip="Power">${glyph("power")}</button></div>`;
   const q = $("#st-q");
   q.addEventListener("input", () => renderStartBody());
@@ -498,7 +502,7 @@ function renderStartBody() {
   }
   const rec = settings.get("showRecent") ? recent().slice(0, 6) : [];
   const recs = rec.map(p => { const n = fs.stat(p); return `<button class="rec" type="button" data-open="${esc(p)}">${fileIcon(n, 32, { thumb: false })}<span><b>${esc(fs.displayName(n))}</b><small>${ago(n.mtime)}</small></span></button>`; });
-  const sugg = [["mail", "Book a free 30-min chat", "Talk it through with Devik"], ["health", "Run the IT health check", "8 questions · about a minute"], ["services", "See what Riva looks after", "Microsoft 365, Azure, migrations…"], ["terminal", "Try the PowerShell terminal", "Type help to start"]];
+  const sugg = [["mail", "Request a free 30-min call", "Talk it through with me"], ["health", "Run the IT health check", "8 questions · about a minute"], ["services", "What I look after", "Microsoft 365, Azure, migrations…"], ["terminal", "Try the PowerShell terminal", "Type help to start"]];
   while (recs.length < 4 && sugg.length) { const [id, t, s] = sugg.shift(); recs.push(`<button class="rec" type="button" data-launch="${id}">${appIcon(id, 32)}<span><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`); }
   body.innerHTML = `<div class="st-h"><span>Pinned</span><button class="btn" type="button" data-view="all">All apps${glyph("chev-r")}</button></div>
     <div class="pins">${START_PINS.map(pinHTML).join("")}</div>
@@ -521,7 +525,7 @@ const SETTINGS_INDEX = [
   ["Accent color", "Personalization", "palette", "settings:personalization", "accent color colour"],
   ["About this PC", "System", "info", "settings:about", "about pc system device specs version cloudflare edge"],
   ["Storage & reset", "Privacy & storage", "disk", "settings:privacy", "storage reset clear data privacy"],
-  ["Copy Devik's email", "rivacomputech@gmail.com", "copy", "act:copy", "email copy address"],
+  ["Copy Devik's email", EMAIL, "copy", "act:copy", "email copy address"],
   ["Lock", "Power", "lock", "act:lock", "lock sleep screen"],
   ["Restart", "Power", "refresh", "act:restart", "restart reboot reload"],
   ["Shut down", "Power", "power", "act:shutdown", "shut down off power"]
@@ -532,6 +536,9 @@ function searchHTML(q) {
   Object.entries(APPS).forEach(([id, a]) => { if (hit(a.name + " " + (a.keys || "") + " " + (a.desc || ""))) rows.push(`<button class="res" type="button" data-launch="${id}">${appIcon(id, 32)}<span><b>${esc(a.name)}</b><small>App · ${esc(a.desc || "")}</small></span></button>`); });
   SERVICES.forEach(s => { if (hit(s.name + " " + s.keys + " " + s.ticks.join(" "))) rows.push(`<button class="res" type="button" data-launch="services" data-args='${esc(JSON.stringify({ focus: s.id }))}'><span class="app-ico" style="--s:32px;--g1:${s.g[0]};--g2:${s.g[1]}">${glyph(s.glyph)}</span><span><b>${esc(s.name)}</b><small>Riva service · ${esc(s.blurb)}</small></span></button>`); });
   SETTINGS_INDEX.forEach(([t, sub, g, act, keys]) => { if (!hit(t + " " + keys)) return; const [k, v] = act.split(":"); rows.push(`<button class="res" type="button" ${k === "act" ? `data-act="${v}"` : `data-launch="settings" data-args='${esc(JSON.stringify({ page: v }))}'`}><span class="app-ico" style="--s:32px;--g1:#97a1b1;--g2:#525d6d">${glyph(g)}</span><span><b>${esc(t)}</b><small>Settings · ${esc(sub)}</small></span></button>`); });
+  // The way back to the main website: first when that is clearly what they're after, otherwise below the apps ("mai" is Mail, too).
+  if (hit("go back to the main website home page homepage normal site exit leave quit close rivaos computech"))
+    rows[/\b(main|website|site|home|homepage|normal|back|exit|leave|quit)\b/i.test(q) ? "unshift" : "push"](`<a class="res" href="/"><span class="app-ico" style="--s:32px">${glyph("home")}</span><span><b>Main website</b><small>Leave rivaOS and go to the home page</small></span></a>`);
   fs.find(q, { limit: 8 }).forEach(n => rows.push(`<button class="res" type="button" data-open="${esc(n.path)}">${fileIcon(n, 32, { thumb: false })}<span><b>${esc(fs.displayName(n))}</b><small>${esc(n.path)}</small></span></button>`));
   const head = `<div class="st-h"><span>${rows.length ? "Best matches" : "No exact match"}</span></div>`;
   return head + rows.slice(0, 10).join("") +
@@ -636,7 +643,6 @@ function renderCal() {
 }
 
 /* ───────── widgets ───────── */
-const WX = c => c === 0 ? ["sun", "Clear"] : c <= 2 ? ["weather", "Partly cloudy"] : c === 3 ? ["cloud", "Cloudy"] : c <= 48 ? ["fog", "Fog"] : c <= 67 || (c >= 80 && c <= 82) ? ["rain", c <= 57 ? "Drizzle" : "Rain"] : c <= 77 || c === 85 || c === 86 ? ["snow", "Snow"] : c >= 95 ? ["storm", "Thunderstorms"] : ["weather", "—"];
 let wx = null, wxAt = 0;
 const TIPS = [
   "Drag a window to a screen corner to snap it into a quarter.",
@@ -647,13 +653,13 @@ const TIPS = [
   "Press <span class=\"kbd\">Ctrl</span> + <span class=\"kbd\">Esc</span> to open Start, <span class=\"kbd\">Ctrl</span> + <span class=\"kbd\">Shift</span> + <span class=\"kbd\">Esc</span> for Task Manager.",
   "Your files stay in this browser."
 ];
-function initWidgets() { loadWeather(); }
+function initWidgets() { loadWeather().catch(() => {}); }
 async function loadWeather() {
   if (wx && Date.now() - wxAt < 15 * 60e3) return wx;
   try { wx = await api("weather"); wxAt = Date.now(); } catch { wx = null; }
   const b = $("#tb-widgets");
-  if (wx?.temp != null) { const [g, l] = WX(wx.code); b.innerHTML = `${glyph(g, "i wi")}<span><b>${Math.round(wx.temp)}°${wx.unit}</b><small>${esc(l)}</small></span>`; b.dataset.tip = `${wx.city || "Local"} weather`; }
-  else { b.innerHTML = `${glyph("apps", "i wi")}<span><b>Widgets</b><small>${esc(STATUS)}</small></span>`; b.querySelector(".wi").style.color = "var(--accent)"; }
+  if (wx?.temp != null) { const [g, l] = WX(wx.code, wx.symbol); b.innerHTML = `${glyph(g, "i wi")}<span><span class="sr-only">Widgets: </span><b>${Math.round(wx.temp)}°${wx.unit}</b> <small><span class="wx-l">${esc(l)} · </span>MET Norway</small></span>`; b.dataset.tip = `${wx.city || "Local"} weather · Data: MET Norway`; }
+  else { b.innerHTML = `${glyph("apps", "i wi")}<span><b>Widgets</b> <small>Services &amp; tips</small></span>`; b.querySelector(".wi").style.color = "var(--accent)"; }
   return wx;
 }
 async function renderWidgets() {
@@ -663,9 +669,9 @@ async function renderWidgets() {
       <button class="ibtn" type="button" aria-label="Close widgets" id="wg-x"><svg class="i xs"><use href="#c-x"/></svg></button></div>
     <div class="wg-grid">
       <div class="wg wg-weather" id="wg-wx"><h4>${glyph("weather")}Weather</h4><div class="spin" style="border-color:rgba(255,255,255,.3);border-top-color:#fff"></div></div>
-      <div class="wg wg-riva"><h4>${appIcon("welcome", 16)}Riva Computech</h4><span class="pill"><span class="dot"></span>${esc(STATUS)}</span>
+      <div class="wg wg-riva"><h4>${appIcon("welcome", 16)}Riva Computech</h4><span class="pill" style="align-self:flex-start"><span class="dot"></span>${esc(STATUS)}</span>
         <p>Microsoft 365, Azure &amp; infrastructure help for small businesses.</p>
-        <div class="btns"><button class="btn accent" type="button" data-w="mail">Book a free chat</button><button class="btn" type="button" data-w="health">Health check</button></div></div>
+        <div class="btns"><button class="btn accent" type="button" data-w="mail">Request a free call</button><button class="btn" type="button" data-w="health">Health check</button></div></div>
       <div class="wg wg-edge" id="wg-edge"><h4>${glyph("globe")}Served from the edge</h4><div class="spin"></div></div>
       <div class="wg wg-tip"><h4>${glyph("sparkle")}Tip</h4><p>${TIPS[Math.floor(Math.random() * TIPS.length)]}</p></div>
       <div class="wg wide"><h4>${glyph("briefcase")}Services</h4><div style="display:flex;flex-wrap:wrap;gap:8px">${SERVICES.map(s => `<button class="btn" type="button" data-w="services" data-focus="${s.id}"><span class="app-ico" style="--s:18px;--g1:${s.g[0]};--g2:${s.g[1]}">${glyph(s.glyph)}</span>${esc(s.name)}</button>`).join("")}</div></div>
@@ -675,8 +681,8 @@ async function renderWidgets() {
   const w = await loadWeather(), box = $("#wg-wx");
   if (box) {
     if (w?.temp != null) {
-      const [g, l] = WX(w.code);
-      box.innerHTML = `<h4>${glyph("weather")}${esc(w.city || "Your area")}</h4><div class="big">${glyph(g)}<b>${Math.round(w.temp)}°${w.unit}</b></div><div class="sub">${esc(l)} · H ${Math.round(w.hi)}° L ${Math.round(w.lo)}°</div>
+      const [g, l] = WX(w.code, w.symbol);
+      box.innerHTML = `<h4>${glyph("weather")}${esc(w.city || "Your area")}</h4><div class="big">${glyph(g)}<b>${Math.round(w.temp)}°${w.unit}</b></div><div class="sub">${esc(l)} · Next 24 h: ${Math.round(w.hi)}° / ${Math.round(w.lo)}°</div>
         <div class="days">${(w.days || []).slice(1, 5).map(x => `<div>${new Date(x.date + "T12:00").toLocaleDateString([], { weekday: "short" })}${glyph(WX(x.code)[0])}${Math.round(x.hi)}°</div>`).join("")}</div><span class="credit">Data: MET Norway</span>`;
     } else box.innerHTML = `<h4>${glyph("weather")}Weather</h4><p style="margin:0;font-size:13px;opacity:.9">Weather isn't available right now.</p>`;
   }
@@ -718,7 +724,7 @@ async function shutdown() {
   track("power", { action: "shutdown" });
   const el = await powerScreen("Shutting down", 1500);
   wm.list().forEach(w => w.close(true));
-  el.innerHTML = `<button class="power-btn" type="button" aria-label="Power on">${glyph("power")}</button><div class="msg">rivaOS is off.</div><small>Riva Computech is still on call: evenings, weekends &amp; holidays.</small>`;
+  el.innerHTML = `<button class="power-btn" type="button" aria-label="Power on">${glyph("power")}</button><div class="msg">rivaOS is off.</div><small>I'm still around — calls on evenings and weekends.</small><a href="/">Go to the main website</a>`;
   const b = $(".power-btn", el); b.focus(); b.addEventListener("click", () => { location.hash = ""; location.reload(); });
 }
 

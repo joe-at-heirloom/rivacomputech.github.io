@@ -1,6 +1,6 @@
 /* rivaOS · window manager.
    Windows are positioned with the CSS `translate` property (so the `scale` used by open/close/minimize
-   animations always scales around the window's own centre), sized with width/height, and stacked by z-index. */
+   animations always scales around the window's own center), sized with width/height, and stacked by z-index. */
 
 import { d, h, $, bus, clamp, reduced, os, sleep } from "./core.js";
 
@@ -142,7 +142,8 @@ class Win {
   wire() {
     const el = this.el, bar = this.bar;
     el.addEventListener("pointerdown", () => { if (wm.active !== this) this.focus(); }, true);
-    bar.addEventListener("dblclick", e => { if (!e.target.closest("button,input,.no-drag")) this.toggleMax(); });
+    // A terminal's tab (.tt-go) is a button, but it moves and maximizes the window like the rest of the bar.
+    bar.addEventListener("dblclick", e => { if (!e.target.closest("button:not(.tt-go),input,.no-drag")) this.toggleMax(); });
     bar.addEventListener("contextmenu", e => {
       if (e.target.closest("input,.no-drag")) return; e.preventDefault();
       os.menu?.([
@@ -165,7 +166,7 @@ class Win {
 
     // move
     bar.addEventListener("pointerdown", e => {
-      if (e.button !== 0 || e.target.closest("button,input,select,textarea,a,.no-drag") || wm.compact) return;
+      if (e.button !== 0 || e.target.closest("button:not(.tt-go),input,select,textarea,a,.no-drag") || wm.compact) return;
       const lr = layer.getBoundingClientRect(), sx = e.clientX, sy = e.clientY;
       let moved = false, st = null, zone = null;
       try { bar.setPointerCapture(e.pointerId); } catch {}
@@ -194,7 +195,7 @@ class Win {
         bar.removeEventListener("pointermove", move); bar.removeEventListener("pointerup", up); bar.removeEventListener("pointercancel", up);
         el.classList.remove("dragging"); layer.classList.remove("busy"); showGhost(null);
         if (moved && zone) zone === "max" ? this.maximize() : this.snap(ZONES[zone]);
-        if (moved) this.fire("resize");
+        if (moved) this.fire("resize"); else e.target.closest(".tt-go")?.click();     // capturing the pointer swallowed the click
       };
       bar.addEventListener("pointermove", move); bar.addEventListener("pointerup", up); bar.addEventListener("pointercancel", up);
     });

@@ -9,10 +9,10 @@ export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const reduced = () => root.classList.contains("rm");
 export const uid = () => Math.random().toString(36).slice(2, 10);
 
-export const EMAIL = "rivacomputech@gmail.com";
+export const EMAIL = "devik.patel@rivacomputech.com";
 export const PHONE = "+1 (313) 405-7164";
 export const PHONE_TEL = "+13134057164";
-/** Contact form endpoint (Formspree). Messages go to rivacomputech@gmail.com. */
+/** Contact form endpoint (Formspree). Where its messages are delivered is set in the Formspree dashboard. */
 export const FORMSPREE = "https://formspree.io/f/xvkkjper";
 export const VERSION = "26.11";
 
@@ -95,7 +95,12 @@ export const settings = {
   data: Object.assign({}, DEFAULTS, store.get("settings", {})),
   get(k) { return this.data[k]; },
   set(k, v) { this.data[k] = v; store.set("settings", this.data); this.apply(); bus.emit("settings", { key: k, value: v }); },
-  theme() { const t = this.data.theme; return t === "light" || t === "dark" ? t : (mqDark.matches ? "dark" : "light"); },
+  // "auto" follows the light/dark choice made on the home page, then the device.
+  theme() {
+    let t = this.data.theme;
+    if (t !== "light" && t !== "dark") try { t = localStorage.getItem("rc-theme"); } catch {}
+    return t === "light" || t === "dark" ? t : (mqDark.matches ? "dark" : "light");
+  },
   apply() {
     const s = this.data;
     root.setAttribute("data-theme", this.theme());
@@ -114,6 +119,7 @@ export const settings = {
 const onSys = () => { settings.apply(); bus.emit("settings", { key: "theme" }); };
 mqDark.addEventListener?.("change", onSys);
 mqMotion.addEventListener?.("change", onSys);
+addEventListener("storage", e => { if (e.key === "rc-theme") onSys(); });     // light/dark switched on the home page, in another tab
 
 /* ───────── sound: tiny synthesized cues (no audio files) ───────── */
 let actx;
@@ -148,6 +154,15 @@ export async function api(path, opts = {}, timeout = 8000) {
     return body;
   } finally { clearTimeout(t); }
 }
+/** Weather code → [icon, words], for the taskbar, the widget and Get-Weather.
+    MET Norway's symbol says when it is night: then a clear sky gets a moon, and no icon shows a sun. */
+export function WX(c, symbol = "") {
+  const night = String(symbol).endsWith("_night");
+  return c === 0 ? [night ? "moon" : "sun", "Clear"] : c === 1 ? [night ? "moon" : "weather", "Mostly clear"] : c === 2 ? [night ? "cloud" : "weather", "Partly cloudy"]
+    : c === 3 ? ["cloud", "Cloudy"] : c <= 48 ? ["fog", "Fog"] : c <= 67 || (c >= 80 && c <= 82) ? ["rain", c <= 57 ? "Drizzle" : "Rain"]
+    : c <= 77 || c === 85 || c === 86 ? ["snow", "Snow"] : c >= 95 ? ["storm", "Thunderstorms"] : ["weather", "—"];
+}
+
 let sysInfo;
 export const system = () => (sysInfo ||= api("system").catch(() => (sysInfo = null)));
 

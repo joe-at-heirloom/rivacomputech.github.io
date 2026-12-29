@@ -1,5 +1,5 @@
 /* rivaOS · icons. App tiles are gradient squares with a line glyph; files, folders and system
-   places are small original SVGs (flat colours, no gradient ids, so hundreds can share a page). */
+   places are small original SVGs (flat colors, no gradient ids, so hundreds can share a page). */
 
 import { esc } from "./core.js";
 import * as fs from "./fs.js";

@@ -5,7 +5,7 @@
  * /api/* (see `run_worker_first` in wrangler.jsonc) and powers the bits a static site can't do:
  *
  *   GET  /api/ping      tiny response for latency checks (Task Manager, Test-Connection)
- *   GET  /api/system    which Cloudflare data centre served you, approximate location, protocol
+ *   GET  /api/system    which Cloudflare data center served you, approximate location, protocol
  *   GET  /api/version   the deployed Worker version (rivaOS Update)
  *   GET  /api/weather   local weather for the Widgets panel (MET Norway, cached at the edge)
  *   POST /api/contact   the Contact app: validates, rate-limits, then emails Devik and/or stores in KV
@@ -65,57 +65,68 @@ function version(env) {
    to 1 decimal (≈10 km, better privacy and cache hits) and cache each area for 30 minutes at the edge. */
 async function weather(request, env, ctx) {
   const cf = request.cf || {};
-  const lat = Number(cf.latitude), lon = Number(cf.longitude);
+  const num = v => v == null || v === "" ? NaN : Number(v);     // Number(null) is 0, a real latitude
+  const lat = num(cf.latitude), lon = num(cf.longitude);
   if (!isFinite(lat) || !isFinite(lon)) return json({ error: "Location unavailable." }, 404);
   const la = lat.toFixed(1), lo = lon.toFixed(1);
   const fahrenheit = ["US", "LR", "MM", "BS", "BZ", "KY", "PW"].includes(cf.country);
   const tz = cf.timezone || "UTC";
-  const cacheKey = new Request(`https://weather.rivaos.internal/v1?lat=${la}&lon=${lo}&f=${fahrenheit ? 1 : 0}&tz=${encodeURIComponent(tz)}`);
+  const cacheKey = new Request(`https://weather.rivaos.internal/v2?lat=${la}&lon=${lo}&f=${fahrenheit ? 1 : 0}&tz=${encodeURIComponent(tz)}`);
   const cache = caches.default;
   const hit = await cache.match(cacheKey);
-  if (hit) return withCity(hit, cf.city);
+  if (hit) return reply(hit, cf.city);
+  const keep = (body, seconds) => {
+    const res = json(body, 200, { "cache-control": `public, max-age=${seconds}` });
+    ctx.waitUntil(cache.put(cacheKey, res.clone()));
+    return reply(res, cf.city);
+  };
+  // A failure is kept for a minute, so a broken weather service isn't called on every page load.
+  const fail = error => keep({ error }, 60);
 
-  let r;
+  let series;
   try {
-    r = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${la}&lon=${lo}`, {
-      headers: { "user-agent": env.WEATHER_USER_AGENT || "rivaOS/26.11 (+https://rivacomputech.com)", accept: "application/json" }
+    const r = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${la}&lon=${lo}`, {
+      headers: { "user-agent": env.WEATHER_USER_AGENT || "rivaOS/26.11 (+https://rivacomputech.com)", accept: "application/json" },
+      signal: AbortSignal.timeout(5000)
     });
-  } catch { return json({ error: "Weather service unreachable." }, 502); }
-  if (!r.ok) return json({ error: "Weather service unavailable." }, 502);
-  const data = await r.json();
-  const series = data?.properties?.timeseries || [];
-  if (!series.length) return json({ error: "No forecast." }, 502);
+    if (!r.ok) return fail("Weather service unavailable.");
+    series = (await r.json())?.properties?.timeseries;
+  } catch { return fail("Weather service unreachable."); }
+  const temp = e => e?.data?.instant?.details?.air_temperature;
+  series = Array.isArray(series) ? series.filter(e => typeof temp(e) === "number" && Date.parse(e.time)) : [];
+  if (!series.length) return fail("No forecast.");
 
   const conv = c => fahrenheit ? c * 9 / 5 + 32 : c;
-  const dayOf = iso => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
-  const hourOf = iso => Number(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", hour12: false }).format(new Date(iso)));
+  // made once, not for every entry: that is the slow part, and the free plan allows 10 ms per request
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" });
+  const hour = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", hour12: false });
+  const dayOf = iso => day.format(new Date(iso)), hourOf = iso => Number(hour.format(new Date(iso)));
   const sym = e => e.data?.next_1_hours?.summary?.symbol_code || e.data?.next_6_hours?.summary?.symbol_code || e.data?.next_12_hours?.summary?.symbol_code || "";
   const days = new Map();
   for (const e of series) {
-    const t = e.data?.instant?.details?.air_temperature; if (typeof t !== "number") continue;
-    const k = dayOf(e.time), d = days.get(k) || { date: k, hi: -Infinity, lo: Infinity, sym: "", dist: 99 };
+    const t = temp(e), k = dayOf(e.time), d = days.get(k) || { date: k, hi: -Infinity, lo: Infinity, sym: "", dist: 99 };
     d.hi = Math.max(d.hi, t); d.lo = Math.min(d.lo, t);
     const dist = Math.abs(hourOf(e.time) - 13), s = sym(e);
     if (s && dist < d.dist) { d.sym = s; d.dist = dist; }
     days.set(k, d);
   }
   const now = series[0], list = [...days.values()].slice(0, 5);
-  const body = {
+  // hi and lo cover the next 24 hours. The forecast starts at the current hour, so by evening "today" would have lost its high.
+  const next = series.filter(e => Date.parse(e.time) - Date.parse(now.time) <= 24 * 36e5).map(temp);
+  return keep({
     unit: fahrenheit ? "F" : "C",
-    temp: round1(conv(now.data.instant.details.air_temperature)),
+    temp: round1(conv(temp(now))),
     code: wmo(sym(now)), symbol: sym(now),
-    hi: round1(conv(list[0]?.hi ?? now.data.instant.details.air_temperature)),
-    lo: round1(conv(list[0]?.lo ?? now.data.instant.details.air_temperature)),
+    hi: round1(conv(Math.max(...next))), lo: round1(conv(Math.min(...next))),
     days: list.map(d => ({ date: d.date, hi: round1(conv(d.hi)), lo: round1(conv(d.lo)), code: wmo(d.sym) })),
     source: "MET Norway"
-  };
-  const res = json(body, 200, { "cache-control": "public, max-age=1800" });
-  ctx.waitUntil(cache.put(cacheKey, res.clone()));
-  return withCity(res, cf.city);
+  }, 1800);
 }
 const round1 = n => Math.round(n * 10) / 10;
-async function withCity(res, city) {
+/** Turns what is in the cache into the answer: a kept failure becomes a 502, a forecast gets the visitor's city. */
+async function reply(res, city) {
   const body = await res.json();
+  if (body.error) return json(body, 502);
   return json({ ...body, city: city || null }, 200, { "cache-control": "private, max-age=900" });
 }
 /** MET Norway symbol codes → the WMO-style weather codes the rivaOS widgets understand. */
@@ -140,20 +151,26 @@ const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]+/g, " "
 async function contact(request, env) {
   // Same-origin only: the form lives on this site, so cross-site posts are just spam.
   const origin = request.headers.get("origin");
-  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: "Forbidden." }, 403);
-  if (Number(request.headers.get("content-length") || 0) > 20000) return json({ error: "That message is too long." }, 413);
+  if (origin && hostOf(origin) !== new URL(request.url).host) return json({ error: "Forbidden." }, 403);
 
   const type = request.headers.get("content-type") || "";
-  let d;
-  try { d = type.includes("application/json") ? await request.json() : Object.fromEntries(await request.formData()); }
-  catch { return json({ error: "Couldn't read the form." }, 400); }
+  let d = null;
+  try {
+    const body = await readBody(request, 20000);
+    if (!body) return json({ error: "That message is too long." }, 413);
+    const form = new Response(body, { headers: { "content-type": type } });
+    d = type.includes("application/json") ? await form.json() : Object.fromEntries(await form.formData());
+  } catch { /* unreadable: answered on the next line */ }
+  if (!d || typeof d !== "object" || Array.isArray(d)) return json({ error: "Couldn't read the form." }, 400);
 
   // Honeypot: real people never fill the hidden field. Pretend it worked.
   if (clean(d.company_website, 200)) return json({ ok: true });
 
-  const name = clean(d.name, 100).replace(/["<>]/g, "");
+  const name = clean(String(d.name ?? "").replace(/[\\"<>]/g, ""), 100);     // it goes inside quotes in Reply-To
   const email = clean(d.email, 200);
-  const subject = clean(d.subject, 150);
+  const phone = clean(d.phone, 40);
+  const subject = clean(d.enquiry_subject ?? d.subject, 150);     // the home page's name for it, or the plain one
+  const preferred_time = clean(d.preferred_time, 150);
   const message = String(d.message ?? "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim().slice(0, 5000);
   if (!name || !EMAIL_RE.test(email) || !message) return json({ error: "Please add your name, a valid email address and a message." }, 400);
 
@@ -163,24 +180,45 @@ async function contact(request, env) {
   }
 
   const cf = request.cf || {};
-  const record = { name, email, subject, message, at: new Date().toISOString(), country: cf.country || null, city: cf.city || null };
+  const record = { name, email, phone, subject, preferred_time, message, at: new Date().toISOString(), country: cf.country || null, city: cf.city || null };
+  // Either one is enough: if storing or emailing fails, the other still counts. Only when both fail is the message not delivered.
   let delivered = false;
   if (env.INBOX) {
-    await env.INBOX.put(`msg:${record.at}:${crypto.randomUUID()}`, JSON.stringify(record), { expirationTtl: 60 * 60 * 24 * 365 });
-    delivered = true;
+    try {
+      await env.INBOX.put(`msg:${record.at}:${crypto.randomUUID()}`, JSON.stringify(record), { expirationTtl: 60 * 60 * 24 * 365 });
+      delivered = true;
+    } catch (err) { console.error("rivaOS contact: storing the message failed", err?.stack || err); }
   }
   if (env.MAILER) {
     const from = env.CONTACT_FROM, to = env.CONTACT_TO;
     const text = [
       "New inquiry from rivacomputech.com (rivaOS)", "",
-      `Name:    ${name}`, `Email:   ${email}`, `Subject: ${subject || "(none)"}`, `From:    ${[cf.city, cf.country].filter(Boolean).join(", ") || "unknown"} (via Cloudflare)`,
+      `Name:    ${name}`, `Email:   ${email}`, `Phone:   ${phone || "(none)"}`, `Subject: ${subject || "(none)"}`, `Call at: ${preferred_time || "(not specified)"}`,
+      `From:    ${[cf.city, cf.country].filter(Boolean).join(", ") || "unknown"} (via Cloudflare)`,
       "", "Message", "-------", message, "", `Reply to this email to answer ${name} directly.`
     ].join("\n");
-    await env.MAILER.send(new EmailMessage(from, to, mime({ from, to, name, email, subject: `Riva inquiry: ${subject || name}`, text })));
-    delivered = true;
+    try {
+      await env.MAILER.send(new EmailMessage(from, to, mime({ from, to, name, email, subject: `Riva inquiry: ${subject || name}`, text })));
+      delivered = true;
+    } catch (err) { console.error("rivaOS contact: emailing the message failed", err?.stack || err); }
   }
-  if (!delivered) return json({ error: "Email isn't set up on this deployment yet.", fallback: "mailto" }, 503);
+  if (!delivered) return json({ error: "Email isn't working on this deployment.", fallback: "mailto" }, 503);
   return json({ ok: true });
+}
+/** The host in an Origin header, or "" when it isn't an address (browsers send "null" from sandboxed pages). */
+const hostOf = origin => { try { return new URL(origin).host; } catch { return ""; } };
+/** Reads the body, but stops after `max` bytes: content-length can be missing or wrong. Returns null if there was more. */
+async function readBody(request, max) {
+  const reader = request.body?.getReader(), parts = [];
+  let size = 0;
+  while (reader) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > max) { await reader.cancel().catch(() => {}); return null; }
+    parts.push(value);
+  }
+  return new Blob(parts);
 }
 
 /** A minimal RFC 5322 message. Header values are already stripped of CR/LF by clean(). */
@@ -204,7 +242,7 @@ function mime({ from, to, name, email, subject, text }) {
   ].join("\r\n");
 }
 
-/* A few Cloudflare data-centre codes → cities, for friendlier "served from" labels. Unknown codes just show the code. */
+/* A few Cloudflare data-center codes → cities, for friendlier "served from" labels. Unknown codes just show the code. */
 const COLOS = {
   ATL: "Atlanta", BOS: "Boston", CLT: "Charlotte", ORD: "Chicago", CMH: "Columbus", DFW: "Dallas", DEN: "Denver", DTW: "Detroit", IAH: "Houston", IND: "Indianapolis",
   MCI: "Kansas City", LAS: "Las Vegas", LAX: "Los Angeles", MIA: "Miami", MSP: "Minneapolis", BNA: "Nashville", EWR: "Newark", JFK: "New York", MCO: "Orlando",

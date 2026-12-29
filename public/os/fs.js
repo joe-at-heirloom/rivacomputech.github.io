@@ -68,6 +68,7 @@ function openDB() {
     const r = indexedDB.open("rivaos-fs", 1);
     r.onupgradeneeded = () => r.result.createObjectStore("nodes", { keyPath: "key" });
     r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+    setTimeout(() => no(new Error("no answer")), 4000);     // it can hang: then start without it
   });
 }
 const tx = (mode, fn) => db && new Promise((ok, no) => { const t = db.transaction("nodes", mode); const res = fn(t.objectStore("nodes")); t.oncomplete = () => ok(res?.result); t.onerror = () => no(t.error); });
@@ -246,12 +247,13 @@ function seedUser() {
   const lnk = (dir, name, app, args) => write(join(dir, name + ".lnk"), json({ app, args }), { mime: SHORTCUT });
   lnk(DESKTOP, "Riva Services", "services");
   lnk(DESKTOP, "Health Check", "health");
-  lnk(DESKTOP, "Book a free chat", "mail");
+  lnk(DESKTOP, "Request a free call", "mail");
   lnk(DESKTOP, "Terminal", "terminal");
   write(join(DESKTOP, "Read me.txt"),
 `Welcome to rivaOS 👋
 
-This whole website is a small operating system, built by Riva Computech.
+This is the desktop version of rivacomputech.com: a small operating system
+that runs in your browser, built by Riva Computech.
 Everything works: windows snap to the screen edges, files you create are
 saved in this browser, and Terminal runs a (friendly) PowerShell.
 
@@ -262,8 +264,10 @@ Things to try
   • Open Terminal and type  help
   • Start → Settings → Personalization to change the wallpaper
 
+To go back to the normal website: Start → Main website
+
 Need help with your real Microsoft 365 or Azure setup?
-Open "Book a free chat" on the desktop. You'll be talking to Devik.
+Open "Request a free call" on the desktop. You'll be talking to Devik.
 `);
   write(join(DOCS, "Notes.txt"), "Things to ask Devik:\n- \n- \n- \n");
   write(join(DOCS, "Scripts\\Hello.ps1"),
@@ -297,7 +301,8 @@ export async function init() {
   const now = Date.now();
   SYSTEM.forEach(p => { if (!nodes.has(K(p))) { const n = { path: p, name: baseName(p), type: "dir", ctime: now, mtime: now, hidden: p === TRASH }; index(n); if (p !== RIVA) persist(n); } });
   seedRiva();
-  if (store.get("fsSeed", 0) < SEED_VERSION) { try { seedUser(); } catch (e) { console.warn(e); } store.set("fsSeed", SEED_VERSION); }
+  // Without a database nothing is there from last time, and nothing will be there next time.
+  if (!db || store.get("fsSeed", 0) < SEED_VERSION) { try { seedUser(); } catch (e) { console.warn(e); } if (db) store.set("fsSeed", SEED_VERSION); }
 }
 export const persistent = () => !!db;
 export const tmpName = () => "upload-" + uid();

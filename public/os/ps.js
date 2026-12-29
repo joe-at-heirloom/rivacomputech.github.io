@@ -3,7 +3,7 @@
    and ~70 cmdlets/aliases backed by the virtual file system. Microsoft Graph / Exchange cmdlets are
    simulated (a demo tenant) so Offboard-User.ps1 can actually run. */
 
-import { esc, os, sleep, system, api, EMAIL, PHONE, VERSION, settings } from "./core.js";
+import { esc, glyph, os, sleep, system, api, WX, EMAIL, PHONE, VERSION, settings } from "./core.js";
 import * as fs from "./fs.js";
 import { APPS } from "./apps.js";
 import { SERVICES, PROFILE } from "./content.js";
@@ -176,6 +176,7 @@ export function createShell({ host, cwd = fs.RIVA, onExit, onClear }) {
     const emit = (text, o = {}) => { String(text).split("\n").forEach((t, i) => recs.push({ text: t.replace(/\r$/, ""), ...o, html: i === 0 ? o.html : undefined, data: i === 0 ? o.data : undefined })); };
     const fmt = (text, o = {}) => emit(text, { ...o, fmt: true });
     if (/^\$psversiontable$/i.test(src)) { CMD["$psversiontable"]({ emit, fmt }); return true; }
+    if (/^\$PSDefaultParameterValues\b/i.test(src)) return true;   // Offboard-User.ps1 sets its error handling with it
     // expressions and assignments
     let m;
     if ((m = src.match(/^\$([\w:]+)\s*(\+?=)\s*(.+)$/s))) {
@@ -227,7 +228,7 @@ export function createShell({ host, cwd = fs.RIVA, onExit, onClear }) {
       let i = pm[0].length, depth = 1; const start = i;
       for (; i < src.length && depth; i++) { if (src[i] === "(") depth++; else if (src[i] === ")") depth--; }
       const block = src.slice(start, i - 1);
-      params = [...block.matchAll(/(\[Parameter\([^)]*Mandatory[^)]*\)\])?[^$,]*\$(\w+)(?:\s*=\s*([^,\n]+))?/gi)].map(x => ({ name: x[2], mand: !!x[1], def: x[3] }));
+      params = [...block.matchAll(/\s*(\[Parameter\([^)]*Mandatory[^)]*\)\])?[^$,]*\$(\w+)(?:\s*=\s*([^,\n]+))?/gi)].map(x => ({ name: x[2], mand: !!x[1], def: x[3] }));
       src = src.slice(0, pm.index) + src.slice(i);
     }
     const a = bind(argToks, { params: params.map(p => p.name.toLowerCase()), pos: params.map((p, i) => i) });
@@ -331,7 +332,7 @@ export function createShell({ host, cwd = fs.RIVA, onExit, onClear }) {
       const topic = c.args[0]?.v?.toLowerCase();
       if (topic && HELP[topic]) { c.fmt(""); c.fmt("NAME", { cls: "c-h" }); c.fmt("    " + display(topic)); c.fmt(""); c.fmt("SYNOPSIS", { cls: "c-h" }); c.fmt("    " + HELP[topic]); c.fmt(""); return; }
       c.fmt(""); c.fmt("rivaOS PowerShell " + VERSION + " — a friendly subset. Try one of these:", { cls: "c-w" }); c.fmt("");
-      const groups = [["Riva Computech", [["Get-Service", "What Riva Computech looks after"], ["Get-ADUser devik", "Who you'll be working with"], ["Test-ITHealth", "The one-minute health check"], ["Invoke-Migration", "Watch a (simulated) migration"], ["Invoke-Automation", "Open Offboard-User.ps1"], ["book", "Book a free 30-min chat"]]],
+      const groups = [["Riva Computech", [["Get-Service", "What Riva Computech looks after"], ["Get-ADUser devik", "Who you'll be working with"], ["Test-ITHealth", "The one-minute health check"], ["Invoke-Migration", "Watch a (simulated) migration"], ["Invoke-Automation", "Open Offboard-User.ps1"], ["book", "Request a free 30-min call"]]],
         ["Files", [["ls / dir", "List a folder"], ["cd <folder>", "Change folder"], ["cat <file>", "Show a file"], ["mkdir / ni", "New folder / file"], ["cp · mv · rm", "Copy, move, delete"], ["echo hi > a.txt", "Write to a file"], ["tree", "Show the folder tree"]]],
         ["System", [["Get-Process / kill", "Open windows"], ["start <app|file>", "Open something"], ["notepad <file>", "Edit a file"], ["Get-ComputerInfo", "About this PC"], ["Test-Connection", "Ping the Cloudflare edge"], ["Get-Weather", "Local weather"], ["irm <url>", "Call a web API"], ["cls · history · exit", ""]]]];
       groups.forEach(([g, rows]) => { c.fmt(g, { cls: "c-h" }); rows.forEach(([a, b]) => c.emit("  " + pad(a, 22) + b, { html: "  " + `<span class="c-y">${esc(pad(a, 22))}</span>` + esc(b) })); c.fmt(""); });
@@ -494,7 +495,7 @@ export function createShell({ host, cwd = fs.RIVA, onExit, onClear }) {
     "format-table": c => (c.input || []).forEach(r => c.emit(r.text, r)),
     "test-connection": async c => {
       const a = c.bind({ params: ["targetname", "count"], switches: ["quiet"], pos: [0] }); const tgt = String(a.targetname || "rivacomputech.com"); const n = Math.min(+a.count || 4, 10);
-      if (/devik|riva(?!computech\.com)/i.test(tgt) && !/\./.test(tgt)) { c.emit(""); c.emit(`Pinging ${tgt} with 32 bytes of data:`); c.emit("Reply from devik: time<1 business day"); c.emit("Reply from devik: evenings & weekends too"); c.emit("Reply from devik: holidays as well"); c.emit(""); return; }
+      if (/devik|riva(?!computech\.com)/i.test(tgt) && !/\./.test(tgt)) { c.emit(""); c.emit(`Pinging ${tgt} with 32 bytes of data:`); c.emit("Reply from devik: usually within a few hours"); c.emit("Reply from devik: evenings & weekends too"); c.emit("Reply from devik: anywhere in the US"); c.emit(""); return; }
       const s = await system();
       if (!s) { c.say("# The Cloudflare Worker isn't running here (static preview), so there's no edge to ping.", "c-gr"); return; }
       c.emit(""); c.emit(`Pinging ${tgt} [Cloudflare edge ${s.colo}] with 32 bytes of data:`);
@@ -521,7 +522,10 @@ export function createShell({ host, cwd = fs.RIVA, onExit, onClear }) {
     },
     "get-weather": async c => {
       let w; try { w = await api("weather"); } catch { c.say("# Weather isn't available right now (it comes from the Cloudflare Worker and MET Norway).", "c-gr"); return; }
-      c.fmt(""); c.emit(`${w.city || "Your area"}: ${Math.round(w.temp)}°${w.unit}, high ${Math.round(w.hi)}° low ${Math.round(w.lo)}°`); (w.days || []).slice(1, 5).forEach(x => c.emit(`  ${new Date(x.date + "T12:00").toLocaleDateString("en-US", { weekday: "short" })}  ${Math.round(x.hi)}° / ${Math.round(x.lo)}°`)); c.fmt("");
+      const [icon, look] = WX(w.code, w.symbol), now = `${w.city || "Your area"}: ${Math.round(w.temp)}°${w.unit}`;
+      c.fmt(""); c.emit(`${now}, ${look}`, { html: `${esc(now)} <span class="c-y" style="display:inline-block;vertical-align:-3px">${glyph(icon, "i sm")}</span> ${look}` });
+      c.emit(`Next 24 h: ${Math.round(w.hi)}° / ${Math.round(w.lo)}°`); (w.days || []).slice(1, 5).forEach(x => c.emit(`  ${new Date(x.date + "T12:00").toLocaleDateString("en-US", { weekday: "short" })}  ${Math.round(x.hi)}° / ${Math.round(x.lo)}°`));
+      c.emit("Data: MET Norway", { cls: "c-gr" }); c.fmt("");
     },
     "invoke-restmethod": async c => {
       const a = c.bind({ params: ["uri", "method"], pos: [0] }); let u = String(a.uri || ""); if (!u) throw new PSError("Missing a URL. Try: irm /api/system");
@@ -538,28 +542,29 @@ export function createShell({ host, cwd = fs.RIVA, onExit, onClear }) {
     "lock-computer": () => os.lock(),
     sudo: c => { c.emit("sudo works on Windows 11 now — but there's no queue here to skip."); c.say("# Type book to talk to Devik.", "c-gr"); },
     exit: () => host.exit?.(),
-    "$psversiontable": c => { c.fmt(""); c.fmt("Name                           Value", { cls: "c-h" }); c.fmt("----                           -----", { cls: "c-h" }); [["PSVersion", "7.5.0"], ["PSEdition", "Core"], ["OS", "rivaOS " + VERSION], ["Platform", "Web (Cloudflare Workers)"], ["Patience", "Unlimited"]].forEach(([k, v]) => c.emit(pad(k, 31) + v)); c.fmt(""); },
+    "$psversiontable": c => { c.fmt(""); c.fmt("Name                           Value", { cls: "c-h" }); c.fmt("----                           -----", { cls: "c-h" }); [["PSVersion", "7.6.11"], ["PSEdition", "Core"], ["OS", "rivaOS " + VERSION], ["Platform", "Web (Cloudflare Workers)"], ["Patience", "Unlimited"]].forEach(([k, v]) => c.emit(pad(k, 31) + v)); c.fmt(""); },
     // ── simulated Microsoft Graph / Exchange Online (a demo tenant, so Offboard-User.ps1 runs) ──
     ...mock()
   };
   function mock() {
-    let noted = false;
-    const step = (label, ms, extra) => async c => {
+    let noted = false, last = {};     // last: the line the previous step printed
+    const step = (label, ms, mark = "✔") => async c => {
       if (!noted) { noted = true; c.say("# Demo tenant: Microsoft Graph & Exchange cmdlets are simulated in rivaOS.", "c-gr"); }
       await sleep(settings.get("motion") === "reduce" ? 0 : ms);
       const a = c.bind({ params: ["userid", "identity", "user", "scopes", "type", "accessrights", "addlicenses", "removelicenses"], switches: ["nowelcome", "showbanner", "accountenabled"], pos: [0] });
-      const who = String(a.userid || a.identity || a._[0] || "user").split("@")[0];
-      const text = typeof label === "function" ? label(a, who) : label;
-      c.sayHTML(`<span class="c-gr">${esc(pad(text, 38))}</span> <span class="c-g">✔</span>`);
-      extra?.(c, a);
+      const line = document.getElementById(last.id), before = line && !line.closest(".t-l").nextElementSibling?.matches(".t-l") ? last.text : "", text = typeof label === "function" ? label(a, before) : label;
+      const html = `<span class="c-gr">${esc(pad(text, 32))}</span> <span class="c-g">${mark}</span>`;
+      if (before && text.startsWith(before + ",")) { line.innerHTML = html; return; }     // this step finishes the line above, if nothing was printed since
+      last = { id: "step-" + Math.random().toString(36).slice(2), text };
+      c.sayHTML(`<span id="${last.id}">${html}</span>`);
     };
     return {
-      "connect-mggraph": step("Connected to Microsoft Graph", 650),
-      "connect-exchangeonline": step("Connected to Exchange Online", 900),
-      "update-mguser": step((a, w) => `Sign-in blocked for ${w}`, 550),
+      "connect-mggraph": step("Connecting to Microsoft Graph", 650, "done"),
+      "connect-exchangeonline": step("Connecting to Exchange Online", 900, "done"),
+      "update-mguser": step("Sign-in blocked", 550),
       "revoke-mgusersigninsession": step("Active sessions revoked", 450),
-      "set-mailbox": step((a, w) => `Mailbox for ${w} converted to ${a.type || "Shared"}`, 700),
-      "add-mailboxpermission": step((a) => `Full access granted to ${String(a.user || "manager").split("@")[0]}`, 500),
+      "set-mailbox": step(a => `Mailbox → ${String(a.type || "shared").toLowerCase()}`, 700),
+      "add-mailboxpermission": step((a, before) => `${before.startsWith("Mailbox →") ? before + ", access" : "Access"} for ${String(a.user || "their manager").split("@")[0]}`, 500),
       "get-mguserlicensedetail": async c => { await sleep(300); ["c42b9cae-ea4f-4ab7-9717-81576235ccac", "f30db892-07e9-47e9-837c-80727f46fd3d"].forEach(id => c.emit(id, { data: id })); },
       "set-mguserlicense": step((a) => `Licenses removed (${[].concat(a.removelicenses || []).flatMap(x => String(x).split(/[\s,]+/)).filter(Boolean).length || 0})`, 600),
       "disconnect-mggraph": step("Disconnected from Microsoft Graph", 200)
@@ -593,7 +598,7 @@ export function uaName() {
 const ALIAS = {
   help: "get-help", man: "get-help", "?": "get-help", gcm: "get-command", alias: "get-alias", gal: "get-alias",
   gsv: "get-service", services: "get-service", about: "get-aduser", health: "test-ithealth", automation: "invoke-automation", script: "invoke-automation",
-  migrate: "invoke-migration", book: "start-assessment", contact: "start-assessment", "send-mailmessage": "start-assessment",
+  migrate: "invoke-migration", book: "start-assessment", contact: "start-assessment", "send-mgusermail": "start-assessment", "send-mailmessage": "start-assessment",
   ls: "get-childitem", dir: "get-childitem", gci: "get-childitem", cd: "set-location", sl: "set-location", chdir: "set-location", pwd: "get-location", gl: "get-location",
   ni: "new-item", md: "mkdir", rm: "remove-item", del: "remove-item", erase: "remove-item", rd: "remove-item", rmdir: "remove-item", ri: "remove-item",
   cp: "copy-item", copy: "copy-item", cpi: "copy-item", mv: "move-item", move: "move-item", mi: "move-item", ren: "rename-item", rni: "rename-item",
@@ -607,7 +612,7 @@ const ALIAS = {
 };
 ALIAS["?"] = "get-help";
 const APP_ALIAS = { calc: "calculator", mspaint: "paint", taskmgr: "taskmgr", wt: "terminal", pwsh: "terminal", powershell: "terminal", control: "settings", "ms-settings:": "settings", edge: "browser", msedge: "browser", firefox: "browser", chrome: "browser", contact: "mail", photos: "photos", code: "code", ise: "code", "powershell_ise": "code", files: "explorer" };
-const NAMES = ["Get-Help", "Get-Command", "Get-Alias", "Get-Service", "Get-ADUser", "Test-ITHealth", "Invoke-Automation", "Invoke-Migration", "Start-Assessment", "Get-ChildItem", "Set-Location", "Get-Location",
+const NAMES = ["Get-Help", "Get-Command", "Get-Alias", "Get-Service", "Get-ADUser", "Test-ITHealth", "Invoke-Automation", "Invoke-Migration", "Start-Assessment", "Send-MailMessage", "Get-ChildItem", "Set-Location", "Get-Location",
   "New-Item", "mkdir", "Remove-Item", "Copy-Item", "Move-Item", "Rename-Item", "Get-Content", "Set-Content", "Add-Content", "Clear-Content", "Out-File", "Out-Null", "Write-Output", "Write-Host", "Write-Error", "Write-Warning",
   "Clear-Host", "Get-Date", "Get-Random", "Start-Sleep", "Get-History", "Get-Process", "Stop-Process", "Start-Process", "Invoke-Item", "tree", "Select-Object", "Sort-Object", "Select-String", "Measure-Object", "Where-Object",
   "Format-Table", "Test-Connection", "Get-ComputerInfo", "ipconfig", "Get-Weather", "Invoke-RestMethod", "Stop-Computer", "Restart-Computer", "Lock-Computer", "whoami", "hostname", "exit",

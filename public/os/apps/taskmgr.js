@@ -41,6 +41,7 @@ injectCSS("taskmgr", `
 :root.compact .tm-nav{width:auto;display:flex;padding:4px}
 :root.compact .tm-nav .navi{width:auto}
 :root.compact .tm-side{display:none}
+@media (max-width:389px){.tm-head{flex-wrap:wrap}.tm-head h2{flex-basis:100%}}   /* "End task" was cut off */
 `);
 
 export const winOpts = { w: 880, h: 580, minW: 420, minH: 340 };
