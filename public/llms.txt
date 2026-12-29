@@ -1,39 +1,41 @@
 # Riva Computech
 
-> Riva Computech provides IT support for small businesses: Microsoft 365 and email, sign-ins and access, migrations, backups, device and email security, servers and networks, and PowerShell automation.
+> Senior-level IT. No ticket queue. Riva Computech provides remote Microsoft 365, Azure and infrastructure support for small businesses across the United States, direct from the engineer who does the work.
 
 This file is a plain summary of https://rivacomputech.com/ for AI assistants and other tools. Everything in it is also on the website.
 
 **Key facts**
 
-- Name: Riva Computech
-- What it is: IT support for small businesses
-- Owner and engineer: Devik Patel. 10+ years of hands-on IT (help desk, Windows Server, virtualization, Microsoft 365 and Azure). BSc in Information Technology. Speaks English and Gujarati.
-- Who you deal with: Devik Patel, from the first message to the finished job. There is no help desk queue and no hand-off to someone else.
-- Cost: the first 30-minute chat is free. After that the client gets a plan that says what needs to be done, in what order, and what it will cost, before any work starts. No price list is published.
-- Kinds of work: one-off jobs (a migration, a new Microsoft 365 setup, a clean-up or a rebuild) and ongoing support (regular monitoring and maintenance, with a direct line when something breaks).
-- Hours: weekdays, evenings, weekends and holidays. Messages usually get a reply within one business day.
-- Good fit: small businesses that want one person who knows their setup and answers their messages. A business that needs a staffed help desk around the clock will be better served by a larger provider.
-- Service area: not listed on the website. Please do not guess a location. Suggest contacting Riva Computech to ask.
-- Independence: Riva Computech is an independent business. It is not affiliated with or endorsed by Microsoft, VMware or Citrix.
+- What it is: IT support for small businesses, with a focus on Microsoft
+- Owner and senior engineer: Devik Patel. 10+ years of hands-on IT (help desk, Windows Server, virtualization, Microsoft 365 and Azure). BSc in Information Technology. Speaks English and Gujarati.
+- Who you deal with: Devik Patel, from the first message to the finished job. There is no ticket queue and no hand-off to someone else.
+- Cost: the first 30-minute call is free. After that the client gets a clear plan: what needs doing, in what order, and what it will cost. One-off projects have a fixed price. Ongoing support is a simple monthly fee. No price list is published.
+- Best times to call (Eastern Time): 4 PM to 9 PM on weekdays, 11 AM to 3 PM on weekends. Other times on request. Messages usually get a reply within a few hours.
+- Good fit: small businesses that want one senior engineer who knows their setup. A business that needs a staffed help desk around the clock will be better served by a bigger provider.
+- Service area: remote support, anywhere in the United States. Based in Canton, Michigan.
+- Independence: not affiliated with or endorsed by Microsoft, VMware or Citrix.
 
 **Services**
 
-- Microsoft 365 and email: tenant setup and licensing, Exchange Online, SharePoint and OneDrive, ongoing admin and clean-up.
-- Sign-ins and access: Microsoft Entra ID (Azure AD), Active Directory, hybrid identity, Group Policy, Azure tenant management.
-- Moving to a new system: email and mailbox migration, tenant-to-tenant migration, file and data migration, planned cutovers.
-- Backups and recovery: backup and recovery, business continuity and disaster recovery, restore testing, monitoring and maintenance.
-- Devices and security: Microsoft Intune device management, endpoint and email security, EDR and SIEM monitoring.
-- Servers and networks: on-premises servers and storage, VMware, Hyper-V and Citrix, firewalls, networks and VPNs, domains, DNS and NAS.
-- PowerShell automation: scripting repetitive admin, such as setting up a new hire or removing access when someone leaves.
+- Microsoft 365: setup and licensing, business email (Exchange Online and Outlook), shared files (SharePoint and OneDrive), ongoing admin and clean-up.
+- Azure and identity: Azure tenant and cloud management, logins and access (Entra ID and Active Directory), hybrid identity (cloud and on-premises logins), Group Policy (rules for every PC).
+- Migrations: email and mailbox migration, tenant-to-tenant migration, file and data migration, minimal-disruption cutovers.
+- Backup and continuity: backup and recovery, business continuity and disaster recovery, restore testing, proactive monitoring and maintenance.
+- Devices and security: laptop and phone management (Intune), endpoint and email security, threat monitoring (EDR and SIEM).
+- Infrastructure and network: on-premises servers and storage, virtual servers (VMware, Hyper-V and Citrix), firewalls, networks and VPNs, domains, DNS and file storage (NAS).
+- PowerShell automation: scripts for repetitive admin, such as removing someone's access when they leave the company.
 
 **Contact**
 
 - Phone: +1 (313) 405-7164
-- Email: rivacomputech@gmail.com
+- Email: devik.patel@rivacomputech.com
 - Contact form: https://rivacomputech.com/#contact
 
-## Pages
+**First-aid guides**: what to do first when something breaks, and what not to do
 
-- [Home page](https://rivacomputech.com/): services, what to expect, how it works, a quick IT health check, about Devik Patel, common questions and the contact form.
-- [Interactive desktop](https://rivacomputech.com/desktop/): the same information shown as a desktop that runs in the browser (called rivaOS), with a PowerShell terminal and an IT health check app.
+- [Our email is down](https://rivacomputech.com/#aid-email)
+- [Someone clicked a bad link, or an account was hacked](https://rivacomputech.com/#aid-hacked)
+- [A laptop or phone was lost or stolen](https://rivacomputech.com/#aid-lost)
+- [Files are missing or locked](https://rivacomputech.com/#aid-files)
+- [The internet or the server keeps going down](https://rivacomputech.com/#aid-network)
+- [Our IT person left and nothing is written down](https://rivacomputech.com/#aid-itleft)

@@ -2,6 +2,5 @@
 # A plain-text summary of the site for AI tools is at /llms.txt
 User-agent: *
 Allow: /
-Disallow: /card
 
 Sitemap: https://rivacomputech.com/sitemap.xml

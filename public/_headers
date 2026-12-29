@@ -5,9 +5,32 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://formspree.io
+  # Browsers use HTTPS only, for a day at a time. Once the domain has run here for a while, raise it to a year (31536000).
+  Strict-Transport-Security: max-age=86400
 
 /assets/*
   Cache-Control: public, max-age=604800
 
 /brand/*
   Cache-Control: public, max-age=604800
+
+# After changing one of these three, raise (or add) the ?v= number where the pages load it, or visitors keep the old one for a
+# week. A new photo means three files: devik-640.webp, devik-160.webp and devik.jpg.
+/logo.svg
+  Cache-Control: public, max-age=604800
+/devik-160.webp
+  Cache-Control: public, max-age=604800
+/devik-640.webp
+  Cache-Control: public, max-age=604800
+
+# Fonts never change under the same name, so browsers can keep them for a year.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The digital business card is for people who were given it, not for search results.
+/card
+  X-Robots-Tag: noindex
+/devik-patel.vcf
+  X-Robots-Tag: noindex
+  Content-Type: text/vcard; charset=utf-8
