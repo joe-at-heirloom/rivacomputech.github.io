@@ -350,6 +350,7 @@ a.row{color:inherit;text-decoration:none}
 :root.tb-left .tb-c{order:-1}
 :root.tb-left .tb-l{flex:0 0 auto;order:0}
 :root.tb-left .tb-c{flex:1}
+:root.tb-left .tb-r{flex:0 0 auto}
 .tbb{position:relative;height:40px;min-width:40px;padding:0 8px;border:0;border-radius:var(--r-ctl);background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--text);transition:background .1s;flex:none}
 .tbb:hover,.tbb.open{background:var(--subtle-hover)}
 .tbb:active > *{transform:scale(.88);transition:transform .08s}
@@ -373,7 +374,7 @@ a.row{color:inherit;text-decoration:none}
 .tb-widgets b{display:block;font-weight:600}
 .tb-widgets small{display:block;color:var(--text-2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media (max-width:1099px){.tb-search{width:40px;padding:0 12px}.tb-search span{display:none}}   /* tablets: a full search box pushes the apps over the tray */
-@media (max-width:1099px){.tb-l,.tb-r{flex:0 0 auto}.tb-c{flex:1 1 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.tb-c::-webkit-scrollbar{display:none}:root:not(.tb-left) .tb-c{justify-content:safe center}}   /* and with many apps open, their row scrolls, as on phones */
+@media (max-width:1319px){.tb-l,.tb-r{flex:0 0 auto}.tb-c{flex:1 1 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.tb-c::-webkit-scrollbar{display:none}:root:not(.tb-left) .tb-c{justify-content:safe center}}   /* and with many apps open, their row scrolls, as on phones */
 @media (max-width:819px){.wx-l{display:none}}   /* no room for the words: the icon says it, and the credit stays */
 .tb-tray{gap:6px;padding:0 10px}
 .tb-tray .i{width:16px;height:16px}
@@ -475,7 +476,7 @@ a.row{color:inherit;text-decoration:none}
 .wg-head{display:flex;align-items:center;justify-content:space-between;padding:22px 26px 6px}
 .wg-head b{font:600 26px var(--font-display)}
 .wg-head small{display:block;color:var(--text-2);font-size:13px}
-.wg-grid{flex:1;overflow:auto;padding:14px 26px 26px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-content:start}
+.wg-grid{flex:1;overflow:auto;padding:14px 26px 26px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-content:start;grid-auto-rows:max-content}
 .wg{border-radius:10px;background:var(--layer-2);border:1px solid var(--stroke);padding:16px;min-height:150px;position:relative;overflow:hidden}
 .wg h4{font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:10px;display:flex;align-items:center;gap:8px}
 .wg h4 .i{width:16px;height:16px}

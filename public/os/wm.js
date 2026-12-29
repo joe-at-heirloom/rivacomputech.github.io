@@ -287,7 +287,7 @@ export const wm = {
       const changed = c !== wm.compact; wm.compact = c; d.documentElement.classList.toggle("compact", c);
       const a = workArea();
       wins.forEach(w => {
-        if (!w.maxed && w.state === "normal") { w.rect.w = Math.min(w.rect.w, a.w); w.rect.h = Math.min(w.rect.h, a.h); w.rect.x = clamp(w.rect.x, -w.rect.w + 120, a.w - 120); w.rect.y = clamp(w.rect.y, 0, a.h - 32); }
+        if (!c) { const r = w.rect; r.w = Math.min(r.w, a.w); r.h = Math.min(r.h, a.h); r.x = clamp(r.x, 0, a.w - r.w); r.y = clamp(r.y, 0, a.h - (w.autoH ? w.el.offsetHeight : r.h)); }     // maximized ones too: this is where Restore puts them
         w.apply(); w.fire("resize");
       });
       if (changed) bus.emit("wm", { type: "compact" });

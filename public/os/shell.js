@@ -410,7 +410,9 @@ function renderTaskbar() {
     const cls = "tbb app" + (ws.length ? " running" : "") + (act === id && !wm.active?.minimized ? " active" : "");
     return `<button class="${cls}" type="button" data-app="${id}" aria-label="${esc(name)}${ws.length ? " — running" : ""}" data-tip="${esc(name)}">${appIcon(id, 24)}</button>`;
   }).join("");
-  tbApps.querySelector(".active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  /* bring the active app into view in its row. Not with scrollIntoView: that also moves a page zoomed in with two fingers */
+  const on = tbApps.querySelector(".active")?.getBoundingClientRect(), row = tbApps.closest(".tb-c");
+  if (on) row.scrollLeft += Math.min(0, on.left - $("#tb-start").getBoundingClientRect().right) + Math.max(0, on.right - row.getBoundingClientRect().right);
 }
 function buttonRect(app) { const b = tbApps?.querySelector(`[data-app="${app}"]`); return b ? b.getBoundingClientRect() : null; }
 function winX(x, y) {

@@ -43,7 +43,8 @@ its wording and its voice ("I", not "we"). Everything below builds on it.
 - **The taskbar** is the menu. On wide screens it also shows when it's a good time to call, from the hours in `OPEN`.
   It doesn't know about holidays.
 - **Dark mode** follows the visitor's device until they pick one with the sun/moon button.
-- **Without JavaScript** everything can still be read, and the form still sends.
+- **Without JavaScript** everything can still be read, but a message may not arrive: the script draws the "I'm not a robot"
+  box that Formspree asks for. Phone and email still work.
 - Links on this page are relative (`logo.svg`, not `/logo.svg`), so it also works from a subfolder or a preview address.
 
 ### If this changes, change it here too
@@ -211,18 +212,23 @@ A plain web server works too (`python3 -m http.server -d public 8080`), without 
 ## Deploy to Cloudflare
 
 **Easiest: connect the repository (deploys on every push).** Cloudflare dashboard → *Workers & Pages* → *Create* →
-*Import a repository* → pick this one. Leave the build command empty; the deploy command is `npx wrangler deploy`.
-Set the production branch to `main`.
+*Import a repository* → pick this one. Name the project `rivaos`, like `name` in `wrangler.jsonc`. Leave the build command
+empty; the deploy command is `npx wrangler deploy`. Set the production branch to `main`.
 
 **Or from your own computer:** `npx wrangler login`, then `npm run deploy`.
 
 Either way the site is at `https://rivaos.<your-subdomain>.workers.dev`.
 
-**The real domain.** Add `rivacomputech.com` to the same Cloudflare account, then uncomment `routes` in `wrangler.jsonc` and
-deploy, or use the Worker's *Settings → Domains & Routes → Add → Custom domain*, for both `rivacomputech.com` and
-`www.rivacomputech.com`. If another project still serves the domain, remove it there first. Leave the domain's MX and TXT
-records alone: the email depends on them. Once it's live, redirect `www` to `rivacomputech.com` in the dashboard
-(*Rules → Redirect Rules*), and send one real message through the form to see it arrive.
+**The real domain.** Add `rivacomputech.com` to the same Cloudflare account. If the domain still points somewhere else (GitHub
+Pages, another project), remove it there first. Then do one of these, for both `rivacomputech.com` and `www.rivacomputech.com`:
+
+- Uncomment `routes` in `wrangler.jsonc` and deploy. From a connected repository, that push moves the live domain at once,
+  without asking.
+- Or add them in the dashboard: the Worker's *Settings → Domains & Routes → Add → Custom domain*. It refuses a name that still
+  has a `CNAME`: delete that record under *DNS → Records*, for these two names only.
+
+Leave the domain's MX and TXT records alone: the email depends on them. Once it's live, redirect `www` to `rivacomputech.com`
+in the dashboard (*Rules → Redirect Rules*), and send one real message through the form to see it arrive.
 
 `public/_headers` sets security headers and how long browsers keep files. It asks browsers to use HTTPS only, for a day at a
 time; once the domain has run here for a while, raise that to a year.
@@ -255,9 +261,13 @@ preview. See its README for print and editing notes.
 1. **Phone numbers.** The website shows (313) 405-7164. The business card, `/card` and the contact file show (734) 765-9182.
    Is that on purpose?
 2. **First aid and Questions.** Read the six guides and the six answers once: they speak for you.
-3. **The offboarding script.** Run it once in a test tenant before giving it to anyone. It doesn't move OneDrive files, and it
-   doesn't check for mailboxes over 50 GB or legal holds.
+3. **The offboarding script.** It now stops if a step fails (two new lines near the top). Run it once in a test tenant before
+   giving it to anyone. It doesn't move OneDrive files, and it doesn't check for mailboxes over 50 GB or legal holds.
 4. **The privacy text** in the footer. Does it cover everything you do with messages?
-5. **Your words that changed**, for accuracy, plain English or search: the page title and search description, three Microsoft 365
-   ticks, the health check's texts on MFA, backup, devices and DMARC, and one tick under the main buttons ("Fixed-price
-   projects" was "Evenings & weekends too").
+5. **Your words that changed**, for accuracy, plain English or search:
+   - The promise under *Send*: "and I never sell them" was "never shared or sold", because messages pass through Formspree.
+   - The page title and the search description.
+   - Three Microsoft 365 ticks, and the health check's texts on MFA, backup, devices and DMARC.
+   - One tick under the main buttons: "Fixed-price projects" was "Evenings & weekends too".
+   - "Remote IT support" was "Remote support" (top of the page and footer).
+   - The hints in the form's *Subject* and *When* boxes. The call hours are now one line under the phone number.

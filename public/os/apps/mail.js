@@ -58,8 +58,9 @@ injectCSS("mail", `
 @keyframes pop{from{transform:scale(.5);opacity:0}}
 .m-sent p{color:var(--text-2);max-width:42ch;margin:0}
 .field.invalid{border-bottom-color:var(--bad)!important}
-@media (max-width:820px){.ml{flex-direction:column-reverse;overflow:auto}.ml-side{width:auto;border-right:0;border-top:1px solid var(--divider);overflow:visible}.ml-form{overflow:visible}}
-:root.compact .ml{flex-direction:column-reverse;overflow:auto}
+@media (max-width:820px){.ml{flex-direction:column;overflow:auto}.ml-main{order:-1}.ml-side{width:auto;border-right:0;border-top:1px solid var(--divider);overflow:visible}.ml-form{overflow:visible}}
+:root.compact .ml{flex-direction:column;overflow:auto}     /* not column-reverse: that starts scrolled to the bottom, past the form */
+:root.compact .ml-main{order:-1}
 :root.compact .ml-side{width:auto;border-right:0;border-top:1px solid var(--divider);overflow:visible}
 :root.compact .ml-form{overflow:visible}
 :root.compact .m-from{flex-wrap:wrap}
@@ -186,6 +187,7 @@ export default function mail(win, args) {
         const ok = await copyText(asText()); if (!ok) F("message").select();
         $("span", e.target.closest(".btn")).textContent = ok ? "Copied" : "Selected: now copy it";
       });
+      $(".m-foot", wrap).scrollIntoView({ block: "nearest" });
       track("contact_mailto", {});
     }
   }

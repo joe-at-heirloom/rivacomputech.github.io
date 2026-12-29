@@ -40,7 +40,7 @@ export const SERVICES = [
 ];
 
 export const ENGAGE = [
-  { glyph: "sparkle", title: "One-off projects", text: "A migration, a new Microsoft 365 setup, a clean-up or a rebuild — scoped up front, done properly, at a fixed price." },
+  { glyph: "sparkle", title: "One-off projects", text: "A migration, a new tenant, a clean-up or a rebuild — scoped up front, done properly, at a fixed price." },
   { glyph: "loop", title: "Ongoing support", text: "Proactive monitoring and maintenance, plus a direct line when something breaks — for a simple monthly fee." }
 ];
 

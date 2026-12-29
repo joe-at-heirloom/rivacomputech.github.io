@@ -19,7 +19,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Riva Computech" />
 <meta property="og:title" content="Riva Computech — Senior-level IT. No ticket queue." />
-<meta property="og:description" content="Remote Microsoft 365, Azure &amp; IT support for small businesses — direct from the engineer who does the work." />
+<meta property="og:description" content="Senior Microsoft 365, Azure &amp; infrastructure help — direct, no ticket queues, no hand-offs." />
 <meta property="og:url" content="https://rivacomputech.com/" />
 <meta property="og:image" content="https://rivacomputech.com/og.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -79,8 +79,8 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');
 <style>
 /* ════════════════════════════════════════════════════════════════════════
    rivaOS — a Windows 11 / Fluent design system, built for one site.
-   1 tokens · 2 base · 3 components · 4 sections · 5 shell (taskbar, Start,
-   flyouts, lock screen) · 6 motion · 7 responsive
+   1 tokens · 2 base · 3 components · 4 sections · 5 shell (taskbar, toasts,
+   restart, Windows 3.1) · 6 motion · 7 responsive
    ════════════════════════════════════════════════════════════════════════ */
 
 /* ───────────── 1 · tokens ───────────── */
@@ -203,7 +203,7 @@ img,svg{display:block}
 a{color:inherit}
 button{font:inherit;color:inherit}
 h1,h2,h3,h4{font-family:var(--font-display);margin:0;text-wrap:balance}
-p{text-wrap:pretty}
+p,.first li,.cmp-c,.hc-txt small{text-wrap:pretty}
 ::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
 :focus-visible{outline:2px solid var(--text);outline-offset:2px;border-radius:4px}
 [tabindex="-1"]:focus{outline:0}
@@ -278,6 +278,9 @@ p{text-wrap:pretty}
 .win.is-max,.term.is-max{position:fixed!important;align-self:stretch!important;inset:16px 16px calc(var(--tb-h) + 16px) 16px!important;z-index:95;margin:0!important;max-width:none!important;width:auto!important;transform:none!important;overflow:auto}
 .win.is-max > .win-bar{position:sticky;top:0;z-index:3}
 .term.is-max{overflow:hidden}
+.win.is-max{scroll-padding-top:56px}      /* what you are sent to stops below the title bar */
+.win.is-max .aid-body{min-height:calc(100% - 40px)}
+@media (min-width:1001px){.win.is-max .hc-body{min-height:calc(100% - 40px)}}
 .hero.has-max{z-index:96}
 .win-veil{position:fixed;inset:0;z-index:94;background:rgba(5,15,35,.32);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .win.bounce{animation:winBounce .78s var(--ease) both}
@@ -324,7 +327,7 @@ textarea.field{resize:vertical;min-height:150px;line-height:1.55}
 /* ───────────── 4 · sections ───────────── */
 
 /* ===== HERO · the desktop ===== */
-.hero{position:relative;min-height:min(100vh - var(--tb-h),1400px);min-height:min(100svh - var(--tb-h),1400px);display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
+.hero{position:relative;min-height:min(100vh - var(--tb-h),1400px);min-height:min(100svh - var(--tb-h),1400px);display:flex;flex-direction:column;isolation:isolate;overflow:hidden;overflow:clip}
 .wall{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .hero .wall{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
 /* keeps the headline crisp wherever the petals reach behind it */
@@ -354,7 +357,7 @@ textarea.field{resize:vertical;min-height:150px;line-height:1.55}
 /* ===== HERO · the way to help right now ===== */
 .hero-fix{display:flex;align-items:flex-start;gap:9px;margin:20px 0 0;font-size:15px;line-height:1.5;color:var(--text)}
 .hero-fix .i{margin-top:1px;color:var(--ring-bad)}
-.hero-fix a,.faq a,.aid a:not(.btn),.urgent a{color:var(--accent-ink);font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px}
+.hero-fix a,.faq a,.faq-head a,.aid a:not(.btn),.urgent a{color:var(--accent-ink);font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px}
 
 /* Windows Terminal (always dark, like the real thing on acrylic) */
 .term-slot{position:relative;min-height:440px;display:flex;align-items:center;justify-content:flex-end}
@@ -391,6 +394,7 @@ textarea.field{resize:vertical;min-height:150px;line-height:1.55}
 .t-input-row{display:flex;align-items:baseline;white-space:pre}
 .t-input{flex:1;min-width:0;padding:0;border:0;outline:0;background:transparent;font:inherit;color:#F9F1A5;caret-color:#cccccc}
 .t-link{color:#61D6D6;text-decoration:underline;text-decoration-color:rgba(97,214,214,.45);text-underline-offset:3px;cursor:pointer}
+.c-gr + .t-link{white-space:nowrap}
 .t-step{padding-left:3ch;text-indent:-3ch}
 .t-link:hover{text-decoration-color:currentColor}
 .c-g{color:#16C60C}.c-y{color:#F9F1A5}.c-r{color:#E74856}.c-gr{color:#8a8a8a}.c-w{color:#F2F2F2}
@@ -520,6 +524,8 @@ textarea.field{resize:vertical;min-height:150px;line-height:1.55}
 .chev{width:18px;height:18px;color:var(--text-3);transition:transform .25s var(--ease)}
 .aid-t{margin:0 0 20px;font:650 22px/1.25 var(--font-display);letter-spacing:-.01em}
 .first{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:fa}
+.first a{overflow-wrap:anywhere}      /* enlarged text: nothing may push the list out of the window */
+.first .nw{display:inline-block;white-space:normal}
 .first li{position:relative;padding-left:40px;font-size:15.5px;line-height:1.55;color:var(--text-2)}
 .first li b{color:var(--text);font-weight:650}
 .first li::before{counter-increment:fa;content:counter(fa);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
@@ -536,7 +542,7 @@ textarea.field{resize:vertical;min-height:150px;line-height:1.55}
   :root:not([data-theme]) .dont .i{color:#fce100}
 }
 .then{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;margin-top:22px;padding-top:20px;border-top:1px solid var(--stroke)}
-.then-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;white-space:nowrap;font-size:14.5px;color:var(--text-2)}
+.then-b{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px 14px;white-space:nowrap;font-size:14.5px;color:var(--text-2)}
 .then p{margin:0;font-size:15px;line-height:1.55;color:var(--text-2);max-width:44ch}
 .aid-more{margin:18px 4px 0;font-size:15px;color:var(--text-2)}
 .aid-more a{color:var(--accent-ink);font-weight:600;text-underline-offset:3px}
@@ -629,8 +635,9 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
 .faq details p{margin:0;padding:0 52px 18px 18px;font-size:15.5px;line-height:1.6;color:var(--text-2)}
 .faq details p.src{margin-top:-8px;font-size:13.5px}
 @media (min-width:1001px){.faq-head{position:sticky;top:84px}}
-@media (max-width:1000px){.faq-grid{grid-template-columns:minmax(0,1fr);gap:0}}
+@media (max-width:1000px){.faq-grid{grid-template-columns:minmax(0,1fr);gap:0}
   .about-copy .sign{margin-top:12px}      /* the paragraphs above bring their own space here */
+}
 @media (max-width:760px){.faq details p{padding-right:18px}}
 
 /* ===== CONTACT · a mail compose window ===== */
@@ -660,7 +667,7 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
 .direct-row a{font-weight:600;font-size:15px;text-decoration:none;color:var(--text)}
 .direct-row a:hover{color:var(--accent-ink)}
 .direct-row .copy{margin-left:auto}
-.direct-row span.hrs{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--text-2)}
+.direct-row span.hrs{display:block;text-wrap:balance;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--text-2)}
 @media (max-width:480px){.direct-row{padding:12px 12px;gap:10px}.direct-row a{font-size:14px}.direct-row .copy{padding-left:10px;padding-right:10px}}
 .mail form{padding:6px 0 0}
 .m-when{border-bottom:0}
@@ -712,7 +719,7 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
 .m-sent h3:focus{outline:0}
 .m-sent p{margin:0 auto 12px;max-width:38ch;color:var(--text-2)}
 .m-sent p b{font-weight:600;color:var(--text);overflow-wrap:anywhere}
-.m-sent a{color:var(--accent-ink);font-weight:600}
+.m-sent a{color:var(--accent-ink);font-weight:600;white-space:nowrap}
 .m-sent .btn{margin-top:16px}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 .m-captcha{padding:10px 22px 0;min-height:88px}
@@ -777,6 +784,7 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
 .app-ico[data-badge]::after{content:attr(data-badge);position:absolute;right:-6px;bottom:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;display:grid;place-items:center;
   font:650 10.5px/1 var(--font);color:#fff;background:#c42b1c;box-shadow:0 0 0 1.5px var(--win-bar)}
 .app-ico[data-badge="✓"]::after{background:#0f7b0f}
+@media (max-width:760px){.app-ico[data-badge]::after{top:-5px;bottom:auto}}
 .tb-cta{height:34px;padding:0 14px;margin-right:6px}
 .tb-theme .i-sun{display:none}
 :root[data-theme="dark"] .tb-theme .i-sun{display:block}
@@ -832,7 +840,7 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
 .js .term.minimizing{animation:winMin .32s var(--ease-in) both}
 .js .taskbar{animation:tbUp .7s var(--ease) .15s both}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
-.js .rv.in{opacity:1;transform:none}
+.js .rv.in,.js .rv:focus-within{opacity:1;transform:none}
 @media (hover:hover){
   .svc:hover{transform:translateY(-4px);box-shadow:var(--shadow-card-hover);border-color:color-mix(in srgb,var(--accent) 22%,var(--stroke));background:var(--surface-hover)}
   .btn-accent:hover{transform:translateY(-1px)}
@@ -865,13 +873,13 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
   .hero-for{margin-bottom:18px}
   .hero-meta{margin-top:18px}
   .hero-fix{margin-top:10px}
-  .term-body{height:344px;font-size:13px;line-height:1.5}
+  .term-body{height:360px;font-size:13px;line-height:1.5}
 }
 @media (min-width:1001px) and (max-width:1160px){
   .auto-copy .kicker b,.auto-copy .kicker .cmd,.auto-copy .kicker i.plain::before,.tb-now .now-i{display:none}
-  .term-body{padding-inline:14px;font-size:12.5px}      /* the first command fits on one line */
 }
-@media (max-width:1100px){
+@media (min-width:1001px) and (max-width:1180px){.term-body{padding-inline:10px;font-size:12.5px}}      /* the first command fits on one line, also beside a scrollbar */
+@media (max-width:1160px){
   .adout{white-space:pre-wrap}
   .adout .ad{padding-left:14ch;text-indent:-14ch}
   .adout .prop{display:none}
@@ -900,6 +908,7 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
   .hc-body{grid-template-columns:minmax(0,1fr)}
   .hc-score{display:contents}
   .hc-now{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:14px 20px;background:var(--win-bar);border-bottom:1px solid var(--stroke)}
+  .hc.is-max .hc-now{top:40px}      /* below the title bar */
   .hc-now .ring{width:64px;height:64px;margin:0}
   .hc-now .ring-n b{font-size:21px}
   .hc-now .ring-n b::after{content:"/8";font-size:12px;font-weight:600;letter-spacing:0;color:var(--text-3)}
@@ -998,11 +1007,14 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
   .ed-tools{height:52px}
   .direct-row a{display:inline-block;padding:4px 0}
   .foot ul{gap:0}
+  .foot-loc{min-height:44px}
   .foot ul a{display:inline-flex;align-items:center;min-height:44px}
   .t-l:has(> .t-link){line-height:26px}
   .t-link{padding-block:5px}
 }
+@media (pointer:coarse) and (min-width:761px){.term-body{height:418px}}
 @media (pointer:coarse) and (max-width:760px){.term-body{height:462px}}      /* the whole first screen of the terminal, without scrolling */
+@media (max-width:374px){.slots.times{grid-template-columns:repeat(3,minmax(0,1fr))}.slots.days{gap:3px}.slots.days small{font-size:11px}}
 @media (max-width:360px){.hero .kicker{padding-inline:9px;font-size:11.5px}.profile-id p{white-space:normal}}
 /* Windows contrast themes */
 @media (forced-colors:active){
@@ -1021,7 +1033,8 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
   @media (max-width:1000px){.hero::after{background:linear-gradient(180deg,var(--w-bg1) 45%,transparent 78%)}}
 }
 @media print{
-  .taskbar,.toasts,.restart,.emu,.mica,.skip,.caps,.wall,.hero::after,.term-slot,.desk-ico,.ed-run,.ed-hint,.m-captcha,.m-foot,#slots,.hc-fixes,.chev,.sw{display:none!important}
+  .taskbar,.toasts,.restart,.emu,.mica,.skip,.caps,.wall,.hero::after,.term-slot,.desk-ico,.ed-run,.ed-hint,.m-captcha,.m-foot,#slots,.hc-fixes,.chev,.sw,.win-veil,.win-ph{display:none!important}
+  .win.is-max{position:relative!important;inset:auto!important;overflow:visible}
   body{padding:0;background:#fff}
   *,::before,::after{animation:none!important;transition:none!important}
   .js .rv,.js .boot-in{opacity:1!important;transform:none!important}
@@ -1033,7 +1046,7 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
   .hero h1 .hl{background:none!important;color:var(--accent)}
   .btn-accent{background:none;color:var(--accent-ink);border-color:var(--accent);box-shadow:none}
   .sec{padding:28px 0}
-  .card,.win:not(#aid),.aid-p li,.hc-row,.steps li,.direct-row,.faq details{break-inside:avoid}
+  .card,.win:not(#aid),.aid-p li,.then,.hc-row,.steps li,.direct-row,.faq details{break-inside:avoid}
 }
 </style>
 </head>
@@ -1283,7 +1296,7 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
       </article>
     </div>
     <div class="engage">
-      <div class="card rv"><svg class="i"><use href="#i-sparkle"/></svg><div><h3>One-off projects</h3><p>A migration, a new Microsoft 365 setup, a clean-up or a rebuild — scoped up front, done properly, <b>at a fixed price</b>.</p></div></div>
+      <div class="card rv"><svg class="i"><use href="#i-sparkle"/></svg><div><h3>One-off projects</h3><p>A migration, a new tenant, a clean-up or a rebuild — scoped up front, done properly, <b>at a fixed price</b>.</p></div></div>
       <div class="card rv" style="--i:1"><svg class="i"><use href="#i-loop"/></svg><div><h3>Ongoing support</h3><p>Proactive monitoring and maintenance, plus a direct line when something breaks — <b>for a simple monthly fee</b>.</p></div></div>
     </div>
   </div>
@@ -1520,7 +1533,7 @@ Write-Host "✔ $User offboarded." -ForegroundColor Green</code></pre>
         <div class="aid-p" id="aid-lost">
           <p class="aid-t" aria-hidden="true">A laptop or phone was lost or stolen</p>
           <ol class="first">
-            <li><b>Lock it remotely,</b> through Intune if the company manages it, or Apple's Find My or Google's Find Hub if not. For a Windows laptop with a personal Microsoft account, try <a href="https://account.microsoft.com/devices">account.microsoft.com/devices</a>. If you don't expect it back, erase it too.</li>
+            <li><b>Lock it remotely,</b> through Intune if the company manages it, or Apple's Find My or Google's Find Hub if not. Intune can usually only wipe a Windows laptop, not lock it. If it uses a personal Microsoft account, try <a href="https://account.microsoft.com/devices">account.microsoft.com/<wbr>devices</a>. If you don't expect it back, erase it.</li>
             <li><b>Change the person's password</b> and sign their account out everywhere.</li>
             <li><b>Write down what was on it,</b> and whether it was encrypted (BitLocker on Windows, FileVault on a Mac). That decides how much there is to worry about.</li>
             <li><b>If it was stolen, report it</b> to the police and your insurer. Both will ask for the serial number.</li>
@@ -1656,7 +1669,7 @@ Write-Host "✔ $User offboarded." -ForegroundColor Green</code></pre>
         <button class="btn btn-std btn-sm copy" type="button" data-copy="devik.patel@rivacomputech.com"><svg class="i"><use href="#i-copy"/></svg>Copy</button></div>
       <div class="direct-row" id="phone"><svg class="i"><use href="#i-phone"/></svg><div><small>Phone</small><a href="tel:+13134057164">+1 (313) 405-7164</a><span class="hrs">Best times: Mon – Fri 4 PM – 9 PM, Sat &amp; Sun 11 AM – 3 PM Eastern</span></div></div>
     </div>
-    <p class="urgent rv"><b>Something broken right now?</b> <a href="tel:+13134057164">Call me</a>, or <a href="mailto:devik.patel@rivacomputech.com?subject=URGENT">email me</a> with “URGENT” in the subject, and I'll respond as soon as I can.</p>
+    <p class="urgent rv"><b>Something broken right now?</b> <a href="tel:+13134057164">Call</a> or <a href="mailto:devik.patel@rivacomputech.com?subject=URGENT">email me</a> with “URGENT” in the subject and I'll respond as soon as I can.</p>
     <ol class="steps rv">
       <li><div><b>Send a message</b><span>A couple of lines is plenty.</span></div></li>
       <li><div><b>Free 30-minute call</b><span>I talk through your setup and what's bugging you.</span></div></li>
@@ -1810,7 +1823,7 @@ setActive("home");
 
 /* in-page links: flash the service card you jumped to */
 d.addEventListener("click",function(e){
-  var a=e.target.closest('a[href^="#"]'); if(!a) return;
+  var a=e.target.closest('a[href^="#"]:not([data-run])'); if(!a) return;
   var id=a.getAttribute("href"); if(id.length<2) return;
   var el=d.getElementById(id.slice(1)); if(!el) return; unfold(el);
   if(el.classList.contains("svc")){
@@ -1864,7 +1877,7 @@ firstLook(); mqPhone.addEventListener?mqPhone.addEventListener("change",wider):m
 function goAid(id){ setMin($("#aid"),false); openAid(id); go(mqPhone.matches?guide(id):"#firstaid"); try{ history.replaceState(null,"","#"+id) }catch(_){} }
 picks.forEach(function(b){ b.addEventListener("click",function(){
   var top=b.getBoundingClientRect().top; openAid(b.getAttribute("aria-controls"),true);
-  scrollBy({top:b.getBoundingClientRect().top-top,behavior:"instant"});      /* on phones, a guide closing above must not move the one you tapped */
+  (b.closest(".is-max")||window).scrollBy({top:b.getBoundingClientRect().top-top,behavior:"instant"});      /* on phones, a guide closing above must not move the one you tapped */
 }) });
 function fromHash(){ var id=location.hash.slice(1); if(guide(id)) setTimeout(function(){goAid(id)},60); else if(id==="help") go("#firstaid"); else if(/^(terminal|settings|files)$/.test(id)) location.replace("desktop/#"+id) }   /* the last three are rivaOS apps */
 addEventListener("hashchange",fromHash); fromHash();
@@ -2014,7 +2027,7 @@ var CMD={
       if(n<total){ setTimeout(frame,reduced()?0:70+Math.random()*60) }
       else { p.remove(); tbody.setAttribute("aria-live","polite"); tlines(['<span class="c-g">✔</span> 48 of 48 mailboxes migrated','<span class="c-g">✔</span> MX and Autodiscover cut over','<span class="c-g">✔</span> Users signed in — no data lost',
         '<span class="c-h">Downtime</span> : none noticed','<span class="c-gr"># Simulated. Real migrations are planned to be just as boring.</span>']);
-        busy=false; inputRow.hidden=false; input.focus({preventScroll:true}); tbody.scrollTop=tbody.scrollHeight }
+        busy=false; inputRow.hidden=false; if(d.activeElement===d.body||term.contains(d.activeElement)) input.focus({preventScroll:true}); tbody.scrollTop=tbody.scrollHeight }
     }
     frame();
   },
@@ -2128,14 +2141,15 @@ var bar=$("#term-bar");
 bar.addEventListener("dblclick",function(e){ if(e.target.closest("button")) return; tx=ty=0; term.style.transform=""; maximize(term) });
 bar.addEventListener("pointerdown",function(e){
   if(e.button!==0||e.target.closest("button")||term.classList.contains("is-max")||!matchMedia("(pointer:fine) and (min-width:1001px)").matches) return;
-  var sx=e.clientX-tx, sy=e.clientY-ty, r=term.getBoundingClientRect(), bx=r.left-tx, by=r.top-ty, moved=false;
+  var sx=e.clientX-tx, sy=e.clientY-ty, r=term.getBoundingClientRect(), bx=r.left-tx, by=r.top-ty, moved=false,
+    low=Math.min(innerHeight-90,$("#home").getBoundingClientRect().bottom-40);      /* the first section cuts off what hangs below it: always leave the title bar in view */
   try{ bar.setPointerCapture(e.pointerId) }catch(_){}
   function mv(ev){
     var nx=ev.clientX-sx, ny=ev.clientY-sy;
     if(!moved&&Math.abs(nx-tx)+Math.abs(ny-ty)<3) return;
     if(!moved){ moved=true; term.classList.add("dragging") }
     nx=Math.max(-bx-r.width+140,Math.min(innerWidth-bx-140,nx));
-    ny=Math.max(-by+8,Math.min(innerHeight-by-90,ny));
+    ny=Math.max(-by+8,Math.min(low-by,ny));
     tx=nx; ty=ny; term.style.transform="translate("+tx+"px,"+ty+"px)";
   }
   function up(ev){
@@ -2163,7 +2177,7 @@ d.addEventListener("click",function(e){
 $$(".win .win-bar").forEach(function(b){ b.addEventListener("dblclick",function(e){ if(!e.target.closest("button")) maximize(b.closest(".win")) }) });
 d.addEventListener("animationend",function(e){ if(e.animationName==="winBounce") e.target.classList.remove("bounce") });
 d.addEventListener("keydown",function(e){ if(e.key==="Escape"){ var m=$(".is-max"); if(m) unmax(m) } });
-d.addEventListener("focusin",function(e){ var m=$(".is-max"); if(m&&!m.contains(e.target)&&!e.target.closest(".taskbar")) unmax(m) });      /* tabbing out of it, too */
+d.addEventListener("focusin",function(e){ var m=$(".is-max"); if(m&&!m.contains(e.target)&&!e.target.contains(m)&&!e.target.closest(".taskbar")) unmax(m) });      /* tabbing out of it, too */
 
 /* ═══════════ automation: highlighted script + a run you can watch ═══════════ */
 var code=$("#ed-code code");
@@ -2301,7 +2315,7 @@ form.addEventListener("submit",function(e){
   });
 });
 /* the form was much taller, so bring the thank-you back into view (twice: a scroll that was still finishing would undo the first) */
-function thanks(){ $("#mail").scrollIntoView({behavior:"instant",block:"center"}) }
+function thanks(){ var m=$("#mail"); m.scrollTop=0; m.scrollIntoView({behavior:"instant",block:"center"}) }
 function send(token){
   $("#f-_subject").value="New enquiry: "+(fSubj.value.trim()||"rivacomputech.com");
   sending(true,"Sending…");

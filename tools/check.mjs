@@ -1,7 +1,7 @@
 /**
  * npm test: checks that the site's facts and links still agree with each other. No dependencies.
  *
- *  1. Phone, email, call hours, slogan and reply time are the same everywhere they appear,
+ *  1. Phone, email, call hours, slogan and reply time are the same everywhere they appear: no old number or address is left,
  *     and rivaOS's copy of the services, comparison, steps, health check, bio and script matches the home page.
  *  2. Nothing visitors read still carries old facts (holiday hours, "business day", the Gmail address).
  *  3. Every internal link, image, font and #anchor points at something that exists.
@@ -30,7 +30,6 @@ const spoken = tel => `(${tel.slice(-10, -7)}) ${tel.slice(-7, -4)}-${tel.slice(
 for (const [name, s] of Object.entries({ "index.html": home, "llms.txt": llms, "desktop/index.html": desktop, "os/core.js": core })) {
   check(s.includes(EMAIL), `${name}: the email ${EMAIL} is missing.`);
   check(s.includes(PHONE), `${name}: the phone number ${PHONE} is missing.`);
-  for (const m of s.matchAll(/tel:([+\d]+)/g)) check(m[1] === TEL, `${name}: a phone link goes to ${m[1]}, not ${TEL}.`);
 }
 
 /* the card and the contact file it saves carry their own number: they must agree with each other */
@@ -39,6 +38,13 @@ check(card.includes(EMAIL), `card.html: the email ${EMAIL} is missing.`);
 check(vcf.includes(cardTel), `devik-patel.vcf: the phone number differs from card.html (${cardTel}).`);
 check(vcf.includes(EMAIL), `devik-patel.vcf: the email differs from card.html (${EMAIL}).`);
 if (cardTel !== TEL) notes.push(`The website shows ${PHONE}; the card (/card, the contact file, the printed card) shows ${spoken(cardTel)}. Fine if that is on purpose.`);
+
+const files = dir => readdirSync(join(PUB, dir), { withFileTypes: true }).flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : /\.(html|js|txt|vcf)$/.test(e.name) ? [join(dir, e.name)] : []);
+for (const f of files("")) {      // no other phone number, and no other address on this domain, may be left anywhere
+  const s = read(f).replace(/<wbr>/g, ""), tel = /^(card\.html|devik-patel\.vcf)$/.test(f) ? cardTel : TEL;
+  for (const [n] of s.matchAll(/\+1-?\d{3}-?\d{3}-?\d{4}|\(\d{3}\) \d{3}-\d{4}/g)) check(n.replace(/\D/g, "").endsWith(tel.slice(-10)), `${f}: still has the phone number ${n}, not ${spoken(tel)}.`);
+  for (const [m] of s.matchAll(/[\w.]+@rivacomputech\.com/g)) check(m === EMAIL, `${f}: still has the address ${m}, not ${EMAIL}.`);
+}
 
 /* "4:00 PM – 9:00 PM", "4–9 PM" and "4 PM to 9 PM" are the same hours */
 const plain = s => text(s).replace(/:00(?= [AP]M)/g, "").replace(/(\d)[–-](\d+) ([AP]M)/g, "$1 $3 to $2 $3").replace(/([AP]M)\s?[–-]\s?(?=\d)/g, "$1 to ");
@@ -54,12 +60,12 @@ const open = home.match(/OPEN=\{wk:\[(\d+),(\d+)\],we:\[(\d+),(\d+)\]\}/).slice(
 check(`${open[0]} to ${open[1]}` === week && `${open[2]} to ${open[3]}` === end, "index.html: the OPEN hours in the script don't match the structured data.");
 
 const slogan = business.slogan;
-for (const [name, s] of Object.entries({ "index.html": text(home), "desktop/index.html": text(desktop), "llms.txt": llms, "card.html": text(card) })) check(s.replace(/’/g, "'").includes(slogan), `${name}: the slogan is missing.`);
+for (const [name, s] of Object.entries({ "index.html (the headline)": text(home.match(/<h1[\s\S]*?<\/h1>/)[0].replace("<br>", " ")), "desktop/index.html": text(desktop), "llms.txt": llms, "card.html": text(card) })) check(s.replace(/’/g, "'").includes(slogan), `${name}: the slogan is missing.`);
 slogan.split(/(?<=\.) /).forEach(s => check(content.includes(s), `os/content.js: the slogan is missing "${s}".`));
 
 const reply = home.match(/usually within ([^.<]+)/)[1];
-for (const [name, s] of Object.entries({ "index.html": home, "llms.txt": llms, "desktop/index.html": desktop, "os/apps/mail.js": read("os/apps/mail.js") }))
-  for (const m of s.matchAll(/(?:usually within|usually get a reply within|usually replies within) ([^.<"`]+)/g)) check(m[1] === reply, `${name}: says replies come within ${m[1]}, not ${reply}.`);
+for (const name of files(""))
+  for (const m of read(name).matchAll(/(?:usually within|usually get a reply within|usually replies within) ([^.<"`]+)/g)) check(m[1] === reply, `${name}: says replies come within ${m[1]}, not ${reply}.`);
 
 /* rivaOS keeps its own copy of the home page's texts in os/content.js. Whatever it says must be on the home page, word for word */
 const same = s => text(s).replace(/&quot;|[“”]/g, '"').replace(/&#39;|[‘’]/g, "'");
@@ -75,7 +81,6 @@ const key = s => (s.match(/6L[\w-]{38}/) || [])[0];
 check(key(home) && key(home) === key(read("os/captcha.js")), "os/captcha.js: the reCAPTCHA key differs from index.html.");
 
 /* ── 2. leftovers ── */
-const files = dir => readdirSync(join(PUB, dir), { withFileTypes: true }).flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : /\.(html|js|txt|vcf)$/.test(e.name) ? [join(dir, e.name)] : []);
 for (const f of files("")) for (const [re, what] of [[/holidays?\b/i, "holiday hours"], [/business day/i, "a reply time in business days"], [/[\w.]+@gmail\.com/i, "a Gmail address"]]) {
   const m = read(f).match(re); if (m) problems.push(`${f}: still mentions ${what} ("${m[0]}").`);
 }
@@ -121,7 +126,8 @@ for (const page of ["index.html", "404.html", "card.html", "desktop/index.html"]
 
 notes.forEach(n => console.log("Note: " + n));
 if (problems.length) {
-  console.error(`✗ ${problems.length} problem${problems.length > 1 ? "s" : ""}:\n` + problems.map(p => "  - " + p).join("\n"));
+  const list = [...new Set(problems)];
+  console.error(`✗ ${list.length} problem${list.length > 1 ? "s" : ""}:\n` + list.map(p => "  - " + p).join("\n"));
   process.exit(1);
 }
 console.log(`✓ Contact details, hours, slogan, links and ${guides.length} first-aid guides all agree.`);
