@@ -36,8 +36,9 @@
 <!-- Theme + motion are decided before first paint so there's no flash. -->
 <script>
 (function(){var d=document.documentElement,t;d.classList.add('js');
-// If the script at the end of the page breaks, show everything, as without JavaScript.
-addEventListener('error',function(){if(!d.rivaReady)d.classList.remove('js')});
+// If the script at the end of the page breaks or never arrives, show everything, as without JavaScript.
+function plain(){if(!d.rivaReady)d.classList.remove('js')}
+addEventListener('error',plain);setTimeout(plain,8000);
 try{t=localStorage.getItem('rc-theme')}catch(e){}
 if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 d.setAttribute('data-theme',t);
@@ -173,7 +174,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');
   --p1:#0a3a8f; --p2:#1d6bd4; --p3:#52b0ff; --p4:#bfe5ff;
   --w-glow:rgba(40,120,255,.38);
 }}
-@media not print and (prefers-color-scheme:dark){
+@media screen and (prefers-color-scheme:dark){
   :root:not([data-theme]){
     color-scheme:dark;
     --bg:#11151b; --tint-1:rgba(36,104,214,.20); --tint-2:rgba(110,80,210,.10);
@@ -275,7 +276,8 @@ p,.first li,.cmp-c,.hc-txt small{text-wrap:pretty}
 .cap.x:hover{background:#c42b1c;color:#fff}
 .cap.x:active{background:#c83c31;color:rgba(255,255,255,.8)}
 .win.is-min > :not(.win-bar){display:none}
-.win.is-max,.term.is-max{position:fixed!important;align-self:stretch!important;inset:16px 16px calc(var(--tb-h) + 16px) 16px!important;z-index:95;margin:0!important;max-width:none!important;width:auto!important;transform:none!important;overflow:auto}
+.auto-grid > :has(> .is-min){align-self:start}
+.win.is-max,.term.is-max{position:fixed!important;align-self:stretch!important;inset:16px max(16px,env(safe-area-inset-right,0px)) calc(var(--tb-h) + 16px) max(16px,env(safe-area-inset-left,0px))!important;z-index:95;margin:0!important;max-width:none!important;width:auto!important;transform:none!important;overflow:auto;overscroll-behavior:contain}
 .win.is-max > .win-bar{position:sticky;top:0;z-index:3}
 .term.is-max{overflow:hidden}
 .win.is-max{scroll-padding-top:56px}      /* what you are sent to stops below the title bar */
@@ -338,7 +340,7 @@ textarea.field{resize:vertical;min-height:150px;line-height:1.55}
 .brand{display:inline-flex;align-items:center;gap:13px;color:var(--text);text-decoration:none;line-height:1}
 .brand .blogo{height:72px;width:auto}
 @media not print{:root[data-theme="dark"] .blogo{filter:brightness(0) invert(1)}}      /* the white logo, as in brand/ */
-@media not print and (prefers-color-scheme:dark){:root:not([data-theme]) .blogo{filter:brightness(0) invert(1)}}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme]) .blogo{filter:brightness(0) invert(1)}}
 .hero-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:48px;padding-top:40px;padding-bottom:72px}
 .hero-copy .kicker{margin-bottom:24px}
 .hero h1{font-size:clamp(44px,5.6vw,70px);line-height:.98;font-weight:680;letter-spacing:-.035em;margin-bottom:26px}
@@ -537,7 +539,7 @@ textarea.field{resize:vertical;min-height:150px;line-height:1.55}
   :root[data-theme="dark"] .dont{color:#fbe7b2;background:#433519;border-color:rgba(255,255,255,.08)}
   :root[data-theme="dark"] .dont .i{color:#fce100}
 }
-@media not print and (prefers-color-scheme:dark){
+@media screen and (prefers-color-scheme:dark){
   :root:not([data-theme]) .dont{color:#fbe7b2;background:#433519;border-color:rgba(255,255,255,.08)}
   :root:not([data-theme]) .dont .i{color:#fce100}
 }
@@ -820,7 +822,7 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
 /* ===== Konami easter egg: Windows 3.1 via the Internet Archive ===== */
 .emu{position:fixed;inset:0;z-index:320;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,12,30,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .emu.open{display:flex}
-.emu .win{width:min(880px,96vw)}
+.emu .win{width:min(880px,96vw,calc((100vh - 116px)*4/3))}
 .emu-body{position:relative;aspect-ratio:4/3;background:#000}
 .emu-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .emu-hint{padding:8px;text-align:center;font-size:12px;color:var(--text-3)}
@@ -983,7 +985,7 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
   .tb-left,.tb-right,.tb-opt{display:none}
   .tb-mid{justify-content:space-around;width:100%;gap:0}
   .tb-btn{flex:1;width:auto;min-width:0;height:54px;align-content:center;gap:4px}
-  .tb-lbl{display:block;font:550 11px/1 var(--font);color:var(--text-2);white-space:nowrap}
+  .tb-lbl{display:block;max-width:100%;margin:-4px 0;padding:4px 0;overflow:hidden;text-overflow:ellipsis;font:550 11px/1 var(--font);color:var(--text-2);white-space:nowrap}      /* translated or enlarged labels may not run into each other */
   .tb-app.active{background:none}
   .tb-app.active .tb-lbl{color:var(--text);font-weight:650}
   .tb-app::after{display:none}
@@ -997,7 +999,7 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
   .avatar.lg{width:92px;height:92px;font-size:32px}
 }
 @media (max-width:420px){
-  .cta-row .btn{width:100%}
+  .cta-row .btn{width:100%;height:auto;min-height:46px;padding-block:8px;line-height:19px;white-space:normal;text-align:center}      /* two lines when the text is translated or enlarged */
 }
 /* fingers: bigger targets, and text fields at 16px so iPhones don't zoom in */
 @media (pointer:coarse){
@@ -1025,6 +1027,7 @@ html:not(.js) .aid-t,html:not(.js) .aid .chev{display:none}
   .sw input:checked + i{background:Highlight;border-color:Highlight;forced-color-adjust:none}
   .sw input:checked + i::after{background:HighlightText}
   .tb-app.active,.slot:has(:checked),.aid .pick[aria-expanded=true]{outline:2px solid Highlight;outline-offset:-2px}
+  .tb-app.active:focus-visible,.slot:has(:checked:focus-visible),.aid .pick[aria-expanded=true]:focus-visible{outline-offset:2px}      /* the keyboard is on it: the mark moves outside */
 }
 /* Browsers without color-mix, such as iPhones that stop at iOS 15: a plain blue headline and a plain fade behind it */
 @supports not (color:color-mix(in srgb,red,blue)){
@@ -1634,7 +1637,7 @@ Write-Host "✔ $User offboarded." -ForegroundColor Green</code></pre>
         </div>
         <div class="m-row"><label class="m-lbl" for="f-phone">Phone</label><input class="field" id="f-phone" name="phone" type="tel" placeholder="So I can call you, optional" autocomplete="tel" /></div>
         <div class="m-row"><label class="m-lbl" for="f-subject">Subject</label><input class="field" id="f-subject" name="enquiry_subject" type="text" placeholder="Migration, backups, security…" /></div>
-        <div class="m-row m-when"><label class="m-lbl" for="f-when">When</label><input class="field" id="f-when" name="preferred_time" type="text" placeholder="Pick below or type, optional" autocomplete="off" /></div>
+        <div class="m-row m-when"><label class="m-lbl" for="f-when">When</label><input class="field" id="f-when" name="preferred_time" type="text" placeholder="Day &amp; time (ET), optional" autocomplete="off" /></div>
         <div class="avail" role="note" aria-label="Best times for a call">
           <div class="avail-h"><svg class="i"><use href="#i-clock"/></svg><b>Best times for a call <span>(Eastern Time)</span></b></div>
           <ul>
@@ -2114,9 +2117,10 @@ function maximize(w){
   if(w.classList.contains("is-min")) setMin(w,false); w.classList.add("is-max"); setVeil(true,w);
   var m=w.querySelector('[data-cap="max"]'); if(m) m.setAttribute("aria-label","Restore "+w._name);
 }
-function unmax(w){
+function unmax(w,stay){
   w.classList.remove("is-max"); if(w._ph){ w._ph.remove(); w._ph=null } if(w===term){ slot.style.minHeight=""; $("#home").classList.remove("has-max") } setVeil(false);
   var m=w.querySelector('[data-cap="max"]'); if(m) m.setAttribute("aria-label","Maximize "+w._name);
+  var y=w.getBoundingClientRect().top; if(!stay&&(y<0||y>innerHeight-120)) w.scrollIntoView({behavior:"instant",block:"start"});      /* the page behind may have scrolled on, or been turned: never put the window back out of sight */
 }
 function closeTerm(how){
   if(termState!=="open") return;
@@ -2140,7 +2144,8 @@ addEventListener("resize",function(){ if(tx||ty){ tx=ty=0; term.style.transform=
 var bar=$("#term-bar");
 bar.addEventListener("dblclick",function(e){ if(e.target.closest("button")) return; tx=ty=0; term.style.transform=""; maximize(term) });
 bar.addEventListener("pointerdown",function(e){
-  if(e.button!==0||e.target.closest("button")||term.classList.contains("is-max")||!matchMedia("(pointer:fine) and (min-width:1001px)").matches) return;
+  if(e.button!==0||e.pointerType!=="mouse"||e.target.closest("button")||term.classList.contains("is-max")||!matchMedia("(pointer:fine) and (min-width:1001px)").matches) return;
+  e.preventDefault();      /* or Safari selects the page's text while you drag, and typing in the terminal stops */
   var sx=e.clientX-tx, sy=e.clientY-ty, r=term.getBoundingClientRect(), bx=r.left-tx, by=r.top-ty, moved=false,
     low=Math.min(innerHeight-90,$("#home").getBoundingClientRect().bottom-40);      /* the first section cuts off what hangs below it: always leave the title bar in view */
   try{ bar.setPointerCapture(e.pointerId) }catch(_){}
@@ -2177,7 +2182,7 @@ d.addEventListener("click",function(e){
 $$(".win .win-bar").forEach(function(b){ b.addEventListener("dblclick",function(e){ if(!e.target.closest("button")) maximize(b.closest(".win")) }) });
 d.addEventListener("animationend",function(e){ if(e.animationName==="winBounce") e.target.classList.remove("bounce") });
 d.addEventListener("keydown",function(e){ if(e.key==="Escape"){ var m=$(".is-max"); if(m) unmax(m) } });
-d.addEventListener("focusin",function(e){ var m=$(".is-max"); if(m&&!m.contains(e.target)&&!e.target.contains(m)&&!e.target.closest(".taskbar")) unmax(m) });      /* tabbing out of it, too */
+d.addEventListener("focusin",function(e){ var m=$(".is-max"); if(m&&!m.contains(e.target)&&!e.target.contains(m)&&!e.target.closest(".taskbar")){ unmax(m,true); e.target.scrollIntoView({behavior:"instant",block:"nearest"}) } });      /* tabbing out of it, too */
 
 /* ═══════════ automation: highlighted script + a run you can watch ═══════════ */
 var code=$("#ed-code code");
@@ -2301,7 +2306,7 @@ function sending(on,label){ sendBtn.setAttribute("aria-disabled",on); sendBtn.qu
 form.addEventListener("submit",function(e){
   e.preventDefault(); if(sendBtn.getAttribute("aria-disabled")==="true") return; setStatus("","");
 
-  var bad=needed.filter(function(f){ if(!f.value.trim()) f.value=""; if(f.checkValidity()) return false; f.setAttribute("aria-invalid","true"); f.setAttribute("aria-describedby","form-status"); return true });
+  var bad=needed.filter(function(f){ f.removeAttribute("aria-invalid"); f.removeAttribute("aria-describedby"); if(!f.value.trim()) f.value=""; if(f.checkValidity()) return false; f.setAttribute("aria-invalid","true"); f.setAttribute("aria-describedby","form-status"); return true });
   if(bad.length){
     var say=bad.map(function(f){ return f===fName?"your name":f===fMsg?"a message":fEmail.value?"a valid email address":"your email" });
     setStatus("err","Please add "+say.join(", ").replace(/, ([^,]*)$/," and $1")+"."); form.reportValidity(); return;
@@ -2374,14 +2379,14 @@ function drawDays(){
   var e=eastern(), today=e.ms-e.ms%864e5, now=Date.now(), list=[], HM={hour:"numeric",minute:"2-digit"};
   for(var i=0;list.length<7;i++){
     var base=today+i*864e5, h=hoursOn(new Date(base).getUTCDay()), free=[], from;
-    for(var x=h[0];x<h[1];x+=.5){ var t=michigan(base,x); if(t-now>36e5){ if(!free.length) from=x; free.push(t) } }      /* at least an hour from now */
+    for(var x=h[0];x<h[1];x+=.5){ var t=michigan(base,x); if(t-now>3*36e5){ if(!free.length) from=x; free.push(t) } }      /* at least three hours from now: a reply takes a few */
     if(free.length) list.push({base:base,free:free,from:from,to:h[1],name:!list.length&&fmt(+free[0],{dateStyle:"short"})===fmt(now,{dateStyle:"short"})?"Today":fmt(base,{weekday:"short"},"UTC")});
   }
   function radio(name,value,label,inner){ return '<label class="slot"><input type="radio" autocomplete="off" name="'+name+'" form="" value="'+value+'"'+(label?' aria-label="'+label+'"':"")+' />'+inner+'</label>' }
   var html='<fieldset class="slots days"><legend class="sr-only">Pick a day for your call</legend>'+list.map(function(o,i){
     return radio("call-day",i,(o.name==="Today"?"Today, ":"")+fmt(o.base,{weekday:"long",month:"long",day:"numeric"},"UTC"),"<small>"+o.name+"</small>"+new Date(o.base).getUTCDate()) }).join("")+'</fieldset><div></div>';
   if(slots._html!==html||slots.querySelector(":checked")) slots.innerHTML=slots._html=html;
-  slots.hidden=false;
+  slots.hidden=false; fWhen.placeholder="Pick below or type, optional";
   slots.onchange=function(ev){
     var r=ev.target, o, day, more=slots.lastChild;
     if(r.name==="call-day"){

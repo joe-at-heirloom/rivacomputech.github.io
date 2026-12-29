@@ -374,14 +374,14 @@ a.row{color:inherit;text-decoration:none}
 .tb-widgets b{display:block;font-weight:600}
 .tb-widgets small{display:block;color:var(--text-2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media (max-width:1099px){.tb-search{width:40px;padding:0 12px}.tb-search span{display:none}}   /* tablets: a full search box pushes the apps over the tray */
-@media (max-width:1319px){.tb-l,.tb-r{flex:0 0 auto}.tb-c{flex:1 1 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.tb-c::-webkit-scrollbar{display:none}:root:not(.tb-left) .tb-c{justify-content:safe center}}   /* and with many apps open, their row scrolls, as on phones */
+@media (max-width:1319px){.tb-l,.tb-r{min-width:max-content}.tb-c{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.tb-c::-webkit-scrollbar{display:none}}   /* and with many apps open, their row scrolls, as on phones */
 @media (max-width:819px){.wx-l{display:none}}   /* no room for the words: the icon says it, and the credit stays */
 .tb-tray{gap:6px;padding:0 10px}
 .tb-tray .i{width:16px;height:16px}
 .tb-clock{flex-direction:column;align-items:flex-end;gap:0;font-size:12px;line-height:1.35;padding:0 10px}
 .tb-clock:has(.bdg:not([hidden])){padding-right:30px}
 .tb-clock .bdg{position:absolute;right:6px;top:50%;margin-top:-8px;min-width:16px;height:16px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px}
-.tb-show{width:8px;height:100%;border:0;background:transparent;border-left:1px solid var(--divider);margin-left:6px;padding:0}
+.tb-show{width:14px;height:calc(var(--tb-h) - 1px);border:0;background:transparent;border-left:1px solid var(--divider);margin:0 -6px 0 6px;padding:0}
 .tb-show:hover{background:var(--subtle-hover)}
 .tip{position:fixed;z-index:20060;padding:6px 10px;border-radius:var(--r-ctl);background:var(--acrylic-2);box-shadow:var(--shadow-fly);font-size:12px;pointer-events:none;white-space:nowrap;
   animation:tipIn .12s var(--ease);max-width:320px;overflow:hidden;text-overflow:ellipsis}

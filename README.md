@@ -42,6 +42,9 @@ its wording and its voice ("I", not "we"). Everything below builds on it.
   word matching in the browser (`WORDS` and the lines below it in the script); nothing typed there is sent anywhere.
 - **The taskbar** is the menu. On wide screens it also shows when it's a good time to call, from the hours in `OPEN`.
   It doesn't know about holidays.
+- **The form offers times for a call**: half hours inside the hours in `OPEN`, over the next seven days, from three hours ahead,
+  in the visitor's own time zone. It only fills in *When*: nothing is booked, and it doesn't know about holidays, days off or
+  other calls. The page says "I'll confirm it by email", so each of these messages needs a reply.
 - **Dark mode** follows the visitor's device until they pick one with the sun/moon button.
 - **Without JavaScript** everything can still be read, but a message may not arrive: the script draws the "I'm not a robot"
   box that Formspree asks for. Phone and email still work.
@@ -261,13 +264,17 @@ preview. See its README for print and editing notes.
 1. **Phone numbers.** The website shows (313) 405-7164. The business card, `/card` and the contact file show (734) 765-9182.
    Is that on purpose?
 2. **First aid and Questions.** Read the six guides and the six answers once: they speak for you.
-3. **The offboarding script.** It now stops if a step fails (two new lines near the top). Run it once in a test tenant before
+3. **Call times in the form (new).** Visitors can pick a day and a half hour inside your call hours, holidays included, and read
+   "I'll confirm it by email". Is that all right?
+4. **The offboarding script.** It now stops if a step fails (two new lines near the top). Run it once in a test tenant before
    giving it to anyone. It doesn't move OneDrive files, and it doesn't check for mailboxes over 50 GB or legal holds.
-4. **The privacy text** in the footer. Does it cover everything you do with messages?
-5. **Your words that changed**, for accuracy, plain English or search:
+5. **The privacy text** in the footer. Does it cover everything you do with messages?
+6. **Your words that changed**, for accuracy, plain English or search:
    - The promise under *Send*: "and I never sell them" was "never shared or sold", because messages pass through Formspree.
    - The page title and the search description.
    - Three Microsoft 365 ticks, and the health check's texts on MFA, backup, devices and DMARC.
    - One tick under the main buttons: "Fixed-price projects" was "Evenings & weekends too".
    - "Remote IT support" was "Remote support" (top of the page and footer).
    - The hints in the form's *Subject* and *When* boxes. The call hours are now one line under the phone number.
+   - The short messages: after *Save contact* on the card ("Open the file to add me to your contacts" was "Contact file
+     downloaded"), and in the form when something is missing or doesn't go through.

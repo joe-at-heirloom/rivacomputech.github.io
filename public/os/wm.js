@@ -167,6 +167,7 @@ class Win {
     // move
     bar.addEventListener("pointerdown", e => {
       if (e.button !== 0 || e.target.closest("button:not(.tt-go),input,select,textarea,a,.no-drag") || wm.compact) return;
+      e.preventDefault(); this.focus();     // or Safari selects the other windows' text while you drag, and typing stops
       const lr = layer.getBoundingClientRect(), sx = e.clientX, sy = e.clientY;
       let moved = false, st = null, zone = null;
       try { bar.setPointerCapture(e.pointerId); } catch {}

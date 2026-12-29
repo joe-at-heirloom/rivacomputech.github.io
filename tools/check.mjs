@@ -42,7 +42,7 @@ if (cardTel !== TEL) notes.push(`The website shows ${PHONE}; the card (/card, th
 const files = dir => readdirSync(join(PUB, dir), { withFileTypes: true }).flatMap(e => e.isDirectory() ? files(join(dir, e.name)) : /\.(html|js|txt|vcf)$/.test(e.name) ? [join(dir, e.name)] : []);
 for (const f of files("")) {      // no other phone number, and no other address on this domain, may be left anywhere
   const s = read(f).replace(/<wbr>/g, ""), tel = /^(card\.html|devik-patel\.vcf)$/.test(f) ? cardTel : TEL;
-  for (const [n] of s.matchAll(/\+1-?\d{3}-?\d{3}-?\d{4}|\(\d{3}\) \d{3}-\d{4}/g)) check(n.replace(/\D/g, "").endsWith(tel.slice(-10)), `${f}: still has the phone number ${n}, not ${spoken(tel)}.`);
+  for (const [n] of s.matchAll(/\+1-?\d{3}-?\d{3}-?\d{4}|\(\d{3}\) ?\d{3}-\d{4}|\b\d{3}([-. ])\d{3}\1\d{4}\b|tel:\d+/g)) check(n.replace(/\D/g, "").endsWith(tel.slice(-10)), `${f}: still has the phone number ${n}, not ${spoken(tel)}.`);
   for (const [m] of s.matchAll(/[\w.]+@rivacomputech\.com/g)) check(m === EMAIL, `${f}: still has the address ${m}, not ${EMAIL}.`);
 }
 
